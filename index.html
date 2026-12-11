@@ -104,6 +104,13 @@ th:first-child,td:first-child,.tl{text-align:left}
 .ic.sub{color:var(--good);font-weight:700}
 .sk{background:linear-gradient(90deg,var(--card) 25%,var(--line) 50%,var(--card) 75%);background-size:300% 100%;animation:sh 1.2s infinite;border-radius:8px}
 @keyframes sh{to{background-position:-150% 0}}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.og{background:var(--card);border-radius:8px;padding:10px 12px;font-size:15px}
+.og>b{display:block;margin-bottom:6px}
+.or{display:grid;grid-template-columns:minmax(0,1fr) 3.4em 3.4em 1.2em;gap:6px;padding:4px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+.or span:not(:first-child){text-align:right}
+.or.best{background:color-mix(in srgb,var(--pitch2) 22%,transparent);font-weight:700}
+.facts{margin:0;padding-left:18px;font-size:15px}.facts li{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -210,10 +217,8 @@ const pois=(l,k)=>{let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-l)*l**k/f}
 const num0=v=>v==null?0:parseFloat(String(v).replace('%',''))||0;
 const pct=x=>(x*100<1&&x>0?'<1':Math.round(x*100))+'%';
 let ana=null,anaTimer=null;
-function loadPred(){
-  api('predictions?fixture='+cur).then(r=>{pred=r[0]||null}).catch(e=>{pred={err:e}}).then(()=>{if(tab=='tahmin')renderDetail()});
-  pollAna();
-}
+function loadPredOnly(){return api('predictions?fixture='+cur).then(r=>{pred=r[0]||null}).catch(e=>{pred={err:e}}).then(()=>{if(tab=='tahmin'||tab=='oran')renderDetail()})}
+function loadPred(){loadPredOnly();pollAna()}
 async function pollAna(){
   clearTimeout(anaTimer);if(!det)return;const id=cur;
   try{const r=await fetch(`/yerel/analiz?home=${det.teams.home.id}&away=${det.teams.away.id}&league=${det.league.id}`);const j=await r.json();if(id!=cur)return;
@@ -278,9 +283,75 @@ function tahmin(f){
   <b>Oyuncu:</b> 90 dakika başına gol oranı = ½ × gol + ½ × isabetli şut × ${CONV}; asist = ½ × asist + ½ × kilit pas × ${KPC}; rakibin yediği gole göre düzeltilir, oyuncunun ortalama oynadığı süreyle çarpılır. Olasılık = 1 − e<sup>−λ</sup>.
   ${V.notlar.length?'<br><span class="small">'+V.notlar.map(esc).join('<br>')+'</span>':''}</div>`}`;
 }
+function oranlar(f){
+  if(!pred)return'<p class="empty">Bu sezonun verisi yükleniyor…</p>';
+  if(pred.err)return errBox(pred.err);
+  const n=v=>parseFloat(v)||0,TH=pred.teams.home,TA=pred.teams.away,LH=TH.league,LA=TA.league;
+  const hn=esc(f.teams.home.name),an=esc(f.teams.away.name),hs=esc(f.teams.home.name.split(' ')[0]),as_=esc(f.teams.away.name.split(' ')[0]);
+  const s=f.fixture.status,live=LIVE.includes(s.short),done=DONE.includes(s.short),ht=['2H','ET','BT','P'].includes(s.short)||done;
+  const avg=(L,side,k)=>{const pl=L.fixtures.played[side]||0;return pl>=3?n(L.goals[k].average[side]):n(L.goals[k].average.total)};
+  const W=.65;
+  const attH=W*avg(LH,'home','for')+(1-W)*n(TH.last_5.goals.for.average),defA=W*avg(LA,'away','against')+(1-W)*n(TA.last_5.goals.against.average);
+  const attA=W*avg(LA,'away','for')+(1-W)*n(TA.last_5.goals.for.average),defH=W*avg(LH,'home','against')+(1-W)*n(TH.last_5.goals.against.average);
+  const rem=live?Math.max(0,90-(s.elapsed||0))/90:1,g0=live?f.goals.home||0:0,g1=live?f.goals.away||0:0;
+  const lh=Math.max(.05,(attH+defA)/2)*rem,la=Math.max(.05,(attA+defH)/2)*rem;
+  const fhShare=(L,k)=>{const m=L.goals[k].minute||{};const t=['0-15','16-30','31-45'].reduce((a,b)=>a+n(m[b]&&m[b].percentage),0);return t>0?t/100:.44};
+  const fh=(fhShare(LH,'for')+fhShare(LA,'against')+fhShare(LA,'for')+fhShare(LH,'against'))/4;
+  const M=[];for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)M.push({a:g0+i,b:g1+j,p:pois(lh,i)*pois(la,j)});
+  const P=fn=>M.reduce((t,x)=>t+(fn(x.a,x.b)?x.p:0),0);
+  const fM=[];const flh=lh/rem*fh,fla=la/rem*fh;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++)fM.push({a:i,b:j,p:pois(flh,i)*pois(fla,j)});
+  const FP=fn=>fM.reduce((t,x)=>t+(fn(x.a,x.b)?x.p:0),0);
+  const cards=L=>{const y=L.cards&&L.cards.yellow||{};const t=Object.values(y).reduce((a,v)=>a+(v&&v.total||0),0);const pl=L.fixtures.played.total||0;return pl?t/pl:0};
+  const yc=cards(LH)+cards(LA),yl=yc*rem;
+  const over=(l,line)=>{let c=0;for(let k=0;k<=Math.floor(line);k++)c+=pois(l,k);return 1-c};
+  const tot=lh+la,first=1-Math.exp(-tot);
+  const G=[
+   ['Maç sonucu',[['MS 1',P((a,b)=>a>b),(a,b)=>a>b],['MS X',P((a,b)=>a==b),(a,b)=>a==b],['MS 2',P((a,b)=>a<b),(a,b)=>a<b]]],
+   ['Çifte şans',[['1-X',P((a,b)=>a>=b),(a,b)=>a>=b],['1-2',P((a,b)=>a!=b),(a,b)=>a!=b],['X-2',P((a,b)=>a<=b),(a,b)=>a<=b]]],
+   ['Karşılıklı gol',[['KG Var',P((a,b)=>a>0&&b>0),(a,b)=>a>0&&b>0],['KG Yok',P((a,b)=>!(a>0&&b>0)),(a,b)=>!(a>0&&b>0)]]],
+   ['Toplam gol alt/üst',[0.5,1.5,2.5,3.5,4.5].flatMap(L=>[[`${String(L).replace('.',',')} Üst`,P((a,b)=>a+b>L),(a,b)=>a+b>L],[`${String(L).replace('.',',')} Alt`,P((a,b)=>a+b<L),(a,b)=>a+b<L]])],
+   ['Toplam gol aralığı',[['0-1 gol',P((a,b)=>a+b<=1),(a,b)=>a+b<=1],['2-3 gol',P((a,b)=>a+b>=2&&a+b<=3),(a,b)=>a+b>=2&&a+b<=3],['4-5 gol',P((a,b)=>a+b>=4&&a+b<=5),(a,b)=>a+b>=4&&a+b<=5],['6+ gol',P((a,b)=>a+b>=6),(a,b)=>a+b>=6]]],
+   ['Takım golleri',[[`${hs} 0,5 Üst`,P(a=>a>0),a=>a>0],[`${hs} 1,5 Üst`,P(a=>a>1),a=>a>1],[`${as_} 0,5 Üst`,P((a,b)=>b>0),(a,b)=>b>0],[`${as_} 1,5 Üst`,P((a,b)=>b>1),(a,b)=>b>1]]],
+   ['Handikap',[[`${hs} 2+ farkla kazanır`,P((a,b)=>a-b>=2),(a,b)=>a-b>=2],[`${as_} 2+ farkla kazanır`,P((a,b)=>b-a>=2),(a,b)=>b-a>=2],[`${hs} kaybetmez veya 1 farkla kaybeder`,P((a,b)=>b-a<=1),(a,b)=>b-a<=1]]],
+   ['Tek / çift',[['Toplam gol tek',P((a,b)=>(a+b)%2==1),(a,b)=>(a+b)%2==1],['Toplam gol çift',P((a,b)=>(a+b)%2==0),(a,b)=>(a+b)%2==0]]],
+   ['İlk gol',[[`İlk golü ${hs} atar`,lh/tot*first,null],[`İlk golü ${as_} atar`,la/tot*first,null],['Gol olmaz',1-first,(a,b)=>a+b==0]]]
+  ];
+  if(!ht&&!live||s.short=='1H')G.push(['İlk yarı',[['İY 1',FP((a,b)=>a>b),null],['İY X',FP((a,b)=>a==b),null],['İY 2',FP((a,b)=>a<b),null],['İY 0,5 Üst',FP((a,b)=>a+b>0),null],['İY 1,5 Üst',FP((a,b)=>a+b>1),null],['İY 1,5 Alt',FP((a,b)=>a+b<2),null]]]);
+  if(yc>0&&!live)G.push(['Sarı kart (iki takım)',[3.5,4.5,5.5].flatMap(L=>[[`${String(L).replace('.',',')} Üst`,over(yl,L),null],[`${String(L).replace('.',',')} Alt`,1-over(yl,L),null]])]);
+  const res=done?(fn=>fn?(fn(f.goals.home,f.goals.away)?'✓':'✗'):''):()=> '';
+  const odd=p=>p>0?(1/p).toFixed(2):'—';
+  const conf=p=>p>=.7?['Yüksek','r1']:p>=.55?['Orta','r2']:['Düşük','r3'];
+  const all=G.flatMap(([g,o])=>o.map(([l,p,fn])=>({g,l,p,fn}))).filter(x=>x.p<=.93&&x.p>=.5).sort((a,b)=>b.p-a.p).slice(0,12);
+  const top=[...M].sort((a,b)=>b.p-a.p).slice(0,5);
+  const LHp=LH.fixtures,LAp=LA.fixtures,pct1=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  const late=(L,k)=>{const m=L.goals[k].minute||{};return n(m['76-90']&&m['76-90'].percentage)+n(m['91-105']&&m['91-105'].percentage)};
+  const facts=(T,L,side,nm)=>{const sd=side=='home'?'iç sahada':'deplasmanda';return[
+    `${nm} ${sd} ${L.fixtures.played[side]} maç: ${L.fixtures.wins[side]}G ${L.fixtures.draws[side]}B ${L.fixtures.loses[side]}M`,
+    `${sd[0].toLocaleUpperCase('tr-TR')+sd.slice(1)} maç başı ${n(L.goals.for.average[side]).toFixed(1)} gol atıyor, ${n(L.goals.against.average[side]).toFixed(1)} yiyor`,
+    `Sezonda ${L.clean_sheet.total}/${L.fixtures.played.total} maçta gol yemedi (${pct1(L.clean_sheet.total,L.fixtures.played.total)})`,
+    `Sezonda ${L.failed_to_score.total}/${L.fixtures.played.total} maçta gol atamadı (${pct1(L.failed_to_score.total,L.fixtures.played.total)})`,
+    `Son 5 maç: ${n(T.last_5.goals.for.average).toFixed(1)} attı, ${n(T.last_5.goals.against.average).toFixed(1)} yedi · form ${esc((L.form||'').slice(-5).replace(/W/g,'G').replace(/D/g,'B').replace(/L/g,'M'))}`,
+    `Gollerinin %${Math.round(late(L,'for'))}'i 76. dakikadan sonra`,
+    `Maç başı ${cards(L).toFixed(1)} sarı kart`]};
+  const h2h=(pred.h2h||[]).filter(x=>x.goals.home!=null).slice(0,6);
+  const hg=h2h.map(x=>(x.goals.home||0)+(x.goals.away||0));
+  return`<div class="box" style="margin-top:0"><b>Bu sezonun verisiyle hesaplandı.</b> ${hn} iç saha, ${an} deplasman istatistikleri (%${W*100}) ve son 5 maç (%${(1-W)*100}) birleştirildi. Beklenen gol${live?' (kalan süre)':''}: ${hn} ${lh.toFixed(2)}, ${an} ${la.toFixed(2)}.${done?` <b>Maç ${esc(f.goals.home)}–${esc(f.goals.away)} bitti:</b> ✓ tutan, ✗ tutmayan tahmin.`:''}</div>
+  <h3 style="margin-top:16px">En olası seçimler</h3>
+  <div class="scroll"><table><thead><tr><th>Bahis</th><th class="tl">Tür</th><th>Olasılık</th><th>Adil oran</th><th class="tl">Güven</th>${done?'<th>Sonuç</th>':''}</tr></thead><tbody>
+  ${all.map(x=>{const[c,k]=conf(x.p);return`<tr><td><b>${x.l}</b></td><td class="tl">${x.g}</td><td>${pct(x.p)}</td><td>${odd(x.p)}</td><td class="tl"><span class="rt ${k}">${c}</span></td>${done?`<td>${res(x.fn)}</td>`:''}</tr>`}).join('')}
+  </tbody></table></div>
+  <p class="small">Adil oran = 1 ÷ olasılık. Listede %50 ile %93 arasındaki seçimler var. Neredeyse kesin olanlar oranı çok düşük olduğu için gösterilmiyor.</p>
+  <h3 style="margin-top:16px">Tüm bahis türleri</h3>
+  <div class="ogrid">${G.map(([g,o])=>{const b=Math.max(...o.map(x=>x[1]));return`<div class="og"><b>${g}</b>${o.map(([l,p,fn])=>`<div class="or${p==b?' best':''}"><span>${l}</span><span>${pct(p)}</span><span>${odd(p)}</span>${done?`<span>${res(fn)}</span>`:''}</div>`).join('')}</div>`}).join('')}</div>
+  <div class="og" style="margin-top:12px"><b>En olası skorlar</b>${top.map(x=>`<div class="or"><span>${x.a} – ${x.b}</span><span>${pct(x.p)}</span><span>${odd(x.p)}</span>${done?`<span>${x.a==f.goals.home&&x.b==f.goals.away?'✓':''}</span>`:''}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">Öne çıkan istatistikler</h3>
+  <div class="grid2"><ul class="facts">${facts(TH,LH,'home',hn).map(x=>`<li>${x}</li>`).join('')}</ul><ul class="facts">${facts(TA,LA,'away',an).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  ${h2h.length?`<h3 style="margin-top:12px">Aralarındaki son ${h2h.length} maç</h3><p class="small">Maç başı ${(hg.reduce((a,b)=>a+b,0)/hg.length).toFixed(1)} gol · ${hg.filter(x=>x>2).length}/${hg.length} maçta 2,5 üst · ${h2h.filter(x=>x.goals.home>0&&x.goals.away>0).length}/${h2h.length} maçta karşılıklı gol</p><div class="scroll"><table><tbody>${h2h.map(x=>`<tr><td>${new Date(x.fixture.date).toLocaleDateString('tr-TR')}</td><td class="tl">${esc(x.teams.home.name)}</td><td>${esc(x.goals.home)} – ${esc(x.goals.away)}</td><td class="tl">${esc(x.teams.away.name)}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <div class="box"><b>Nasıl hesaplanıyor?</b> Ev sahibinin gol beklentisi = (iç saha gol ortalaması ve son 5 maç ortalaması + rakibin deplasmanda yediği gol ortalaması ve son 5 maçta yediği) ÷ 2. Deplasman için tersi. Her skorun olasılığı Poisson dağılımıyla, her bahis o skorların toplamı. İlk yarı, takımların gollerinin ilk 45 dakikaya düşen payından, sarı kart sezonun maç başı kart ortalamasından.<br><span class="small">Bunlar istatistiksel tahminlerdir, kesinlik yoktur. Korner ve faul verisi ücretsiz pakette yok. Bahis para kaybettirebilir ve 18 yaş altına yasaktır.</span></div>`;
+}
 function renderDetail(){
-  if(!det)return;const tabs=[['ozet','Özet'],['oyuncu','Oyuncular'],['tahmin','Tahmin']];
-  $('detail').innerHTML=board(det)+`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k==tab}">${l}</button>`).join('')}</div>`+(tab=='ozet'?ozet(det):tab=='oyuncu'?players(det):tahmin(det));
+  if(!det)return;const tabs=[['ozet','Özet'],['oyuncu','Oyuncular'],['oran','Oranlar'],['tahmin','Tahmin']];
+  $('detail').innerHTML=board(det)+`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k==tab}">${l}</button>`).join('')}</div>`+(tab=='ozet'?ozet(det):tab=='oyuncu'?players(det):tab=='oran'?oranlar(det):tahmin(det));
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.day!=null){day=+b.dataset.day;list=[];renderTop();loadList()}
@@ -288,8 +359,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.dataset.fav){const id=+b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);saveFav();renderDetail();renderList()}
   else if(b.dataset.back){history.length>1&&location.hash=='#mac'?history.back():showList()}
   else if(b.dataset.live){loadList();loadDetail()}
-  else if(b.dataset.id){cur=+b.dataset.id;side=0;pred=null;ana=null;clearTimeout(anaTimer);det=null;renderList();$('detail').innerHTML='<div class="sk" style="height:190px"></div>'+skel(5);$('app').classList.add('det');if(location.hash!='#mac')history.pushState(null,'','#mac');scrollTo(0,0);await loadDetail();if(tab=='tahmin')loadPred()}
-  else if(b.dataset.tab){tab=b.dataset.tab;renderDetail();if(tab=='tahmin'&&!pred&&det)loadPred()}
+  else if(b.dataset.id){cur=+b.dataset.id;side=0;pred=null;ana=null;clearTimeout(anaTimer);det=null;renderList();$('detail').innerHTML='<div class="sk" style="height:190px"></div>'+skel(5);$('app').classList.add('det');if(location.hash!='#mac')history.pushState(null,'','#mac');scrollTo(0,0);await loadDetail();if(tab=='tahmin')loadPred();else if(tab=='oran')loadPredOnly()}
+  else if(b.dataset.tab){tab=b.dataset.tab;renderDetail();if(tab=='tahmin'&&det&&(!pred||!ana))loadPred();else if(tab=='oran'&&!pred&&det)loadPredOnly()}
   else if(b.dataset.side!=null){side=+b.dataset.side;renderDetail()}});
 setInterval(()=>{if(document.hidden||day!=0)return;if(list.some(f=>LIVE.includes(f.fixture.status.short)))loadList();if(det&&LIVE.includes(det.fixture.status.short))loadDetail()},120000);
 function showList(){$('app').classList.remove('det')}
