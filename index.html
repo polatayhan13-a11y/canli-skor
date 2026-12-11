@@ -162,7 +162,7 @@ async function api(path){
   const j=await r.json().catch(()=>({hata:'Geçersiz yanıt'}));
   if(j.hata)throw new Error(j.hata);
   const e=j.errors&&(Array.isArray(j.errors)?j.errors:Object.values(j.errors));
-  if(e&&e.length)throw new Error('Veri servisi: '+e.join(' · '));
+  if(e&&e.length){const t=e.join(' · ');throw new Error(/request limit|requests/i.test(t)?"Bugünkü ücretsiz veri hakkı (günde 100 istek) doldu. Saat 03:00'te yenilenir.":'Veri servisi: '+t)}
   return j.response||[];
 }
 const errBox=e=>`<div class="err"><b>Veri alınamadı.</b><br>${esc(e.message)}</div>`;
@@ -387,7 +387,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.dataset.id){cur=+b.dataset.id;side=0;pred=null;ana=null;clearTimeout(anaTimer);det=null;renderList();$('detail').innerHTML='<div class="sk" style="height:190px"></div>'+skel(5);$('app').classList.add('det');if(location.hash!='#mac')history.pushState(null,'','#mac');scrollTo(0,0);await loadDetail();if(tab=='tahmin')loadPred();else if(tab=='oran')loadPredOnly()}
   else if(b.dataset.tab){tab=b.dataset.tab;renderDetail();if(tab=='tahmin'&&det&&(!pred||!ana))loadPred();else if(tab=='oran'&&!pred&&det)loadPredOnly()}
   else if(b.dataset.side!=null){side=+b.dataset.side;renderDetail()}});
-setInterval(()=>{if(document.hidden||day!=0)return;if(list.some(f=>LIVE.includes(f.fixture.status.short)))loadList();if(det&&LIVE.includes(det.fixture.status.short))loadDetail()},120000);
+setInterval(()=>{if(document.hidden||day!=0||$('quota').textContent=='Kalan hak: 0')return;if(list.some(f=>LIVE.includes(f.fixture.status.short)))loadList();if(det&&LIVE.includes(det.fixture.status.short))loadDetail()},120000);
 function showList(){$('app').classList.remove('det')}
 addEventListener('popstate',()=>{if(location.hash!='#mac')showList();else if(det)$('app').classList.add('det')});
 if(location.hash=='#mac')history.replaceState(null,'',location.pathname);

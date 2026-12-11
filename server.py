@@ -13,12 +13,34 @@ BASE = "https://v3.football.api-sports.io/"
 PORT = int(os.environ.get("PORT", "8787"))
 HOST = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"  # internette herkese, yerelde sadece bu bilgisayara
 # İzin verilen uç noktalar ve önbellek süreleri (saniye)
-ALLOWED = {"fixtures": 90, "predictions": 6 * 3600, "players/topscorers": 12 * 3600,
-           "players/topassists": 12 * 3600, "status": 30, "standings": 3600}
+ALLOWED = {"fixtures": 300, "predictions": 12 * 3600, "players/topscorers": 12 * 3600,
+           "players/topassists": 12 * 3600, "status": 300, "standings": 6 * 3600}
 
 CTX = ssl.create_default_context(cafile="/etc/ssl/cert.pem") if os.path.exists("/etc/ssl/cert.pem") else ssl.create_default_context()
 cache, lock = {}, threading.Lock()
 remaining = {"v": None}
+limit = {"until": 0.0}  # günlük hak bitince yarın 00:00 UTC'ye (03:00 TR) kadar veri servisine hiç gitme
+LIMIT_MSG = "Bugünkü ücretsiz veri hakkı (günde 100 istek) doldu. Saat 03:00'te yenilenir."
+
+
+def next_utc_midnight():
+    t = time.gmtime()
+    return time.time() + (86400 - (t.tm_hour * 3600 + t.tm_min * 60 + t.tm_sec)) + 60
+
+
+def body_errors(body):
+    try:
+        e = json.loads(body).get("errors")
+    except Exception:
+        return None
+    if not e:
+        return None
+    vals = list(e.values()) if isinstance(e, dict) else list(e)
+    txt = " · ".join(str(v) for v in vals)
+    if "request limit" in txt or "requests" in (e if isinstance(e, dict) else {}):
+        limit["until"] = next_utc_midnight()
+        remaining["v"] = "0"
+    return txt
 
 
 def key():
@@ -37,7 +59,11 @@ def key():
 def ttl_for(path, qs):
     t = ALLOWED[path]
     if path == "fixtures" and "id" in qs:
-        t = 45  # tek maç detayı: canlıysa sık yenilensin
+        t = 120  # tek maç detayı
+    elif path == "fixtures" and "date" in qs:
+        import datetime as _dt
+        d, today = qs["date"][0], _dt.date.today().isoformat()
+        t = 12 * 3600 if d < today else 3600 if d > today else 300  # geçmiş gün değişmez, yarın az değişir
     return t
 
 
@@ -51,6 +77,8 @@ def call(url):
     k = key()
     if not k:
         return 503, json.dumps({"hata": "API anahtarı yok. Yerelde .env dosyasına, internette (Render) Environment bölümüne API_FOOTBALL_KEY ekle."}).encode()
+    if time.time() < limit["until"]:
+        return 429, json.dumps({"hata": LIMIT_MSG}, ensure_ascii=False).encode()
     with tlock:
         wait = MIN_GAP - (time.time() - last_call["t"])
         if wait > 0:
@@ -63,6 +91,7 @@ def call(url):
             rem = r.headers.get("x-ratelimit-requests-remaining")
             if rem is not None:
                 remaining["v"] = rem
+            body_errors(body)  # hak bittiyse işaretle
             return 200, body
     except urllib.error.HTTPError as e:
         return e.code, json.dumps({"hata": f"Veri servisi {e.code} döndü: {e.reason}"}).encode()
@@ -79,10 +108,44 @@ def fetch(path, query):
         if hit and now - hit[0] < ttl_for(path, qs):
             return 200, hit[1]
     code, body = call(url)
-    if code == 200:
+    err = body_errors(body) if code == 200 else "x"
+    if not err:
         with lock:
             cache[url] = (now, body)
+        save_stale(url, body)
+        return code, body
+    # Hata: varsa son sağlam veriyi göster (hak bitince site boş kalmasın)
+    old = hit[1] if hit else load_stale(url)
+    if old:
+        return 200, old
+    if time.time() < limit["until"]:
+        return 429, json.dumps({"hata": LIMIT_MSG}, ensure_ascii=False).encode()
     return code, body
+
+
+import hashlib
+STALE = os.path.join(HERE, "veri", "son")
+os.makedirs(STALE, exist_ok=True)
+
+
+def _sp(url):
+    return os.path.join(STALE, hashlib.sha1(url.encode()).hexdigest() + ".json")
+
+
+def save_stale(url, body):
+    try:
+        with open(_sp(url), "wb") as f:
+            f.write(body)
+    except OSError:
+        pass
+
+
+def load_stale(url):
+    try:
+        with open(_sp(url), "rb") as f:
+            return f.read()
+    except OSError:
+        return None
 
 
 # ---------- Geçmiş maç analizi (diskte kalıcı önbellek) ----------
@@ -90,6 +153,7 @@ import datetime as dt
 DATA = os.path.join(HERE, "veri")
 os.makedirs(DATA, exist_ok=True)
 DONE = {"FT", "AET", "PEN"}
+oldest_ok = {"d": None}  # ücretsiz paket eski günleri vermiyor: bir kez öğrenince bir daha sorma
 jobs, jlock = {}, threading.Lock()
 
 
@@ -193,9 +257,13 @@ def run_job(key_, home, away, league, n):
         for i in range(1, 71):
             d = today - dt.timedelta(days=i)
             j.update(mesaj=f"Geçmiş günler taranıyor: {d.strftime('%d.%m')}", adim=i, toplam=70)
+            if oldest_ok["d"] and d < oldest_ok["d"] and not os.path.exists(os.path.join(DATA, f"gun_{d.isoformat()}.json")):
+                notes.append(f"{d.isoformat()} ve öncesi alınamadı (ücretsiz paket eski günleri vermiyor)"); break
             try:
                 lst, _ = day_list(d)
             except ApiError as e:
+                if "request limit" not in str(e) and "hakkı" not in str(e):
+                    oldest_ok["d"] = d + dt.timedelta(days=1)
                 notes.append(f"{d.isoformat()} ve öncesi alınamadı ({e})"); break
             for f in lst:
                 if f["st"] not in DONE:  # rakip ve turnuva fark etmez: takımın son maçları
