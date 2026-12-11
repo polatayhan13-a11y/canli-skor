@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: canli-skor
+    runtime: python
+    plan: free
+    buildCommand: "python --version"
+    startCommand: "python server.py"
+    envVars:
+      - key: API_FOOTBALL_KEY
+        sync: false
