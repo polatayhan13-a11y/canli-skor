@@ -125,7 +125,7 @@ window.addEventListener('error',e=>{const d=document.createElement('div');d.clas
 window.addEventListener('unhandledrejection',e=>{const d=document.createElement('div');d.className='err';d.style.margin='16px';d.textContent='Sayfa hatası: '+(e.reason&&e.reason.message||e.reason);document.body.prepend(d)});
 </script>
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const LIGS=[['top','Öne çıkanlar'],['fav','Favorilerim'],['203','Süper Lig'],['204','1. Lig'],['206','Türkiye Kupası'],['2','Şampiyonlar Ligi'],['3','Avrupa Ligi'],['848','Konferans Ligi'],['39','Premier Lig'],['140','La Liga'],['135','Serie A'],['78','Bundesliga'],['61','Ligue 1'],['all','Tüm ligler']];
@@ -297,7 +297,7 @@ addEventListener('popstate',()=>{if(location.hash!='#mac')showList();else if(det
 if(location.hash=='#mac')history.replaceState(null,'',location.pathname);
 try{const v=localStorage.getItem('cs-lig');if(v&&LIGS.some(x=>x[0]==v))lig=v}catch(_){}
 renderTop();loadList();
-}
+})();
 </script>
 </body>
 </html>
