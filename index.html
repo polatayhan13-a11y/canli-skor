@@ -12,7 +12,8 @@
    COLOUR pitch green field, white, coral for live
    TYPE Barlow Condensed for scores and titles + Barlow for text
    LAYOUT laptop: match list left, match centre right; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a120f);--ink:light-dark(#0d1a14,#e9f2ee);--mut:light-dark(#5b6b63,#93a59c);--line:light-dark(#e2e8e4,#1f2c26);--card:light-dark(#f4f7f5,#111c17);--pitch:light-dark(#0e5a3a,#083222);--pitch2:light-dark(#11663f,#14794c);--live:#ff5a47;--good:light-dark(#0f8a4f,#3ccf86);--mid:light-dark(#a07b00,#e2c044);--home:#1f6feb;--away:#e4572e}
+:root{color-scheme:light dark;--bg:#fff;--ink:#0d1a14;--mut:#5b6b63;--line:#e2e8e4;--card:#f4f7f5;--pitch:#0e5a3a;--pitch2:#11663f;--live:#ff5a47;--good:#0f8a4f;--mid:#a07b00;--home:#1f6feb;--away:#e4572e}
+@media(prefers-color-scheme:dark){:root{--bg:#0a120f;--ink:#e9f2ee;--mut:#93a59c;--line:#1f2c26;--card:#111c17;--pitch:#083222;--pitch2:#14794c;--good:#3ccf86;--mid:#e2c044}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
