@@ -119,6 +119,11 @@ th:first-child,td:first-child,.tl{text-align:left}
   </section>
   <section id="detsec"><button class="back" data-back="1">← Maçlar</button><div id="detail" aria-live="polite"><p class="empty">Soldan bir maç seç.</p></div></section>
 </main>
+<noscript><div class="err" style="margin:16px">Bu tarayıcıda JavaScript kapalı. Safari → Ayarlar → Güvenlik → "JavaScript'i etkinleştir" kutusunu işaretle.</div></noscript>
+<script>
+window.addEventListener('error',e=>{const d=document.createElement('div');d.className='err';d.style.margin='16px';d.textContent='Sayfa hatası: '+e.message+' (satır '+e.lineno+':'+e.colno+')';document.body.prepend(d)});
+window.addEventListener('unhandledrejection',e=>{const d=document.createElement('div');d.className='err';d.style.margin='16px';d.textContent='Sayfa hatası: '+(e.reason&&e.reason.message||e.reason);document.body.prepend(d)});
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
