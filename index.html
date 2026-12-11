@@ -42,6 +42,19 @@ h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);padding-top:8px}.app.det #listsec{display:none}.app:not(.det) #detsec{display:none}.back{display:block}}
 .lg{font:700 15px Barlow,sans-serif;color:var(--mut);margin:14px 0 2px;display:flex;gap:8px;align-items:center}
 .lg img{width:18px;height:18px;object-fit:contain}
+.srch{max-width:1340px;margin:0 auto;padding:0 0 12px}
+.srch input{width:100%;box-sizing:border-box;min-height:42px;border:0;border-radius:21px;padding:0 16px;font:500 16px Barlow,sans-serif;background:rgba(255,255,255,.14);color:#fff;outline:none}
+.srch input::placeholder{color:rgba(255,255,255,.65)}
+.srch input:focus{background:rgba(255,255,255,.22)}
+details.ct{border-bottom:1px solid var(--line)}
+details.ct>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 4px;font:700 17px Barlow,sans-serif;min-height:44px;box-sizing:border-box}
+details.ct>summary::-webkit-details-marker{display:none}
+details.ct>summary img{width:22px;height:16px;object-fit:cover;border-radius:2px}
+details.ct>summary .cn{margin-left:auto;color:var(--mut);font-weight:600;font-size:14px}
+details.ct>summary::after{content:'›';color:var(--mut);font-size:20px;transition:transform .15s}
+details.ct[open]>summary::after{transform:rotate(90deg)}
+details.ct .lg{margin-top:6px}
+.wsum{color:var(--mut);font-size:14px;margin:10px 4px 4px}
 .m{display:grid;grid-template-columns:50px 20px minmax(0,1fr) 26px;gap:0 10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 6px;color:inherit;font:inherit;cursor:pointer;min-height:44px}
 .m:hover{background:var(--card)}.m[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--pitch2)}
 button:focus-visible{outline:3px solid var(--live);outline-offset:-3px}
@@ -119,6 +132,7 @@ th:first-child,td:first-child,.tl{text-align:left}
     <button class="ico" data-live="1" aria-label="Yenile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
   <div class="days" id="days" role="group" aria-label="Gün"></div>
   <nav class="chips" id="chips" aria-label="Lig"></nav>
+  <div class="srch"><input id="q" type="search" placeholder="Takım, lig ya da ülke ara (ör. Kenya)" autocomplete="off" aria-label="Maç ara"></div>
 </header>
 <main class="app" id="app">
   <section aria-label="Maçlar" id="listsec">
@@ -135,7 +149,7 @@ window.addEventListener('unhandledrejection',e=>{const d=document.createElement(
 (function(){
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const LIGS=[['top','Öne çıkanlar'],['fav','Favorilerim'],['203','Süper Lig'],['204','1. Lig'],['206','Türkiye Kupası'],['2','Şampiyonlar Ligi'],['3','Avrupa Ligi'],['848','Konferans Ligi'],['39','Premier Lig'],['140','La Liga'],['135','Serie A'],['78','Bundesliga'],['61','Ligue 1'],['all','Tüm ligler']];
+const LIGS=[['top','Öne çıkanlar'],['all','🌍 Tüm dünya'],['fav','Favorilerim'],['203','Süper Lig'],['204','1. Lig'],['206','Türkiye Kupası'],['2','Şampiyonlar Ligi'],['3','Avrupa Ligi'],['848','Konferans Ligi'],['39','Premier Lig'],['140','La Liga'],['135','Serie A'],['78','Bundesliga'],['61','Ligue 1']];
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('cs-fav')||'[]'))}catch(_){}
 const saveFav=()=>{try{localStorage.setItem('cs-fav',JSON.stringify([...fav]))}catch(_){}};
 const skel=n=>Array.from({length:n},()=>'<div class="sk" style="height:52px;margin:8px 0"></div>').join('');
@@ -166,15 +180,26 @@ async function loadList(){
   catch(e){$('list').innerHTML=errBox(e)}
   document.querySelector('.ico').classList.remove('spin');
 }
+const ULKE=(()=>{let dn=null;try{dn=new Intl.DisplayNames(['tr'],{type:'region'})}catch(_){}const fix={World:'Dünya',England:'İngiltere',Scotland:'İskoçya',Wales:'Galler','Northern-Ireland':'Kuzey İrlanda'};return lg=>{const c=lg.country||'';if(fix[c])return fix[c];const m=/flags\/([a-z]{2})\.svg/.exec(lg.flag||'');if(dn&&m){try{const n=dn.of(m[1].toUpperCase());if(n&&n.length>2)return n}catch(_){}}return c.replace(/-/g,' ')}})();
+let q='';const acik=new Set();const norm=t=>String(t||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function renderList(){
   const isFav=x=>fav.has(x.teams.home.id)||fav.has(x.teams.away.id);
   let L=list;if(lig=='top'){const f=L.filter(x=>TOP.includes(x.league.id));if(f.length)L=f}else if(lig=='fav')L=L.filter(isFav);else if(lig!='all')L=L.filter(x=>x.league.id==+lig);
-  const favs=lig=='fav'?[]:list.filter(isFav);
-  if(!L.length&&!favs.length){$('list').innerHTML=`<p class="empty">${lig=='fav'?(fav.size?'Favori takımlarının bu gün maçı yok.':'Henüz favori takımın yok. Bir maçı açıp takımın yanındaki yıldıza dokun.'):'Bu gün bu ligde maç yok. Başka gün ya da lig seç.'}</p>`;return}
+  if(q){const w=norm(q).split(/\s+/).filter(Boolean);const hit=x=>{const h=norm([x.teams.home.name,x.teams.away.name,x.league.name,x.league.country,ULKE(x.league)].join(' '));return w.every(k=>h.includes(k))};L=(lig=='all'||lig=='top'?list:L).filter(hit)}
+  const favs=lig=='fav'||q?[]:list.filter(isFav);
+  if(!L.length&&!favs.length){$('list').innerHTML=`<p class="empty">${lig=='fav'?(fav.size?'Favori takımlarının bu gün maçı yok.':'Henüz favori takımın yok. Bir maçı açıp takımın yanındaki yıldıza dokun.'):(q?'Aramana uyan maç yok. Başka gün ya da başka bir kelime dene.':'Bu gün bu ligde maç yok. Başka gün ya da lig seç.')}</p>`;return}
   const g=new Map();L.slice().sort((a,b)=>{const ia=TOP.indexOf(a.league.id),ib=TOP.indexOf(b.league.id);return (ia<0?99:ia)-(ib<0?99:ib)||a.league.name.localeCompare(b.league.name)||a.fixture.timestamp-b.fixture.timestamp}).forEach(f=>{const k=f.league.id;if(!g.has(k))g.set(k,[]);g.get(k).push(f)});
   const row=f=>{const ns=f.goals.home==null;return`<button class="m" data-id="${f.fixture.id}" aria-current="${f.fixture.id==cur}">
     <span class="st ${LIVE.includes(f.fixture.status.short)?'live':''}">${esc(stTxt(f))}</span><img class="lo" src="${esc(f.teams.home.logo)}" alt="" loading="lazy"><span class="tn">${esc(f.teams.home.name)}</span><span class="gs">${ns?'':esc(f.goals.home)}</span>
     <img class="lo" src="${esc(f.teams.away.logo)}" alt="" loading="lazy"><span class="tn">${esc(f.teams.away.name)}</span><span class="gs">${ns?'':esc(f.goals.away)}</span></button>`};
+  if(lig=='all'||q){
+    const lgBlock=fs=>`<div class="lg"><img src="${esc(fs[0].league.logo)}" alt="" loading="lazy">${esc(fs[0].league.name)}</div>`+fs.map(row).join('');
+    const C=new Map();[...g.values()].forEach(fs=>{const k=ULKE(fs[0].league);if(!C.has(k))C.set(k,{flag:fs[0].league.flag,ls:[]});C.get(k).ls.push(fs)});
+    const pri=k=>k=='Türkiye'?0:k=='Dünya'?1:2;
+    const cs=[...C.entries()].sort((a,b)=>pri(a[0])-pri(b[0])||a[0].localeCompare(b[0],'tr'));
+    const nM=cs.reduce((t,[,v])=>t+v.ls.reduce((a,fs)=>a+fs.length,0),0),open=q||cs.length<=3;
+    $('list').innerHTML=(favs.length?`<div class="lg favh">★ Favori takımlarım</div>`+favs.map(row).join(''):'')+`<p class="wsum">${cs.length} ülke · ${g.size} lig · ${nM} maç</p>`+cs.map(([k,v])=>{const n=v.ls.reduce((a,fs)=>a+fs.length,0),lv=v.ls.some(fs=>fs.some(f=>LIVE.includes(f.fixture.status.short)));return`<details class="ct" data-ct="${esc(k)}"${open||acik.has(k)||v.ls.some(fs=>fs.some(f=>f.fixture.id==cur))?' open':''}><summary>${v.flag?`<img src="${esc(v.flag)}" alt="" loading="lazy">`:'🌍'}${esc(k)}<span class="cn">${lv?'<span class="st live">CANLI</span> ':''}${n} maç</span></summary>${v.ls.map(lgBlock).join('')}</details>`}).join('');
+    return}
   $('list').innerHTML=(favs.length?`<div class="lg favh">★ Favori takımlarım</div>`+favs.map(row).join(''):'')+[...g.values()].slice(0,lig=='all'?60:20).map(fs=>`<div class="lg"><img src="${esc(fs[0].league.logo)}" alt="" loading="lazy">${esc(fs[0].league.country)} · ${esc(fs[0].league.name)}</div>`+fs.map(row).join('')).join('');
 }
 async function loadDetail(){
@@ -367,6 +392,8 @@ function showList(){$('app').classList.remove('det')}
 addEventListener('popstate',()=>{if(location.hash!='#mac')showList();else if(det)$('app').classList.add('det')});
 if(location.hash=='#mac')history.replaceState(null,'',location.pathname);
 try{const v=localStorage.getItem('cs-lig');if(v&&LIGS.some(x=>x[0]==v))lig=v}catch(_){}
+$('list').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ct&&!q){d.open?acik.add(d.dataset.ct):acik.delete(d.dataset.ct)}},true);
+{let t=0;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim();renderList()},150)})}
 renderTop();loadList();
 })();
 </script>
