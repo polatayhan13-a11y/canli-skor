@@ -688,7 +688,7 @@ function taktik(f){
     <div class="grid2">${[0,1].map(i=>`<div class="og"><b>${nm(i)}</b><div class="tags">${tags(M[i]).map(([e,t])=>`<span>${e} ${t}</span>`).join('')}</div>${M[i].v.map(([e,l,v])=>`<div class="pr"><span>${e} ${l}</span><div class="tr"><i style="width:${v||0}%;background:${i?c1:c0}"></i></div><span>${v==null?'—':v}</span></div>`).join('')}</div>`).join('')}</div>
     <p class="small">Puanlar 0–100 arası. Pres ve baskı: rakibin pas isabetini ne kadar düşürdüğü. Dikine oyun: pas başına şut. Sertlik: faul ve kartlar. — işareti: bu lig için o veri yok.</p>`;
   }else prof='<p class="small" style="margin-top:14px">Oyun tarzı grafikleri maç başlayınca, ilk istatistikler gelince görünür.</p>';
-  const lu=L.length==2&&L[0].startXI&&L[0].startXI.length,K=(lu?'':notHtml(notFor(f),f,dots,[c0,c1]))+kimHtml(f,dots,[c0,c1]);
+  const lu=L.length==2&&L[0].startXI&&L[0].startXI.length,nf=notFor(f),K=(lu?'':notHtml(nf,f,dots,[c0,c1]))+(nf&&nf.taktik_ev&&f.goals.home==null?kimNot(nf,f):kimHtml(f,dots,[c0,c1]));
   return lu?`<h3>Dizilişler</h3>`+pitch+prof+K:`<h3>Dizilişler</h3>`+pitch+K+prof;
 }
 
@@ -758,6 +758,44 @@ function notFor(f){
   const id=f.fixture.id,d=String(f.fixture.date||'').slice(0,10),h=araKey(f.teams.home.name),a=araKey(f.teams.away.name);
   return NOTLAR.maclar.find(n=>n.id==id)||NOTLAR.maclar.find(n=>!n.id&&n.tarih==d&&h.includes(n.ara[0])&&a.includes(n.ara[1]))||null;
 }
+const OFF=f=>!!(f&&f.goals&&f.goals.home==null&&!f.yedek&&notFor(f));
+const tbl=t=>t?`<p class="small" style="margin:4px 0 0">📊 ${t.sira}. sıra · ${t.p} puan · ${t.o} maç ${t.g}G ${t.b}B ${t.m}M · ${t.ag} attı, ${t.yg} yedi</p>`:'';
+function kimNot(n,f){
+  if(!n||!n.taktik_ev)return'';
+  const ad=[f.teams.home.name,f.teams.away.name].map(esc),T=[n.taktik_ev,n.taktik_dep],C=['#5aa0ff','#ff8a4c'];
+  const sp=[T[0].seviye[0][2],T[1].seviye[0][2]],top=sp[0]+sp[1]||1,p0=Math.round(sp[0]/top*100);
+  return`<h3 style="margin-top:20px">Takımların oyun kimliği</h3><p class="small">Puan durumu, gol sayıları, diziliş ve teknik direktörün bilinen tarzından çıkarıldı. Veri hakkı harcamaz.</p>
+   <div class="ptw"><div class="ptbar"><i style="width:${p0}%;background:linear-gradient(90deg,#3d8bff,#5aa0ff)">${p0}%</i><i style="width:${100-p0}%;background:linear-gradient(90deg,#ff9a5c,#ff7a45)">${100-p0}%</i></div><div class="ptl"><span>${ad[0]}</span><span>Beklenen topa sahip olma</span><span>${ad[1]}</span></div></div>
+   <div class="grid2">${[0,1].map(i=>`<div class="og"><b>${ad[i]}</b><p class="small" style="margin:4px 0 6px">${esc(T[i].ozet)}</p><div class="tags">${T[i].etiketler.map(([e,t])=>`<span>${e} ${esc(t)}</span>`).join('')}</div>${T[i].seviye.map(([e,l,v])=>`<div class="pr"><span>${e} ${l}</span><div class="tr"><i style="width:${v}%;background:${C[i]}"></i></div><span>${v}</span></div>`).join('')}</div>`).join('')}</div>
+   <div class="senaryo"><b>🧠 Maç nasıl geçebilir?</b><p style="margin:6px 0 0">${senaryoNot(n,ad)}</p></div>
+   <p class="small">Puanlar 0–100 arası ve tahminidir. Maç başlayınca canlı istatistiklerle gerçek oyun tarzı grafiği gelir.</p>`;
+}
+function senaryoNot(n,ad){
+  const [a,b]=[n.taktik_ev.seviye,n.taktik_dep.seviye],t=n.tahmin||{},s=[];
+  const sa=a[0][2]-b[0][2];
+  s.push(Math.abs(sa)<8?'Topa sahip olma dengeli geçebilir.':`${sa>0?ad[0]:ad[1]} topu daha çok tutacak, ${sa>0?ad[1]:ad[0]} geçişlerde fırsat arayacak.`);
+  if(a[1][2]>=65||b[1][2]>=65)s.push(`${a[1][2]>=b[1][2]?ad[0]:ad[1]} önde baskı yaparak rakibin oyun kurmasını zorlaştırmaya çalışacak.`);
+  if(a[3][2]>=70&&b[4][2]<=45)s.push(`${ad[0]} hücumu, ${ad[1]} savunmasının zayıf yanını zorlayabilir.`);
+  if(b[3][2]>=70&&a[4][2]<=45)s.push(`${ad[1]} hücumu, ${ad[0]} savunmasının zayıf yanını zorlayabilir.`);
+  if(t.ust25!=null)s.push(t.ust25>=58?'Gollü bir maç bekleniyor.':t.ust25<=42?'Az gollü, kontrollü bir maç bekleniyor.':'Gol beklentisi orta seviyede.');
+  return s.join(' ');
+}
+function tahminNot(n,f){
+  const t=n&&n.tahmin;if(!t)return'<p class="empty">Bu maç için tahmin yok.</p>';
+  const ad=[f.teams.home.name,f.teams.away.name].map(esc),bar=(l,v,c)=>`<div class="pr"><span>${l}</span><div class="tr"><i style="width:${v}%;background:${c}"></i></div><span>${v}%</span></div>`;
+  const fav=t.ev>=t.dep+10?ad[0]:t.dep>=t.ev+10?ad[1]:null;
+  return`<h3>Bizim tahminimiz</h3><p class="small">Puan durumundaki gol ortalamalarından (iç saha avantajı dahil) Poisson modeliyle hesaplandı. Veri hakkı harcamaz.</p>
+   <div class="grid2"><div class="og">${bar(ad[0]+' kazanır',t.ev,'var(--home)')}${bar('Beraberlik',t.x,'#9aa4b2')}${bar(ad[1]+' kazanır',t.dep,'var(--away)')}</div>
+   <div class="og">${bar('2,5 üst',t.ust25,'#a78bfa')}${bar('Karşılıklı gol',t.kg,'#34d399')}<p style="margin:8px 0 0">En olası skor: <b>${esc(t.skor)}</b></p><p class="small" style="margin:4px 0 0">Gol beklentisi: ${ad[0]} ${t.lh} · ${ad[1]} ${t.la}</p></div></div>
+   <p style="margin:10px 0">${fav?`<b>${fav}</b> bu maçın favorisi görünüyor.`:'İki takım da birbirine yakın, sonuç her yöne gidebilir.'}</p>
+   <div class="grid2"><div class="og"><b>${ad[0]}</b>${tbl(n.tablo_ev)}</div><div class="og"><b>${ad[1]}</b>${tbl(n.tablo_dep)}</div></div>
+   <div class="box"><span class="small">Kaynak: <a href="${esc((NOTLAR.tablo_kaynak||{}).url||'#')}" target="_blank" rel="noopener noreferrer">${esc((NOTLAR.tablo_kaynak||{}).ad||'Puan durumu')}</a>. Sakatlar ve son form modele dahil değil, Özet sekmesindeki notlara bak. İstatistiksel tahmindir, kesinlik yoktur. Bahis para kaybettirebilir ve 18 yaş altına yasaktır.</span></div>`;
+}
+function oyuncuNot(n,f){
+  const ad=[f.teams.home.name,f.teams.away.name].map(esc);
+  const blok=(m,e,t)=>`${tbl(t)}${m&&m.oyuncular&&m.oyuncular.length?`<p style="margin:10px 0 0"><b>Muhtemel 11${m.dizilis?' ('+esc(m.dizilis)+')':''}</b></p><div class="nxi">${m.oyuncular.map((x,i)=>`<span${i==0?' class="gk"':''}>${esc(x)}</span>`).join('')}</div>`:'<p class="small" style="margin:8px 0 0">Muhtemel 11 haberlerde henüz yok.</p>'}${e&&e.length?`<p style="margin:10px 0 4px"><b>Oynamayacak / şüpheli</b></p>`+e.map(x=>`<p class="small" style="margin:2px 0">${x.durum=='Yok'?'⛔':'❓'} ${esc(x.ad)}${x.neden&&x.neden!='—'?' · '+esc(x.neden):''}</p>`).join(''):''}`;
+  return`<h3>Kadrolar (maç öncesi)</h3><div class="grid2"><div class="og"><b>${ad[0]}</b>${blok(n.muhtemel_ev,n.eksik_ev,n.tablo_ev)}</div><div class="og"><b>${ad[1]}</b>${blok(n.muhtemel_dep,n.eksik_dep,n.tablo_dep)}</div></div><p class="small">Oyuncu puanları ve maç istatistikleri maç başlayınca gelir.</p>`;
+}
 function notXi(m){
   /* haber kaynağının sırası: kaleci, savunma (sağdan sola), orta saha, forvet */
   if(!m||!m.oyuncular||m.oyuncular.length!=11)return null;
@@ -778,7 +816,7 @@ function notHtml(n,f,dots,cols){
   const saha=dots&&(X[0]||X[1])?`<div class="pwrap" style="margin-bottom:10px">${svgPitch((X[0]?dots(X[0],0,cols[0]):'')+(X[1]?dots(X[1],1,cols[1]):''))}</div><p class="small" style="text-align:center;margin:-4px 0 10px">Haberlere göre muhtemel 11 · ${X[0]?ad[0]+' '+esc(n.muhtemel_ev.dizilis):ad[0]+' (diziliş yok)'} — ${X[1]?esc(n.muhtemel_dep.dizilis)+' '+ad[1]:'(diziliş yok) '+ad[1]}</p>`:'';
   const tr=d=>new Date(d).toLocaleDateString('tr-TR');
   return`<div class="notb"><div class="noth"><b>📝 Maç öncesi notlar</b><span class="small">${tr(NOTLAR.guncelleme||n.tarih)} tarihli haber araştırması</span></div>
-   ${saha}<div class="grid2">${[0,1].map(i=>`<div class="og"><b>${ad[i]}</b>${fm(i?n.form_dep:n.form_ev)}${ek(i?n.eksik_dep:n.eksik_ev)}${mh(i?n.muhtemel_dep:n.muhtemel_ev)}</div>`).join('')}</div>
+   ${saha}<div class="grid2">${[0,1].map(i=>`<div class="og"><b>${ad[i]}</b>${tbl(i?n.tablo_dep:n.tablo_ev)}${fm(i?n.form_dep:n.form_ev)}${ek(i?n.eksik_dep:n.eksik_ev)}${mh(i?n.muhtemel_dep:n.muhtemel_ev)}</div>`).join('')}</div>
    ${n.notlar&&n.notlar.length?`<ul class="facts" style="margin-top:10px">${n.notlar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <p class="small" style="margin:8px 0 0">Kaynak: ${n.kaynaklar.map(k=>`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`).join(' · ')}. Haberlerden derlendi; resmî kadro maçtan önce açıklanır.</p></div>`;
 }
@@ -796,7 +834,7 @@ function ozet(f){
   <div><h3>Maç olayları</h3>${ev.length?ev.map(e=>`<div class="ev ${e.team.id==hid?'':'away'}"><span class="t">${esc(e.time.elapsed)}${e.time.extra?'+'+esc(e.time.extra):''}'</span><span>${evTxt(e)}</span></div>`).join(''):'<p class="empty">Henüz olay yok.</p>'}</div></div>`;
 }
 function players(f){
-  const P=f.players||[];if(!P.length)return'<p class="empty">Oyuncu istatistikleri maç başlayınca gelir.</p>';
+  const P=f.players||[];if(!P.length)return OFF(f)?oyuncuNot(notFor(f),f):'<p class="empty">Oyuncu istatistikleri maç başlayınca gelir.</p>';
   const T=P[side]||P[0],cls=r=>r>=7.5?'r1':r>=6.5?'r2':'r3';
   const rows=T.players.map(p=>({n:p.player.name,s:p.statistics[0]})).filter(x=>x.s.games.minutes).sort((a,b)=>(parseFloat(b.s.games.rating)||0)-(parseFloat(a.s.games.rating)||0));
   return`<div class="tgs">${P.map((t,i)=>`<button class="tg" data-side="${i}" aria-pressed="${i==side}">${esc(t.team.name)}</button>`).join('')}</div>
@@ -822,6 +860,7 @@ async function pollAna(){
 const over=(l,line)=>{let c=0;for(let k=0;k<=Math.floor(line);k++)c+=pois(l,k);return 1-c};
 const CONV=.30,KPC=.12;
 function tahmin(f){
+  if(OFF(f))return tahminNot(notFor(f),f);
   if(!ana||ana.durum=='calisiyor'){const a=ana||{adim:0,toplam:1,mesaj:'Başlıyor'};return`<h3>Son 5 maç analizi hazırlanıyor</h3><div class="pr"><span>${esc(a.mesaj)}</span><span class="tr"><i style="width:${Math.round(a.adim/Math.max(1,a.toplam)*100)}%;background:var(--pitch2)"></i></span><span>${Math.round(a.adim/Math.max(1,a.toplam)*100)}%</span></div><p class="small">Ücretsiz pakette dakikada en fazla 10 istek yapılabildiği için ilk seferde birkaç dakika sürebilir. Çekilen her maç bilgisayarına kaydedilir, sonraki analizler çok daha hızlı ve hak harcamadan gelir.</p>`}
   if(ana.durum=='hata')return errBox(new Error(ana.mesaj));
   const V=ana.veri;let H=V.takimlar.ev,D=V.takimlar.dep;
@@ -962,8 +1001,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.dataset.faz){stopOyna();setFaz(b.dataset.faz);const o=document.querySelector('[data-oynat]');if(o)o.textContent='▶ Oynat'}
   else if(b.dataset.oynat){if(oyna){stopOyna();b.textContent='▶ Oynat'}else{b.textContent='⏸ Durdur';const nx=()=>{const i=FAZ.findIndex(x=>x[0]==tph);setFaz(FAZ[(i+1)%FAZ.length][0])};nx();oyna=setInterval(()=>{if(!document.querySelector('.tk')){stopOyna();return}nx()},2600)}}
   else if(b.dataset.kim){loadKim(true);renderDetail()}
-  else if(b.dataset.id){vtok++;stopOyna();kim=null;clearTimeout(kimTimer);cur=+b.dataset.id;side=0;pred=null;ana=null;clearTimeout(anaTimer);det=null;renderList();$('detail').innerHTML='<div class="sk" style="height:190px"></div>'+skel(5);$('app').classList.add('det');if(location.hash!='#mac')history.pushState(null,'','#mac');scrollTo(0,0);await loadDetail();if(tab=='tahmin')loadPred();else if(tab=='oran')loadPredOnly()}
-  else if(b.dataset.tab){tab=b.dataset.tab;renderDetail();if(tab=='tahmin'&&det&&(!pred||!ana))loadPred();else if(tab=='oran'&&!pred&&det)loadPredOnly();else if(tab=='taktik'&&det&&!kim)loadKim(false)}
+  else if(b.dataset.id){vtok++;stopOyna();kim=null;clearTimeout(kimTimer);cur=+b.dataset.id;side=0;pred=null;ana=null;clearTimeout(anaTimer);det=null;renderList();$('detail').innerHTML='<div class="sk" style="height:190px"></div>'+skel(5);$('app').classList.add('det');if(location.hash!='#mac')history.pushState(null,'','#mac');scrollTo(0,0);const lf=list.find(x=>x.fixture.id==cur);if(OFF(lf)){det=lf;renderDetail();if(tab=='oran')loadPredOnly();return}await loadDetail();if(tab=='tahmin')loadPred();else if(tab=='oran')loadPredOnly()}
+  else if(b.dataset.tab){tab=b.dataset.tab;renderDetail();if(tab=='tahmin'&&det&&!OFF(det)&&(!pred||!ana))loadPred();else if(tab=='oran'&&!pred&&det)loadPredOnly();else if(tab=='taktik'&&det&&!kim&&!OFF(det))loadKim(false)}
   else if(b.dataset.side!=null){side=+b.dataset.side;renderDetail()}});
 setInterval(()=>{if(document.hidden||day!=0||$('quota').textContent=='Kalan hak: 0')return;if(list.some(f=>LIVE.includes(f.fixture.status.short)))loadList();if(det&&LIVE.includes(det.fixture.status.short))loadDetail()},120000);
 function showList(){$('app').classList.remove('det')}

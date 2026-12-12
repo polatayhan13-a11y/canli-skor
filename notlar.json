@@ -65,7 +65,110 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 2,
+    "o": 14,
+    "g": 8,
+    "b": 3,
+    "m": 3,
+    "ag": 27,
+    "yg": 17,
+    "p": 27
+   },
+   "tablo_dep": {
+    "sira": 7,
+    "o": 14,
+    "g": 7,
+    "b": 1,
+    "m": 6,
+    "ag": 27,
+    "yg": 24,
+    "p": 22
+   },
+   "tahmin": {
+    "ev": 62,
+    "x": 17,
+    "dep": 21,
+    "skor": "2-1",
+    "ust25": 79,
+    "kg": 73,
+    "lh": 2.69,
+    "la": 1.53
+   },
+   "taktik_ev": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      53
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      57
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      73
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      58
+     ]
+    ],
+    "ozet": "2. sırada, 14 maçta 8 galibiyet 3 beraberlik 3 mağlubiyet, 27 attı 17 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🎯",
+      "Topa sahip olma ve geriden kurma"
+     ],
+     [
+      "⚡",
+      "Organize pres"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      63
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      64
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      39
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      73
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      40
+     ]
+    ],
+    "ozet": "7. sırada, 14 maçta 7 galibiyet 1 beraberlik 6 mağlubiyet, 27 attı 24 yedi. Teknik direktör Xabi Alonso.",
+    "hoca": "Xabi Alonso"
+   }
   },
   {
    "id": 1557514,
@@ -160,7 +263,123 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 3,
+    "o": 14,
+    "g": 7,
+    "b": 4,
+    "m": 3,
+    "ag": 21,
+    "yg": 15,
+    "p": 25
+   },
+   "tablo_dep": {
+    "sira": 5,
+    "o": 14,
+    "g": 6,
+    "b": 5,
+    "m": 3,
+    "ag": 19,
+    "yg": 12,
+    "p": 23
+   },
+   "tahmin": {
+    "ev": 37,
+    "x": 31,
+    "dep": 32,
+    "skor": "1-0",
+    "ust25": 32,
+    "kg": 40,
+    "lh": 1.05,
+    "la": 0.95
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "⚡",
+      "Yoğun ve yüksek pres"
+     ],
+     [
+      "🚀",
+      "Dikine, hızlı hücum"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      51
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      78
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      65
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      57
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      62
+     ]
+    ],
+    "ozet": "3. sırada, 14 maçta 7 galibiyet 4 beraberlik 3 mağlubiyet, 21 attı 15 yedi. Teknik direktör Iraola.",
+    "hoca": "Iraola"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🎯",
+      "Topa sahip olmayı seviyor"
+     ],
+     [
+      "🔁",
+      "Kısa pas oyunu"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.9 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      62
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      60
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      40
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      52
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      70
+     ]
+    ],
+    "ozet": "5. sırada, 14 maçta 6 galibiyet 5 beraberlik 3 mağlubiyet, 19 attı 12 yedi. Teknik direktör Farke.",
+    "hoca": "Farke"
+   }
   },
   {
    "id": 1557511,
@@ -251,7 +470,111 @@
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
    ],
-   "form_ev": "BBMBB"
+   "form_ev": "BBMBB",
+   "tablo_ev": {
+    "sira": 16,
+    "o": 14,
+    "g": 2,
+    "b": 7,
+    "m": 5,
+    "ag": 15,
+    "yg": 18,
+    "p": 13
+   },
+   "tablo_dep": {
+    "sira": 6,
+    "o": 14,
+    "g": 5,
+    "b": 7,
+    "m": 2,
+    "ag": 26,
+    "yg": 13,
+    "p": 22
+   },
+   "tahmin": {
+    "ev": 19,
+    "x": 25,
+    "dep": 55,
+    "skor": "0-1",
+    "ust25": 42,
+    "kg": 44,
+    "lh": 0.81,
+    "la": 1.56
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      41
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      41
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      55
+     ]
+    ],
+    "ozet": "16. sırada, 14 maçta 2 galibiyet 7 beraberlik 5 mağlubiyet, 15 attı 18 yedi. Teknik direktör Arbeloa.",
+    "hoca": "Arbeloa"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      50
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      71
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      68
+     ]
+    ],
+    "ozet": "6. sırada, 14 maçta 5 galibiyet 7 beraberlik 2 mağlubiyet, 26 attı 13 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1557513,
@@ -307,7 +630,106 @@
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
    ],
-   "form_ev": "MMBMM"
+   "form_ev": "MMBMM",
+   "tablo_ev": {
+    "sira": 17,
+    "o": 14,
+    "g": 3,
+    "b": 3,
+    "m": 8,
+    "ag": 18,
+    "yg": 28,
+    "p": 12
+   },
+   "tablo_dep": {
+    "sira": 12,
+    "o": 14,
+    "g": 5,
+    "b": 4,
+    "m": 5,
+    "ag": 18,
+    "yg": 20,
+    "p": 19
+   },
+   "tahmin": {
+    "ev": 34,
+    "x": 23,
+    "dep": 42,
+    "skor": "1-1",
+    "ust25": 62,
+    "kg": 63,
+    "lh": 1.5,
+    "la": 1.68
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.0 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      38
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      50
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      49
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      30
+     ]
+    ],
+    "ozet": "17. sırada, 14 maçta 3 galibiyet 3 beraberlik 8 mağlubiyet, 18 attı 28 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      45
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      49
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      50
+     ]
+    ],
+    "ozet": "12. sırada, 14 maçta 5 galibiyet 4 beraberlik 5 mağlubiyet, 18 attı 20 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -346,7 +768,118 @@
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
    ],
-   "form_ev": "GBBBB"
+   "form_ev": "GBBBB",
+   "tablo_ev": {
+    "sira": 1,
+    "o": 14,
+    "g": 9,
+    "b": 4,
+    "m": 1,
+    "ag": 21,
+    "yg": 11,
+    "p": 31
+   },
+   "tablo_dep": {
+    "sira": 8,
+    "o": 14,
+    "g": 6,
+    "b": 4,
+    "m": 4,
+    "ag": 20,
+    "yg": 17,
+    "p": 22
+   },
+   "tahmin": {
+    "ev": 55,
+    "x": 26,
+    "dep": 19,
+    "skor": "1-0",
+    "ust25": 38,
+    "kg": 40,
+    "lh": 1.48,
+    "la": 0.73
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🧠",
+      "Pozisyon oyunu ve sabır"
+     ],
+     [
+      "🎯",
+      "Duran toplarda çok tehlikeli"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.8 gol yiyor)"
+     ],
+     [
+      "🏆",
+      "Zirvede: 1. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      68
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      70
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      40
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      57
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      72
+     ]
+    ],
+    "ozet": "1. sırada, 14 maçta 9 galibiyet 4 beraberlik 1 mağlubiyet, 21 attı 11 yedi. Teknik direktör Arteta.",
+    "hoca": "Arteta"
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      48
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      54
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      58
+     ]
+    ],
+    "ozet": "8. sırada, 14 maçta 6 galibiyet 4 beraberlik 4 mağlubiyet, 20 attı 17 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -410,7 +943,127 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 20,
+    "o": 14,
+    "g": 2,
+    "b": 2,
+    "m": 10,
+    "ag": 18,
+    "yg": 35,
+    "p": 8
+   },
+   "tablo_dep": {
+    "sira": 19,
+    "o": 14,
+    "g": 2,
+    "b": 5,
+    "m": 7,
+    "ag": 18,
+    "yg": 30,
+    "p": 11
+   },
+   "tahmin": {
+    "ev": 43,
+    "x": 20,
+    "dep": 38,
+    "skor": "2-2",
+    "ust25": 81,
+    "kg": 78,
+    "lh": 2.24,
+    "la": 2.1
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🎯",
+      "Duran toplarda etkili"
+     ],
+     [
+      "🔀",
+      "Rakibe göre esnek plan"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.5 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 20. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      29
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      58
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      62
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      49
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      12
+     ]
+    ],
+    "ozet": "20. sırada, 14 maçta 2 galibiyet 2 beraberlik 10 mağlubiyet, 18 attı 35 yedi. Teknik direktör Thomas Frank.",
+    "hoca": "Thomas Frank"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.1 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 19. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      37
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      50
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      49
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      25
+     ]
+    ],
+    "ozet": "19. sırada, 14 maçta 2 galibiyet 5 beraberlik 7 mağlubiyet, 18 attı 30 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1570489,
@@ -526,7 +1179,135 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 20,
+    "o": 15,
+    "g": 0,
+    "b": 5,
+    "m": 10,
+    "ag": 13,
+    "yg": 34,
+    "p": 5
+   },
+   "tablo_dep": {
+    "sira": 1,
+    "o": 16,
+    "g": 15,
+    "b": 0,
+    "m": 1,
+    "ag": 62,
+    "yg": 18,
+    "p": 45
+   },
+   "tahmin": {
+    "ev": 4,
+    "x": 8,
+    "dep": 88,
+    "skor": "0-3",
+    "ust25": 79,
+    "kg": 50,
+    "lh": 0.72,
+    "la": 3.5
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.9)"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.3 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 20. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      31
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      47
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      33
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      21
+     ]
+    ],
+    "ozet": "20. sırada, 15 maçta 0 galibiyet 5 beraberlik 10 mağlubiyet, 13 attı 34 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "📏",
+      "Çok yüksek savunma hattı ve ofsayt tuzağı"
+     ],
+     [
+      "⚡",
+      "Yoğun pres ve hızlı dikine hücum"
+     ],
+     [
+      "🔥",
+      "Maç başı 3.9 golle çok skorer"
+     ],
+     [
+      "🏆",
+      "Zirvede: 1. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      80
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      82
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      57
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      95
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      61
+     ]
+    ],
+    "ozet": "1. sırada, 16 maçta 15 galibiyet 0 beraberlik 1 mağlubiyet, 62 attı 18 yedi. Teknik direktör Flick.",
+    "hoca": "Flick"
+   }
   },
   {
    "id": 1570492,
@@ -630,7 +1411,101 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 8,
+    "o": 15,
+    "g": 6,
+    "b": 3,
+    "m": 6,
+    "ag": 24,
+    "yg": 20,
+    "p": 21
+   },
+   "tablo_dep": {
+    "sira": 13,
+    "o": 15,
+    "g": 5,
+    "b": 3,
+    "m": 7,
+    "ag": 18,
+    "yg": 28,
+    "p": 18
+   },
+   "tahmin": {
+    "ev": 66,
+    "x": 19,
+    "dep": 15,
+    "skor": "2-0",
+    "ust25": 61,
+    "kg": 55,
+    "lh": 2.21,
+    "la": 0.95
+   },
+   "taktik_ev": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      47
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      61
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      53
+     ]
+    ],
+    "ozet": "8. sırada, 15 maçta 6 galibiyet 3 beraberlik 6 mağlubiyet, 24 attı 20 yedi. Teknik direktör Iñigo Pérez.",
+    "hoca": "Iñigo Pérez"
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      42
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      46
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      35
+     ]
+    ],
+    "ozet": "13. sırada, 15 maçta 5 galibiyet 3 beraberlik 7 mağlubiyet, 18 attı 28 yedi. Teknik direktör Beñat San José.",
+    "hoca": "Beñat San José"
+   }
   },
   {
    "id": 1570484,
@@ -714,7 +1589,119 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 4,
+    "o": 15,
+    "g": 9,
+    "b": 3,
+    "m": 3,
+    "ag": 27,
+    "yg": 22,
+    "p": 30
+   },
+   "tablo_dep": {
+    "sira": 10,
+    "o": 15,
+    "g": 6,
+    "b": 2,
+    "m": 7,
+    "ag": 24,
+    "yg": 35,
+    "p": 20
+   },
+   "tahmin": {
+    "ev": 71,
+    "x": 14,
+    "dep": 15,
+    "skor": "3-1",
+    "ust25": 83,
+    "kg": 72,
+    "lh": 3.1,
+    "la": 1.39
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🎯",
+      "Teknik, topa sahip olan oyun"
+     ],
+     [
+      "🎨",
+      "Yaratıcı orta saha"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      65
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      57
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      40
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      68
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      49
+     ]
+    ],
+    "ozet": "4. sırada, 15 maçta 9 galibiyet 3 beraberlik 3 mağlubiyet, 27 attı 22 yedi. Teknik direktör Pellegrini.",
+    "hoca": "Pellegrini"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🎯",
+      "Topla oynamayı seven hücumcu oyun"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.3 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      53
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      58
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      46
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      61
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      18
+     ]
+    ],
+    "ozet": "10. sırada, 15 maçta 6 galibiyet 2 beraberlik 7 mağlubiyet, 24 attı 35 yedi. Teknik direktör José Alberto.",
+    "hoca": "José Alberto"
+   }
   },
   {
    "id": 1570488,
@@ -799,7 +1786,123 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 18,
+    "o": 15,
+    "g": 2,
+    "b": 6,
+    "m": 7,
+    "ag": 19,
+    "yg": 27,
+    "p": 12
+   },
+   "tablo_dep": {
+    "sira": 9,
+    "o": 15,
+    "g": 5,
+    "b": 5,
+    "m": 5,
+    "ag": 22,
+    "yg": 21,
+    "p": 20
+   },
+   "tahmin": {
+    "ev": 32,
+    "x": 25,
+    "dep": 43,
+    "skor": "1-1",
+    "ust25": 55,
+    "kg": 58,
+    "lh": 1.31,
+    "la": 1.57
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🎯",
+      "Topla oynamayı tercih eder"
+     ],
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 18. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      46
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      55
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      47
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      48
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      37
+     ]
+    ],
+    "ozet": "18. sırada, 15 maçta 2 galibiyet 6 beraberlik 7 mağlubiyet, 19 attı 27 yedi. Teknik direktör Luis Castro.",
+    "hoca": "Luis Castro"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🧱",
+      "Kompakt ve disiplinli savunma"
+     ],
+     [
+      "🏹",
+      "Pragmatik, kontra fırsatı arar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      36
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      48
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      59
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      56
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      51
+     ]
+    ],
+    "ozet": "9. sırada, 15 maçta 5 galibiyet 5 beraberlik 5 mağlubiyet, 22 attı 21 yedi. Teknik direktör Quique Sánchez Flores.",
+    "hoca": "Quique Sánchez Flores"
+   }
   },
   {
    "id": null,
@@ -857,7 +1960,106 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 3,
+    "o": 16,
+    "g": 11,
+    "b": 1,
+    "m": 4,
+    "ag": 35,
+    "yg": 20,
+    "p": 34
+   },
+   "tablo_dep": {
+    "sira": 15,
+    "o": 15,
+    "g": 4,
+    "b": 4,
+    "m": 7,
+    "ag": 13,
+    "yg": 21,
+    "p": 16
+   },
+   "tahmin": {
+    "ev": 74,
+    "x": 17,
+    "dep": 9,
+    "skor": "2-0",
+    "ust25": 56,
+    "kg": 42,
+    "lh": 2.26,
+    "la": 0.64
+   },
+   "taktik_ev": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      56
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      58
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      83
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      56
+     ]
+    ],
+    "ozet": "3. sırada, 16 maçta 11 galibiyet 1 beraberlik 4 mağlubiyet, 35 attı 20 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.9)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      41
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      33
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      51
+     ]
+    ],
+    "ozet": "15. sırada, 15 maçta 4 galibiyet 4 beraberlik 7 mağlubiyet, 13 attı 21 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -916,7 +2118,114 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 2,
+    "o": 16,
+    "g": 12,
+    "b": 1,
+    "m": 3,
+    "ag": 39,
+    "yg": 14,
+    "p": 37
+   },
+   "tablo_dep": {
+    "sira": 11,
+    "o": 15,
+    "g": 5,
+    "b": 4,
+    "m": 6,
+    "ag": 16,
+    "yg": 24,
+    "p": 19
+   },
+   "tahmin": {
+    "ev": 84,
+    "x": 11,
+    "dep": 5,
+    "skor": "2-0",
+    "ust25": 67,
+    "kg": 40,
+    "lh": 2.88,
+    "la": 0.55
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🔥",
+      "Maç başı 2.4 golle çok skorer"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.9 gol yiyor)"
+     ],
+     [
+      "🏆",
+      "Zirvede: 2. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      60
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      59
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      93
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      69
+     ]
+    ],
+    "ozet": "2. sırada, 16 maçta 12 galibiyet 1 beraberlik 3 mağlubiyet, 39 attı 14 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      43
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      41
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      44
+     ]
+    ],
+    "ozet": "11. sırada, 15 maçta 5 galibiyet 4 beraberlik 6 mağlubiyet, 16 attı 24 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1550233,
@@ -1031,7 +2340,135 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 15,
+    "o": 14,
+    "g": 4,
+    "b": 1,
+    "m": 9,
+    "ag": 14,
+    "yg": 27,
+    "p": 13
+   },
+   "tablo_dep": {
+    "sira": 18,
+    "o": 14,
+    "g": 2,
+    "b": 3,
+    "m": 9,
+    "ag": 17,
+    "yg": 33,
+    "p": 9
+   },
+   "tahmin": {
+    "ev": 46,
+    "x": 24,
+    "dep": 31,
+    "skor": "1-1",
+    "ust25": 59,
+    "kg": 61,
+    "lh": 1.7,
+    "la": 1.36
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🪽",
+      "Kanatlardan hızlı hücum"
+     ],
+     [
+      "⚡",
+      "Yüksek tempo"
+     ],
+     [
+      "🪽",
+      "4-3-3: kanat oyuncularıyla genişlik"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      44
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      61
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      56
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      38
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      32
+     ]
+    ],
+    "ozet": "15. sırada, 14 maçta 4 galibiyet 1 beraberlik 9 mağlubiyet, 14 attı 27 yedi. Teknik direktör Di Francesco.",
+    "hoca": "Di Francesco"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🧱",
+      "Kompakt blok"
+     ],
+     [
+      "🏹",
+      "Kontra atak"
+     ],
+     [
+      "🪽",
+      "4-3-3: kanat oyuncularıyla genişlik"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.4 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 18. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      27
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      49
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      61
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      46
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      18
+     ]
+    ],
+    "ozet": "18. sırada, 14 maçta 2 galibiyet 3 beraberlik 9 mağlubiyet, 17 attı 33 yedi. Teknik direktör D'Aversa.",
+    "hoca": "D'Aversa"
+   }
   },
   {
    "id": 1550228,
@@ -1126,7 +2563,127 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 12,
+    "o": 14,
+    "g": 5,
+    "b": 1,
+    "m": 8,
+    "ag": 11,
+    "yg": 21,
+    "p": 16
+   },
+   "tablo_dep": {
+    "sira": 17,
+    "o": 14,
+    "g": 3,
+    "b": 1,
+    "m": 10,
+    "ag": 10,
+    "yg": 26,
+    "p": 10
+   },
+   "tahmin": {
+    "ev": 45,
+    "x": 33,
+    "dep": 21,
+    "skor": "1-0",
+    "ust25": 24,
+    "kg": 30,
+    "lh": 1.05,
+    "la": 0.62
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "💎",
+      "4-3-2-1: kalabalık merkez, kanatlar beklere kalır"
+     ],
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.8)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      41
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      57
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      30
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      48
+     ]
+    ],
+    "ozet": "12. sırada, 14 maçta 5 galibiyet 1 beraberlik 8 mağlubiyet, 11 attı 21 yedi. Teknik direktör Pisacane.",
+    "hoca": "Pisacane"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "💪",
+      "Mücadeleci ve fiziksel"
+     ],
+     [
+      "🏹",
+      "Kontra ataklara dayalı"
+     ],
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.7)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      26
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      49
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      64
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      27
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      35
+     ]
+    ],
+    "ozet": "17. sırada, 14 maçta 3 galibiyet 1 beraberlik 10 mağlubiyet, 10 attı 26 yedi. Teknik direktör Nicola.",
+    "hoca": "Nicola"
+   }
   },
   {
    "id": 1550229,
@@ -1221,7 +2778,131 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 5,
+    "o": 14,
+    "g": 9,
+    "b": 2,
+    "m": 3,
+    "ag": 23,
+    "yg": 12,
+    "p": 29
+   },
+   "tablo_dep": {
+    "sira": 8,
+    "o": 14,
+    "g": 6,
+    "b": 4,
+    "m": 4,
+    "ag": 18,
+    "yg": 15,
+    "p": 22
+   },
+   "tahmin": {
+    "ev": 52,
+    "x": 30,
+    "dep": 19,
+    "skor": "1-0",
+    "ust25": 30,
+    "kg": 34,
+    "lh": 1.27,
+    "la": 0.64
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🎯",
+      "Topa sahip olmayı seviyor"
+     ],
+     [
+      "🔁",
+      "Geriden kısa pasla oyun kurar"
+     ],
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.9 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      73
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      67
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      35
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      62
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      70
+     ]
+    ],
+    "ozet": "5. sırada, 14 maçta 9 galibiyet 2 beraberlik 3 mağlubiyet, 23 attı 12 yedi. Teknik direktör Fabregas.",
+    "hoca": "Fabregas"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "↔️",
+      "Kanat beklerle genişlik"
+     ],
+     [
+      "🧱",
+      "Kompakt orta blok"
+     ],
+     [
+      "🛡️",
+      "3-4-3: üç stoper, kanat beklerle oynar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      48
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      59
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      49
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      62
+     ]
+    ],
+    "ozet": "8. sırada, 14 maçta 6 galibiyet 4 beraberlik 4 mağlubiyet, 18 attı 15 yedi. Teknik direktör Palladino.",
+    "hoca": "Palladino"
+   }
   },
   {
    "id": null,
@@ -1293,7 +2974,151 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 1,
+    "o": 14,
+    "g": 11,
+    "b": 3,
+    "m": 0,
+    "ag": 32,
+    "yg": 12,
+    "p": 36
+   },
+   "tablo_dep": {
+    "sira": 2,
+    "o": 14,
+    "g": 10,
+    "b": 3,
+    "m": 1,
+    "ag": 40,
+    "yg": 12,
+    "p": 33
+   },
+   "tahmin": {
+    "ev": 37,
+    "x": 25,
+    "dep": 38,
+    "skor": "1-1",
+    "ust25": 54,
+    "kg": 57,
+    "lh": 1.41,
+    "la": 1.42
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🔥",
+      "Yüksek tempo ve mücadele"
+     ],
+     [
+      "⚡",
+      "Agresif pres"
+     ],
+     [
+      "🪽",
+      "4-3-3: kanat oyuncularıyla genişlik"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.3 golle çok skorer"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.9 gol yiyor)"
+     ],
+     [
+      "🏆",
+      "Zirvede: 1. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      62
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      75
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      55
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      87
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      70
+     ]
+    ],
+    "ozet": "1. sırada, 14 maçta 11 galibiyet 3 beraberlik 0 mağlubiyet, 32 attı 12 yedi. Teknik direktör Gattuso.",
+    "hoca": "Gattuso"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🧲",
+      "Sahanın her yerinde adam adama baskı"
+     ],
+     [
+      "🚀",
+      "Kanat beklerle dikine hücum"
+     ],
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.9 golle çok skorer"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.9 gol yiyor)"
+     ],
+     [
+      "🏆",
+      "Zirvede: 2. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      67
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      84
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      60
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      95
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      70
+     ]
+    ],
+    "ozet": "2. sırada, 14 maçta 10 galibiyet 3 beraberlik 1 mağlubiyet, 40 attı 12 yedi. Teknik direktör Gasperini.",
+    "hoca": "Gasperini"
+   }
   },
   {
    "id": null,
@@ -1353,7 +3178,131 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 9,
+    "o": 14,
+    "g": 5,
+    "b": 4,
+    "m": 5,
+    "ag": 19,
+    "yg": 15,
+    "p": 19
+   },
+   "tablo_dep": {
+    "sira": 4,
+    "o": 14,
+    "g": 10,
+    "b": 3,
+    "m": 1,
+    "ag": 30,
+    "yg": 14,
+    "p": 33
+   },
+   "tahmin": {
+    "ev": 28,
+    "x": 28,
+    "dep": 45,
+    "skor": "0-1",
+    "ust25": 41,
+    "kg": 46,
+    "lh": 0.98,
+    "la": 1.33
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🧱",
+      "Önce sağlam savunma"
+     ],
+     [
+      "🏹",
+      "Fırsatçı geçiş ve kontra"
+     ],
+     [
+      "🪽",
+      "4-3-3: kanat oyuncularıyla genişlik"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      41
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      43
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      57
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      52
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      62
+     ]
+    ],
+    "ozet": "9. sırada, 14 maçta 5 galibiyet 4 beraberlik 5 mağlubiyet, 19 attı 15 yedi. Teknik direktör Allegri.",
+    "hoca": "Allegri"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🔁",
+      "Geriden oyun kurma"
+     ],
+     [
+      "🎭",
+      "İki 10 numara ile hatlar arası oyun"
+     ],
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🏆",
+      "Zirvede: 4. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      67
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      67
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      47
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      81
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      65
+     ]
+    ],
+    "ozet": "4. sırada, 14 maçta 10 galibiyet 3 beraberlik 1 mağlubiyet, 30 attı 14 yedi. Teknik direktör Amorim.",
+    "hoca": "Amorim"
+   }
   },
   {
    "id": null,
@@ -1418,7 +3367,127 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 3,
+    "o": 14,
+    "g": 10,
+    "b": 3,
+    "m": 1,
+    "ag": 40,
+    "yg": 21,
+    "p": 33
+   },
+   "tablo_dep": {
+    "sira": 13,
+    "o": 14,
+    "g": 4,
+    "b": 3,
+    "m": 7,
+    "ag": 18,
+    "yg": 22,
+    "p": 15
+   },
+   "tahmin": {
+    "ev": 78,
+    "x": 12,
+    "dep": 10,
+    "skor": "3-1",
+    "ust25": 81,
+    "kg": 65,
+    "lh": 3.24,
+    "la": 1.12
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "↔️",
+      "Kanat beklerle genişlik"
+     ],
+     [
+      "⚡",
+      "Hızlı geçiş hücumu"
+     ],
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.9 golle çok skorer"
+     ],
+     [
+      "🏆",
+      "Zirvede: 3. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      65
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      67
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      53
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      95
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      48
+     ]
+    ],
+    "ozet": "3. sırada, 14 maçta 10 galibiyet 3 beraberlik 1 mağlubiyet, 40 attı 21 yedi. Teknik direktör Chivu.",
+    "hoca": "Chivu"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "💎",
+      "4-3-1-2: kalabalık merkez, kanatlar beklere kalır"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      42
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      49
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      45
+     ]
+    ],
+    "ozet": "13. sırada, 14 maçta 4 galibiyet 3 beraberlik 7 mağlubiyet, 18 attı 22 yedi. Teknik direktör Abate.",
+    "hoca": "Abate"
+   }
   },
   {
    "id": 1575250,
@@ -1519,7 +3588,123 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 1,
+    "o": 12,
+    "g": 8,
+    "b": 3,
+    "m": 1,
+    "ag": 19,
+    "yg": 9,
+    "p": 27
+   },
+   "tablo_dep": {
+    "sira": 8,
+    "o": 12,
+    "g": 5,
+    "b": 3,
+    "m": 4,
+    "ag": 29,
+    "yg": 21,
+    "p": 18
+   },
+   "tahmin": {
+    "ev": 58,
+    "x": 23,
+    "dep": 20,
+    "skor": "1-0",
+    "ust25": 52,
+    "kg": 51,
+    "lh": 1.81,
+    "la": 0.95
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-1-4-2: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.8 gol yiyor)"
+     ],
+     [
+      "🏆",
+      "Zirvede: 1. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      57
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      58
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      60
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      74
+     ]
+    ],
+    "ozet": "1. sırada, 12 maçta 8 galibiyet 3 beraberlik 1 mağlubiyet, 19 attı 9 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.4 golle çok skorer"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      49
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      92
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      39
+     ]
+    ],
+    "ozet": "8. sırada, 12 maçta 5 galibiyet 3 beraberlik 4 mağlubiyet, 29 attı 21 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1575251,
@@ -1565,7 +3750,123 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 12,
+    "o": 12,
+    "g": 4,
+    "b": 2,
+    "m": 6,
+    "ag": 19,
+    "yg": 22,
+    "p": 14
+   },
+   "tablo_dep": {
+    "sira": 17,
+    "o": 12,
+    "g": 1,
+    "b": 4,
+    "m": 7,
+    "ag": 10,
+    "yg": 30,
+    "p": 7
+   },
+   "tahmin": {
+    "ev": 76,
+    "x": 15,
+    "dep": 9,
+    "skor": "2-0",
+    "ust25": 66,
+    "kg": 51,
+    "lh": 2.58,
+    "la": 0.8
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      43
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      60
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      36
+     ]
+    ],
+    "ozet": "12. sırada, 12 maçta 4 galibiyet 2 beraberlik 6 mağlubiyet, 19 attı 22 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.8)"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.5 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 17. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      33
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      48
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      32
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      12
+     ]
+    ],
+    "ozet": "17. sırada, 12 maçta 1 galibiyet 4 beraberlik 7 mağlubiyet, 10 attı 30 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -1659,7 +3960,123 @@
      "ad": "Bulinews (Olise)",
      "url": "https://bulinews.com/olise-misses-bayern-training-ahead-hoffenheim-trip"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 15,
+    "o": 12,
+    "g": 4,
+    "b": 1,
+    "m": 7,
+    "ag": 17,
+    "yg": 23,
+    "p": 13
+   },
+   "tablo_dep": {
+    "sira": 2,
+    "o": 12,
+    "g": 7,
+    "b": 5,
+    "m": 0,
+    "ag": 31,
+    "yg": 10,
+    "p": 26
+   },
+   "tahmin": {
+    "ev": 9,
+    "x": 15,
+    "dep": 77,
+    "skor": "0-2",
+    "ust25": 65,
+    "kg": 50,
+    "lh": 0.77,
+    "la": 2.6
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "⚡",
+      "4-2-2-2: merkezde dört hücumcu, karşı baskı"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      41
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      54
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      33
+     ]
+    ],
+    "ozet": "15. sırada, 12 maçta 4 galibiyet 1 beraberlik 7 mağlubiyet, 17 attı 23 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.6 golle çok skorer"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.8 gol yiyor)"
+     ],
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      59
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      58
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      95
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      71
+     ]
+    ],
+    "ozet": "2. sırada, 12 maçta 7 galibiyet 5 beraberlik 0 mağlubiyet, 31 attı 10 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1584496,
@@ -1727,7 +4144,123 @@
      "ad": "A Spor",
      "url": "https://www.aspor.com.tr/galatasaray/2026/12/12/galatasaray-deplasmanda-eyupspor-karsisinda-iste-okan-burukun-muhtemel-11i"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 18,
+    "o": 14,
+    "g": 1,
+    "b": 1,
+    "m": 12,
+    "ag": 4,
+    "yg": 36,
+    "p": 4
+   },
+   "tablo_dep": {
+    "sira": 1,
+    "o": 14,
+    "g": 11,
+    "b": 2,
+    "m": 1,
+    "ag": 33,
+    "yg": 19,
+    "p": 35
+   },
+   "tahmin": {
+    "ev": 1,
+    "x": 5,
+    "dep": 94,
+    "skor": "0-3",
+    "ust25": 73,
+    "kg": 24,
+    "lh": 0.29,
+    "la": 3.5
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.3)"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.6 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 18. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      28
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      47
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      11
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      10
+     ]
+    ],
+    "ozet": "18. sırada, 14 maçta 1 galibiyet 1 beraberlik 12 mağlubiyet, 4 attı 36 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🔥",
+      "Maç başı 2.4 golle çok skorer"
+     ],
+     [
+      "🏆",
+      "Zirvede: 1. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      60
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      60
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      90
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      52
+     ]
+    ],
+    "ozet": "1. sırada, 14 maçta 11 galibiyet 2 beraberlik 1 mağlubiyet, 33 attı 19 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1584493,
@@ -1782,7 +4315,115 @@
      "ad": "Ajansspor",
      "url": "https://ajansspor.com/haber/alanyaspor-samsunspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740522"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 15,
+    "o": 14,
+    "g": 3,
+    "b": 4,
+    "m": 7,
+    "ag": 12,
+    "yg": 23,
+    "p": 13
+   },
+   "tablo_dep": {
+    "sira": 16,
+    "o": 14,
+    "g": 3,
+    "b": 1,
+    "m": 10,
+    "ag": 17,
+    "yg": 35,
+    "p": 10
+   },
+   "tahmin": {
+    "ev": 47,
+    "x": 25,
+    "dep": 29,
+    "skor": "1-1",
+    "ust25": 52,
+    "kg": 55,
+    "lh": 1.58,
+    "la": 1.18
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.9)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      39
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      33
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      42
+     ]
+    ],
+    "ozet": "15. sırada, 14 maçta 3 galibiyet 4 beraberlik 7 mağlubiyet, 12 attı 23 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.5 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 16. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      35
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      49
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      46
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      12
+     ]
+    ],
+    "ozet": "16. sırada, 14 maçta 3 galibiyet 1 beraberlik 10 mağlubiyet, 17 attı 35 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1584495,
@@ -1805,7 +4446,111 @@
      "ad": "Ajansspor",
      "url": "https://ajansspor.com/haber/erzurumspor-fk-kasimpasa-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740521"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 13,
+    "o": 14,
+    "g": 4,
+    "b": 3,
+    "m": 7,
+    "ag": 12,
+    "yg": 23,
+    "p": 15
+   },
+   "tablo_dep": {
+    "sira": 7,
+    "o": 14,
+    "g": 6,
+    "b": 6,
+    "m": 2,
+    "ag": 22,
+    "yg": 16,
+    "p": 24
+   },
+   "tahmin": {
+    "ev": 18,
+    "x": 26,
+    "dep": 57,
+    "skor": "0-1",
+    "ust25": 39,
+    "kg": 40,
+    "lh": 0.72,
+    "la": 1.52
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.9)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      40
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      33
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      42
+     ]
+    ],
+    "ozet": "13. sırada, 14 maçta 4 galibiyet 3 beraberlik 7 mağlubiyet, 12 attı 23 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      50
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      55
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      60
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      60
+     ]
+    ],
+    "ozet": "7. sırada, 14 maçta 6 galibiyet 6 beraberlik 2 mağlubiyet, 22 attı 16 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -1880,7 +4625,119 @@
      "ad": "Mynet",
      "url": "https://www.mynet.com/fenerbahce-trabzonspor-2026-12-13-maci-oncesi-analiz-529238-myspor"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 5,
+    "o": 14,
+    "g": 7,
+    "b": 3,
+    "m": 4,
+    "ag": 36,
+    "yg": 14,
+    "p": 24
+   },
+   "tablo_dep": {
+    "sira": 2,
+    "o": 14,
+    "g": 11,
+    "b": 1,
+    "m": 2,
+    "ag": 31,
+    "yg": 8,
+    "p": 34
+   },
+   "tahmin": {
+    "ev": 31,
+    "x": 28,
+    "dep": 42,
+    "skor": "1-1",
+    "ust25": 43,
+    "kg": 48,
+    "lh": 1.08,
+    "la": 1.31
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🔥",
+      "Maç başı 2.6 golle çok skorer"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      54
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      55
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      95
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      65
+     ]
+    ],
+    "ozet": "5. sırada, 14 maçta 7 galibiyet 3 beraberlik 4 mağlubiyet, 36 attı 14 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🔥",
+      "Maç başı 2.2 golle çok skorer"
+     ],
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.6 gol yiyor)"
+     ],
+     [
+      "🏆",
+      "Zirvede: 2. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      61
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      60
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      84
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      80
+     ]
+    ],
+    "ozet": "2. sırada, 14 maçta 11 galibiyet 1 beraberlik 2 mağlubiyet, 31 attı 8 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -1934,7 +4791,139 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 20,
+    "o": 14,
+    "g": 2,
+    "b": 2,
+    "m": 10,
+    "ag": 10,
+    "yg": 26,
+    "p": 8
+   },
+   "tablo_dep": {
+    "sira": 16,
+    "o": 14,
+    "g": 3,
+    "b": 3,
+    "m": 8,
+    "ag": 20,
+    "yg": 30,
+    "p": 12
+   },
+   "tahmin": {
+    "ev": 27,
+    "x": 25,
+    "dep": 47,
+    "skor": "1-1",
+    "ust25": 49,
+    "kg": 52,
+    "lh": 1.1,
+    "la": 1.54
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🧱",
+      "Derin ve kompakt savunma"
+     ],
+     [
+      "🏹",
+      "Hızlı çıkışlar"
+     ],
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.7)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 20. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      26
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      48
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      61
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      27
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      35
+     ]
+    ],
+    "ozet": "20. sırada, 14 maçta 2 galibiyet 2 beraberlik 10 mağlubiyet, 10 attı 26 yedi. Teknik direktör Gilardino.",
+    "hoca": "Gilardino"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🧱",
+      "Disiplinli savunma"
+     ],
+     [
+      "🏹",
+      "Geçiş oyunu"
+     ],
+     [
+      "💎",
+      "4-3-2-1: kalabalık merkez, kanatlar beklere kalır"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.1 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      33
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      50
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      60
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      54
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      25
+     ]
+    ],
+    "ozet": "16. sırada, 14 maçta 3 galibiyet 3 beraberlik 8 mağlubiyet, 20 attı 30 yedi. Teknik direktör Vanoli.",
+    "hoca": "Vanoli"
+   }
   },
   {
    "id": null,
@@ -1986,7 +4975,106 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 12,
+    "o": 15,
+    "g": 4,
+    "b": 6,
+    "m": 5,
+    "ag": 19,
+    "yg": 23,
+    "p": 18
+   },
+   "tablo_dep": {
+    "sira": 6,
+    "o": 15,
+    "g": 6,
+    "b": 5,
+    "m": 4,
+    "ag": 25,
+    "yg": 16,
+    "p": 23
+   },
+   "tahmin": {
+    "ev": 25,
+    "x": 26,
+    "dep": 49,
+    "skor": "0-1",
+    "ust25": 46,
+    "kg": 49,
+    "lh": 1.0,
+    "la": 1.52
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      43
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      48
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      46
+     ]
+    ],
+    "ozet": "12. sırada, 15 maçta 4 galibiyet 6 beraberlik 5 mağlubiyet, 19 attı 23 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      49
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      63
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      63
+     ]
+    ],
+    "ozet": "6. sırada, 15 maçta 6 galibiyet 5 beraberlik 4 mağlubiyet, 25 attı 16 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2038,7 +5126,111 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 7,
+    "o": 16,
+    "g": 7,
+    "b": 1,
+    "m": 8,
+    "ag": 26,
+    "yg": 34,
+    "p": 22
+   },
+   "tablo_dep": {
+    "sira": 17,
+    "o": 15,
+    "g": 3,
+    "b": 4,
+    "m": 8,
+    "ag": 8,
+    "yg": 24,
+    "p": 13
+   },
+   "tahmin": {
+    "ev": 67,
+    "x": 21,
+    "dep": 12,
+    "skor": "1-0",
+    "ust25": 48,
+    "kg": 42,
+    "lh": 1.92,
+    "la": 0.67
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.1 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      44
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      62
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      26
+     ]
+    ],
+    "ozet": "7. sırada, 16 maçta 7 galibiyet 1 beraberlik 8 mağlubiyet, 26 attı 34 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.5)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      37
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      50
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      20
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      44
+     ]
+    ],
+    "ozet": "17. sırada, 15 maçta 3 galibiyet 4 beraberlik 8 mağlubiyet, 8 attı 24 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2072,7 +5264,119 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 4,
+    "o": 14,
+    "g": 7,
+    "b": 3,
+    "m": 4,
+    "ag": 26,
+    "yg": 10,
+    "p": 24
+   },
+   "tablo_dep": {
+    "sira": 13,
+    "o": 14,
+    "g": 4,
+    "b": 6,
+    "m": 4,
+    "ag": 16,
+    "yg": 19,
+    "p": 18
+   },
+   "tahmin": {
+    "ev": 73,
+    "x": 18,
+    "dep": 9,
+    "skor": "2-0",
+    "ust25": 48,
+    "kg": 36,
+    "lh": 2.05,
+    "la": 0.53
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🧱",
+      "Sağlam savunma (maç başı 0.7 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      53
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      55
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      71
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      75
+     ]
+    ],
+    "ozet": "4. sırada, 14 maçta 7 galibiyet 3 beraberlik 4 mağlubiyet, 26 attı 10 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🧱",
+      "Kompakt savunma bloğu"
+     ],
+     [
+      "🎯",
+      "Duran toplar ve ortalar"
+     ],
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      34
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      48
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      62
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      43
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      52
+     ]
+    ],
+    "ozet": "13. sırada, 14 maçta 4 galibiyet 6 beraberlik 4 mağlubiyet, 16 attı 19 yedi. Teknik direktör Moyes.",
+    "hoca": "Moyes"
+   }
   },
   {
    "id": null,
@@ -2106,7 +5410,110 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 18,
+    "o": 14,
+    "g": 3,
+    "b": 3,
+    "m": 8,
+    "ag": 10,
+    "yg": 21,
+    "p": 12
+   },
+   "tablo_dep": {
+    "sira": 15,
+    "o": 14,
+    "g": 3,
+    "b": 5,
+    "m": 6,
+    "ag": 13,
+    "yg": 18,
+    "p": 14
+   },
+   "tahmin": {
+    "ev": 28,
+    "x": 34,
+    "dep": 37,
+    "skor": "0-0",
+    "ust25": 23,
+    "kg": 32,
+    "lh": 0.75,
+    "la": 0.91
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.7)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 18. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      38
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      50
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      27
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      48
+     ]
+    ],
+    "ozet": "18. sırada, 14 maçta 3 galibiyet 3 beraberlik 8 mağlubiyet, 10 attı 21 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      41
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      35
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      55
+     ]
+    ],
+    "ozet": "15. sırada, 14 maçta 3 galibiyet 5 beraberlik 6 mağlubiyet, 13 attı 18 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2129,7 +5536,115 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 14,
+    "o": 14,
+    "g": 5,
+    "b": 0,
+    "m": 9,
+    "ag": 16,
+    "yg": 27,
+    "p": 15
+   },
+   "tablo_dep": {
+    "sira": 11,
+    "o": 14,
+    "g": 4,
+    "b": 7,
+    "m": 3,
+    "ag": 21,
+    "yg": 23,
+    "p": 19
+   },
+   "tahmin": {
+    "ev": 31,
+    "x": 22,
+    "dep": 46,
+    "skor": "1-1",
+    "ust25": 66,
+    "kg": 67,
+    "lh": 1.53,
+    "la": 1.89
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "⚡",
+      "Enerjik geçiş oyunu"
+     ],
+     [
+      "🏃",
+      "Orta sahadan ceza sahasına koşular"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      40
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      56
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      58
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      43
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      32
+     ]
+    ],
+    "ozet": "14. sırada, 14 maçta 5 galibiyet 0 beraberlik 9 mağlubiyet, 16 attı 27 yedi. Teknik direktör Lampard.",
+    "hoca": "Lampard"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      45
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      57
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      42
+     ]
+    ],
+    "ozet": "11. sırada, 14 maçta 4 galibiyet 7 beraberlik 3 mağlubiyet, 21 attı 23 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1575254,
@@ -2157,7 +5672,115 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 13,
+    "o": 12,
+    "g": 3,
+    "b": 4,
+    "m": 5,
+    "ag": 16,
+    "yg": 17,
+    "p": 13
+   },
+   "tablo_dep": {
+    "sira": 5,
+    "o": 12,
+    "g": 7,
+    "b": 1,
+    "m": 4,
+    "ag": 35,
+    "yg": 19,
+    "p": 22
+   },
+   "tahmin": {
+    "ev": 24,
+    "x": 21,
+    "dep": 55,
+    "skor": "1-2",
+    "ust25": 69,
+    "kg": 66,
+    "lh": 1.38,
+    "la": 2.17
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      43
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      51
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      50
+     ]
+    ],
+    "ozet": "13. sırada, 12 maçta 3 galibiyet 4 beraberlik 5 mağlubiyet, 16 attı 17 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.9 golle çok skorer"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      54
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      56
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      95
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      45
+     ]
+    ],
+    "ozet": "5. sırada, 12 maçta 7 galibiyet 1 beraberlik 4 mağlubiyet, 35 attı 19 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": 1575256,
@@ -2185,7 +5808,115 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 14,
+    "o": 12,
+    "g": 3,
+    "b": 4,
+    "m": 5,
+    "ag": 16,
+    "yg": 17,
+    "p": 13
+   },
+   "tablo_dep": {
+    "sira": 10,
+    "o": 12,
+    "g": 5,
+    "b": 1,
+    "m": 6,
+    "ag": 22,
+    "yg": 26,
+    "p": 16
+   },
+   "tahmin": {
+    "ev": 50,
+    "x": 22,
+    "dep": 28,
+    "skor": "1-1",
+    "ust25": 63,
+    "kg": 63,
+    "lh": 1.89,
+    "la": 1.36
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      43
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      51
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      50
+     ]
+    ],
+    "ozet": "14. sırada, 12 maçta 3 galibiyet 4 beraberlik 5 mağlubiyet, 16 attı 17 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.2 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      44
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      70
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      24
+     ]
+    ],
+    "ozet": "10. sırada, 12 maçta 5 galibiyet 1 beraberlik 6 mağlubiyet, 22 attı 26 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2239,7 +5970,127 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 10,
+    "o": 14,
+    "g": 5,
+    "b": 4,
+    "m": 5,
+    "ag": 25,
+    "yg": 27,
+    "p": 19
+   },
+   "tablo_dep": {
+    "sira": 11,
+    "o": 14,
+    "g": 5,
+    "b": 2,
+    "m": 7,
+    "ag": 15,
+    "yg": 22,
+    "p": 17
+   },
+   "tahmin": {
+    "ev": 56,
+    "x": 21,
+    "dep": 22,
+    "skor": "2-1",
+    "ust25": 62,
+    "kg": 61,
+    "lh": 2.02,
+    "la": 1.2
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🎯",
+      "Kısa paslarla topa sahip olma"
+     ],
+     [
+      "📏",
+      "Alan savunması ve yüksek hat"
+     ],
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      63
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      63
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      33
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      68
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      32
+     ]
+    ],
+    "ozet": "10. sırada, 14 maçta 5 galibiyet 4 beraberlik 5 mağlubiyet, 25 attı 27 yedi. Teknik direktör Sarri.",
+    "hoca": "Sarri"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🎯",
+      "Topa sahip olmaya çalışır"
+     ],
+     [
+      "⚡",
+      "Aktif pres"
+     ],
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      53
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      62
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      46
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      41
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      45
+     ]
+    ],
+    "ozet": "11. sırada, 14 maçta 5 galibiyet 2 beraberlik 7 mağlubiyet, 15 attı 22 yedi. Teknik direktör De Rossi.",
+    "hoca": "De Rossi"
+   }
   },
   {
    "id": null,
@@ -2293,7 +6144,131 @@
      "ad": "Calciomercato",
      "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 7,
+    "o": 14,
+    "g": 7,
+    "b": 3,
+    "m": 4,
+    "ag": 23,
+    "yg": 15,
+    "p": 24
+   },
+   "tablo_dep": {
+    "sira": 14,
+    "o": 14,
+    "g": 4,
+    "b": 1,
+    "m": 9,
+    "ag": 22,
+    "yg": 29,
+    "p": 13
+   },
+   "tahmin": {
+    "ev": 70,
+    "x": 17,
+    "dep": 13,
+    "skor": "2-0",
+    "ust25": 67,
+    "kg": 57,
+    "lh": 2.45,
+    "la": 0.98
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🎯",
+      "Pozisyonel topa sahip olma"
+     ],
+     [
+      "🔄",
+      "Sürekli yer değiştiren hücumcular"
+     ],
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      63
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      63
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      45
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      62
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      62
+     ]
+    ],
+    "ozet": "7. sırada, 14 maçta 7 galibiyet 3 beraberlik 4 mağlubiyet, 23 attı 15 yedi. Teknik direktör Spalletti.",
+    "hoca": "Spalletti"
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🧲",
+      "Adam adama yoğun baskı"
+     ],
+     [
+      "💪",
+      "Fiziksel ve sert oyun"
+     ],
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.1 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      40
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      73
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      58
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      60
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      28
+     ]
+    ],
+    "ozet": "14. sırada, 14 maçta 4 galibiyet 1 beraberlik 9 mağlubiyet, 22 attı 29 yedi. Teknik direktör Juric.",
+    "hoca": "Juric"
+   }
   },
   {
    "id": null,
@@ -2345,7 +6320,110 @@
      "ad": "Comuniate",
      "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 14,
+    "o": 15,
+    "g": 4,
+    "b": 5,
+    "m": 6,
+    "ag": 16,
+    "yg": 16,
+    "p": 17
+   },
+   "tablo_dep": {
+    "sira": 16,
+    "o": 15,
+    "g": 2,
+    "b": 7,
+    "m": 6,
+    "ag": 13,
+    "yg": 18,
+    "p": 13
+   },
+   "tahmin": {
+    "ev": 44,
+    "x": 36,
+    "dep": 21,
+    "skor": "0-0",
+    "ust25": 19,
+    "kg": 26,
+    "lh": 0.95,
+    "la": 0.55
+   },
+   "taktik_ev": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      43
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      52
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      41
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      63
+     ]
+    ],
+    "ozet": "14. sırada, 15 maçta 4 galibiyet 5 beraberlik 6 mağlubiyet, 16 attı 16 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.9)"
+     ],
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      40
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      50
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      33
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      58
+     ]
+    ],
+    "ozet": "16. sırada, 15 maçta 2 galibiyet 7 beraberlik 6 mağlubiyet, 13 attı 18 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2368,7 +6446,115 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 9,
+    "o": 14,
+    "g": 5,
+    "b": 6,
+    "m": 3,
+    "ag": 19,
+    "yg": 14,
+    "p": 21
+   },
+   "tablo_dep": {
+    "sira": 10,
+    "o": 14,
+    "g": 5,
+    "b": 5,
+    "m": 4,
+    "ag": 16,
+    "yg": 13,
+    "p": 20
+   },
+   "tahmin": {
+    "ev": 41,
+    "x": 33,
+    "dep": 26,
+    "skor": "1-0",
+    "ust25": 26,
+    "kg": 34,
+    "lh": 1.03,
+    "la": 0.75
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🤝",
+      "Çok beraberlik yapıyor"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      48
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      52
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      65
+     ]
+    ],
+    "ozet": "9. sırada, 14 maçta 5 galibiyet 6 beraberlik 3 mağlubiyet, 19 attı 14 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🔁",
+      "Geriden kısa pasla rakibi çekip boşluğa oynar"
+     ],
+     [
+      "🎯",
+      "Cesur topa sahip olma"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      65
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      62
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      38
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      43
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      68
+     ]
+    ],
+    "ozet": "10. sırada, 14 maçta 5 galibiyet 5 beraberlik 4 mağlubiyet, 16 attı 13 yedi. Teknik direktör De Zerbi.",
+    "hoca": "De Zerbi"
+   }
   },
   {
    "id": 1575249,
@@ -2398,7 +6584,119 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 18,
+    "o": 12,
+    "g": 1,
+    "b": 2,
+    "m": 9,
+    "ag": 16,
+    "yg": 32,
+    "p": 5
+   },
+   "tablo_dep": {
+    "sira": 7,
+    "o": 12,
+    "g": 5,
+    "b": 4,
+    "m": 3,
+    "ag": 20,
+    "yg": 23,
+    "p": 19
+   },
+   "tahmin": {
+    "ev": 28,
+    "x": 20,
+    "dep": 53,
+    "skor": "1-2",
+    "ust25": 76,
+    "kg": 73,
+    "lh": 1.67,
+    "la": 2.33
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-4-2-1: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.7 gol yiyor)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 18. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      32
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      48
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      51
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      7
+     ]
+    ],
+    "ozet": "18. sırada, 12 maçta 1 galibiyet 2 beraberlik 9 mağlubiyet, 16 attı 32 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "📐",
+      "4-4-2: iki düz hat, iki forvet"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      47
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      63
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      33
+     ]
+    ],
+    "ozet": "7. sırada, 12 maçta 5 galibiyet 4 beraberlik 3 mağlubiyet, 20 attı 23 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2426,7 +6724,115 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 9,
+    "o": 12,
+    "g": 5,
+    "b": 1,
+    "m": 6,
+    "ag": 24,
+    "yg": 24,
+    "p": 16
+   },
+   "tablo_dep": {
+    "sira": 4,
+    "o": 12,
+    "g": 7,
+    "b": 3,
+    "m": 2,
+    "ag": 24,
+    "yg": 13,
+    "p": 24
+   },
+   "tahmin": {
+    "ev": 26,
+    "x": 21,
+    "dep": 53,
+    "skor": "1-2",
+    "ust25": 68,
+    "kg": 66,
+    "lh": 1.41,
+    "la": 2.1
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🛡️",
+      "3-5-2: üç stoper, kanat beklerle oynar"
+     ],
+     [
+      "🚨",
+      "Savunma sorunlu (maç başı 2.0 gol yiyor)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      45
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      76
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      30
+     ]
+    ],
+    "ozet": "9. sırada, 12 maçta 5 galibiyet 1 beraberlik 6 mağlubiyet, 24 attı 24 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      55
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      57
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      76
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      62
+     ]
+    ],
+    "ozet": "4. sırada, 12 maçta 7 galibiyet 3 beraberlik 2 mağlubiyet, 24 attı 13 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2456,7 +6862,115 @@
      "ad": "Bulinews",
      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
-   ]
+   ],
+   "tablo_ev": {
+    "sira": 6,
+    "o": 12,
+    "g": 5,
+    "b": 4,
+    "m": 3,
+    "ag": 25,
+    "yg": 20,
+    "p": 19
+   },
+   "tablo_dep": {
+    "sira": 3,
+    "o": 12,
+    "g": 8,
+    "b": 1,
+    "m": 3,
+    "ag": 29,
+    "yg": 19,
+    "p": 25
+   },
+   "tahmin": {
+    "ev": 41,
+    "x": 20,
+    "dep": 39,
+    "skor": "2-2",
+    "ust25": 80,
+    "kg": 78,
+    "lh": 2.15,
+    "la": 2.11
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🪽",
+      "4-3-3: kanat oyuncularıyla genişlik"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      49
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      79
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      42
+     ]
+    ],
+    "ozet": "6. sırada, 12 maçta 5 galibiyet 4 beraberlik 3 mağlubiyet, 25 attı 20 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "⚖️",
+      "4-2-3-1: iki 6 numara ile dengeli"
+     ],
+     [
+      "🔥",
+      "Maç başı 2.4 golle çok skorer"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      55
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      58
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      92
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      45
+     ]
+    ],
+    "ozet": "3. sırada, 12 maçta 8 galibiyet 1 beraberlik 3 mağlubiyet, 29 attı 19 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2473,7 +6987,101 @@
    "notlar": [
     "Bu maç için güncel muhtemel 11 ve sakat listesi henüz yayımlanmadı; maç günü güncellenecek."
    ],
-   "kaynaklar": []
+   "kaynaklar": [],
+   "tablo_ev": {
+    "sira": 9,
+    "o": 14,
+    "g": 6,
+    "b": 2,
+    "m": 6,
+    "ag": 20,
+    "yg": 21,
+    "p": 20
+   },
+   "tablo_dep": {
+    "sira": 6,
+    "o": 14,
+    "g": 7,
+    "b": 3,
+    "m": 4,
+    "ag": 30,
+    "yg": 22,
+    "p": 24
+   },
+   "tahmin": {
+    "ev": 34,
+    "x": 22,
+    "dep": 44,
+    "skor": "1-1",
+    "ust25": 69,
+    "kg": 69,
+    "lh": 1.65,
+    "la": 1.9
+   },
+   "taktik_ev": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      46
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      54
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      54
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      48
+     ]
+    ],
+    "ozet": "9. sırada, 14 maçta 6 galibiyet 2 beraberlik 6 mağlubiyet, 20 attı 21 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      51
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      55
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      81
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      45
+     ]
+    ],
+    "ozet": "6. sırada, 14 maçta 7 galibiyet 3 beraberlik 4 mağlubiyet, 30 attı 22 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2490,7 +7098,106 @@
    "notlar": [
     "Bu maç için güncel muhtemel 11 ve sakat listesi henüz yayımlanmadı; maç günü güncellenecek."
    ],
-   "kaynaklar": []
+   "kaynaklar": [],
+   "tablo_ev": {
+    "sira": 10,
+    "o": 14,
+    "g": 5,
+    "b": 4,
+    "m": 5,
+    "ag": 24,
+    "yg": 21,
+    "p": 19
+   },
+   "tablo_dep": {
+    "sira": 14,
+    "o": 14,
+    "g": 4,
+    "b": 2,
+    "m": 8,
+    "ag": 12,
+    "yg": 19,
+    "p": 14
+   },
+   "tahmin": {
+    "ev": 60,
+    "x": 24,
+    "dep": 16,
+    "skor": "1-0",
+    "ust25": 45,
+    "kg": 44,
+    "lh": 1.71,
+    "la": 0.76
+   },
+   "taktik_ev": {
+    "etiketler": [],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      46
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      53
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      65
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      48
+     ]
+    ],
+    "ozet": "10. sırada, 14 maçta 5 galibiyet 4 beraberlik 5 mağlubiyet, 24 attı 21 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.9)"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      40
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      51
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      33
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      52
+     ]
+    ],
+    "ozet": "14. sırada, 14 maçta 4 galibiyet 2 beraberlik 8 mağlubiyet, 12 attı 19 yedi.",
+    "hoca": null
+   }
   },
   {
    "id": null,
@@ -2507,7 +7214,119 @@
    "notlar": [
     "Bu maç için güncel muhtemel 11 ve sakat listesi henüz yayımlanmadı; maç günü güncellenecek."
    ],
-   "kaynaklar": []
+   "kaynaklar": [],
+   "tablo_ev": {
+    "sira": 17,
+    "o": 14,
+    "g": 2,
+    "b": 2,
+    "m": 10,
+    "ag": 10,
+    "yg": 24,
+    "p": 8
+   },
+   "tablo_dep": {
+    "sira": 4,
+    "o": 14,
+    "g": 9,
+    "b": 2,
+    "m": 3,
+    "ag": 34,
+    "yg": 17,
+    "p": 29
+   },
+   "tahmin": {
+    "ev": 8,
+    "x": 15,
+    "dep": 77,
+    "skor": "0-2",
+    "ust25": 60,
+    "kg": 43,
+    "lh": 0.64,
+    "la": 2.46
+   },
+   "taktik_ev": {
+    "etiketler": [
+     [
+      "🥶",
+      "Gol bulmakta zorlanıyor (maç başı 0.7)"
+     ],
+     [
+      "⚠️",
+      "Düşme hattında: 17. sırada"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      35
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      48
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      27
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      40
+     ]
+    ],
+    "ozet": "17. sırada, 14 maçta 2 galibiyet 2 beraberlik 10 mağlubiyet, 10 attı 24 yedi.",
+    "hoca": null
+   },
+   "taktik_dep": {
+    "etiketler": [
+     [
+      "🔥",
+      "Maç başı 2.4 golle çok skorer"
+     ]
+    ],
+    "seviye": [
+     [
+      "🎯",
+      "Topa sahip olma",
+      56
+     ],
+     [
+      "🧲",
+      "Pres ve baskı",
+      57
+     ],
+     [
+      "⚡",
+      "Dikine oyun",
+      50
+     ],
+     [
+      "🔥",
+      "Hücum gücü",
+      92
+     ],
+     [
+      "🧱",
+      "Savunma sağlamlığı",
+      58
+     ]
+    ],
+    "ozet": "4. sırada, 14 maçta 9 galibiyet 2 beraberlik 3 mağlubiyet, 34 attı 17 yedi.",
+    "hoca": null
+   }
   }
- ]
+ ],
+ "tablo_kaynak": {
+  "ad": "ESPN puan durumu",
+  "url": "https://www.espn.com/soccer/standings"
+ }
 }
