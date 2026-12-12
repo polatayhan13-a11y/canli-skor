@@ -19,7 +19,9 @@ ALLOWED = {"fixtures": 300, "predictions": 12 * 3600, "players/topscorers": 12 *
 CTX = ssl.create_default_context(cafile="/etc/ssl/cert.pem") if os.path.exists("/etc/ssl/cert.pem") else ssl.create_default_context()
 cache, lock = {}, threading.Lock()
 remaining = {"v": None}
-limit = {"until": 0.0}  # günlük hak bitince yarın 00:00 UTC'ye (03:00 TR) kadar veri servisine hiç gitme
+limit = {"until": 0.0}
+relay = {"url": "", "t": 0.0}  # Render'da: evdeki Mac'in güncel tünel adresi
+MAC_MSG = "Veri bilgisayarı (evdeki Mac) şu an kapalı ya da internete bağlı değil. Açılınca veriler birkaç dakika içinde geri gelir."  # günlük hak bitince yarın 00:00 UTC'ye (03:00 TR) kadar veri servisine hiç gitme
 LIMIT_MSG = "Bugünkü ücretsiz veri hakkı (günde 100 istek) doldu. Saat 03:00'te yenilenir."
 
 
@@ -82,7 +84,8 @@ MIN_GAP = 6.5  # ücretsiz paket: dakikada en fazla ~10 istek
 def call(url):
     """Veri servisine tek istek (sıraya sokulmuş). (kod, gövde) döndürür."""
     k = key()
-    if not k:
+    relaying = bool(env("RELAY_SECRET") and os.environ.get("PORT"))
+    if not k and not relaying:
         return 503, json.dumps({"hata": "API anahtarı yok. Yerelde .env dosyasına, internette (Render) Environment bölümüne API_FOOTBALL_KEY ekle."}).encode()
     if time.time() < limit["until"]:
         return 429, json.dumps({"hata": LIMIT_MSG}, ensure_ascii=False).encode()
@@ -93,7 +96,15 @@ def call(url):
         if wait > 0:
             time.sleep(wait)
         last_call["t"] = time.time()
-    req = urllib.request.Request(url, headers={"x-apisports-key": k, "User-Agent": "canli-skor-prototip/1.0", "Accept": "application/json"})
+    if relaying:
+        # İnternetteki sunucu (Render): API-Football'a kendisi gitmez, evdeki Mac'e sorar (paylaşımlı IP askıya aldırıyordu)
+        r_url = relay["url"] if time.time() - relay["t"] < 600 else ""
+        if not r_url:
+            return 503, json.dumps({"hata": MAC_MSG}, ensure_ascii=False).encode()
+        url = r_url + "/relay/" + url[len(BASE):]
+        req = urllib.request.Request(url, headers={"X-Relay-Secret": env("RELAY_SECRET"), "User-Agent": "canli-skor/1.0"})
+    else:
+        req = urllib.request.Request(url, headers={"x-apisports-key": k, "User-Agent": "canli-skor-prototip/1.0", "Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=25, context=CTX) as r:
             body = r.read()
@@ -103,8 +114,16 @@ def call(url):
             body_errors(body)  # hak bittiyse işaretle
             return 200, body
     except urllib.error.HTTPError as e:
+        if "/relay/" in url:
+            try:
+                return e.code, e.read()
+            except Exception:
+                pass
+            return 503, json.dumps({"hata": MAC_MSG}, ensure_ascii=False).encode()
         return e.code, json.dumps({"hata": f"Veri servisi {e.code} döndü: {e.reason}"}).encode()
     except Exception as e:
+        if "/relay/" in url:
+            return 503, json.dumps({"hata": MAC_MSG}, ensure_ascii=False).encode()
         return 502, json.dumps({"hata": f"Veri servisine ulaşılamadı: {e}"}).encode()
 
 
@@ -434,6 +453,46 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def secret_ok(self, given):
+        import hmac
+        want = env("RELAY_SECRET")
+        return bool(want) and hmac.compare_digest(want.encode(), (given or "").encode())
+
+    def relay_out(self, u):
+        """Evdeki Mac: Render'ın isteğini kendi internetinden API-Football'a iletir."""
+        if os.environ.get("PORT") or not self.secret_ok(self.headers.get("X-Relay-Secret")):
+            return self.send(403, b'{"hata":"izin yok"}')
+        path = u.path[len("/relay/"):]
+        if path not in ALLOWED:
+            return self.send(404, b'{"hata":"bilinmeyen uc nokta"}')
+        code, body = call(BASE + path + ("?" + u.query if u.query else ""))
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        if remaining["v"] is not None:
+            self.send_header("x-ratelimit-requests-remaining", str(remaining["v"]))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        """Render: Mac her birkaç dakikada bir güncel tünel adresini bildirir."""
+        import re
+        if urllib.parse.urlsplit(self.path).path != "/relay-kayit":
+            return self.send(404, b'{"hata":"yok"}')
+        try:
+            n = min(int(self.headers.get("Content-Length") or 0), 2000)
+            d = json.loads(self.rfile.read(n) or b"{}")
+        except Exception:
+            return self.send(400, b'{"hata":"bozuk"}')
+        if not self.secret_ok(d.get("secret")):
+            return self.send(403, b'{"hata":"izin yok"}')
+        url = str(d.get("url") or "")
+        if not re.fullmatch(r"https://[a-z0-9-]+\.trycloudflare\.com", url):
+            return self.send(400, b'{"hata":"adres"}')
+        if url != relay["url"]:
+            limit["askida"] = 0  # yeni yol: ana servisi tekrar dene
+        relay.update(url=url, t=time.time())
+        return self.send(200, b'{"tamam":true}')
+
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path)
         if u.path in ("/", "/index.html"):
@@ -442,6 +501,8 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/yerel/analiz":
             code, obj = analiz(urllib.parse.parse_qs(u.query))
             return self.send(code, json.dumps(obj, ensure_ascii=False).encode())
+        if u.path.startswith("/relay/"):
+            return self.relay_out(u)
         if u.path.startswith("/api/"):
             path = u.path[5:]
             if path not in ALLOWED:
@@ -451,7 +512,32 @@ class H(BaseHTTPRequestHandler):
         self.send(404, b'{"hata":"yok"}')
 
 
+def kayit_dongusu():
+    """Evdeki Mac: cloudflared günlüğünden tünel adresini okuyup Render'a bildirir."""
+    import re
+    log, hedef = env("TUNNEL_LOG"), env("RENDER_URL").rstrip("/")
+    son = ""
+    while True:
+        try:
+            with open(log, encoding="utf-8", errors="ignore") as f:
+                m = re.findall(r"https://[a-z0-9-]+\.trycloudflare\.com", f.read())
+            if m:
+                req = urllib.request.Request(hedef + "/relay-kayit", method="POST",
+                                             data=json.dumps({"url": m[-1], "secret": env("RELAY_SECRET")}).encode(),
+                                             headers={"Content-Type": "application/json", "User-Agent": "canli-skor-mac/1.0"})
+                with urllib.request.urlopen(req, timeout=60, context=CTX) as r:
+                    r.read()
+                if m[-1] != son:
+                    print("Render'a bildirildi:", m[-1], flush=True)
+                    son = m[-1]
+        except Exception as e:
+            print("Render'a bildirilemedi (tekrar denenecek):", e, flush=True)
+        time.sleep(120 if son else 10)  # adres bulunana kadar sık dene
+
+
 if __name__ == "__main__":
+    if not os.environ.get("PORT") and env("RENDER_URL") and env("TUNNEL_LOG"):
+        threading.Thread(target=kayit_dongusu, daemon=True).start()
     print(f"Canlı skor çalışıyor: http://{HOST}:{PORT}  (durdurmak için Ctrl+C)", flush=True)
     if not key():
         print("UYARI: API_FOOTBALL_KEY tanımlı değil (.env dosyası ya da ortam değişkeni).", flush=True)
