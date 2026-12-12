@@ -17,7 +17,8 @@ ALLOWED = {"fixtures": 300, "predictions": 12 * 3600, "players/topscorers": 12 *
            "players/topassists": 12 * 3600, "status": 300, "standings": 6 * 3600,
            # takım ve oyuncu sayfaları (geçmiş sezon verisi değişmez, uzun saklanır)
            "teams": 7 * 86400, "players/profiles": 7 * 86400, "players/squads": 86400,
-           "leagues": 7 * 86400, "teams/statistics": 7 * 86400, "players": 7 * 86400}
+           "leagues": 7 * 86400, "teams/statistics": 7 * 86400, "players": 7 * 86400,
+           "injuries": 3 * 3600}
 
 CTX = ssl.create_default_context(cafile="/etc/ssl/cert.pem") if os.path.exists("/etc/ssl/cert.pem") else ssl.create_default_context()
 cache, lock = {}, threading.Lock()
@@ -444,6 +445,216 @@ def analiz(qs):
     return 200, j
 
 
+# ---------- Muhtemel 11, sakatlar ve takım kimliği (evdeki Mac'te çalışır, diskte birikir) ----------
+GECEN = 2024  # ücretsiz paketin verdiği en son tamamlanan sezon
+KSTAT = {"poss": "Ball Possession", "pas": "Total passes", "pasy": "Passes %", "sh": "Total Shots",
+         "sot": "Shots on Goal", "ic": "Shots insidebox", "cor": "Corner Kicks", "foul": "Fouls",
+         "yel": "Yellow Cards", "red": "Red Cards", "xg": "expected_goals"}
+
+
+def sezon_list(tid):
+    def make():
+        out = []
+        for x in api_json(f"fixtures?team={tid}&season={GECEN}"):
+            out.append({"id": x["fixture"]["id"], "ts": x["fixture"]["timestamp"], "lg": x["league"]["id"],
+                        "st": x["fixture"]["status"]["short"]})
+        return out
+    return disk(f"sezon{GECEN}_{tid}.json", make, lambda _: True)[0]
+
+
+def yakin_maclar(tid, n):
+    """Bu sezondan diskte biriken günlerdeki son maçlar (her gün dünün listesi saklanıyor)."""
+    out, today = [], dt.date.today().isoformat()
+    files = sorted((f for f in os.listdir(DATA) if f.startswith("gun_") and f[4:14] < today), reverse=True)
+    for fn in files:
+        try:
+            with open(os.path.join(DATA, fn), encoding="utf-8") as fh:
+                lst = json.load(fh)
+        except Exception:
+            continue
+        for f in sorted(lst, key=lambda f: -f["ts"]):
+            if f["st"] in DONE and tid in (f["h"], f["a"]) and f["id"] not in [x["id"] for x in out]:
+                out.append(f)
+        if len(out) >= n:
+            break
+    return out[:n]
+
+
+def kadro(tid):
+    try:
+        r = api_json(f"players/squads?team={tid}")
+        return {p["id"]: p for p in (r[0]["players"] if r else [])}
+    except ApiError:
+        return None
+
+
+def takim_kimligi(tid, j, etiket):
+    maclar = []  # (fixture, bu_sezon_mi)
+    for f in yakin_maclar(tid, 3):
+        j.update(mesaj=f"{etiket}: bu sezonki maçlar okunuyor")
+        r, _ = fixture(f["id"])
+        if r:
+            maclar.append((r, True))
+    if len(maclar) < 3:
+        j.update(mesaj=f"{etiket}: geçen sezonun maçları aranıyor")
+        try:
+            sl = [f for f in sezon_list(tid) if f["st"] in DONE]
+        except ApiError:
+            sl = []
+        if sl:
+            from collections import Counter
+            ana_lig = Counter(f["lg"] for f in sl).most_common(1)[0][0]
+            for f in sorted((f for f in sl if f["lg"] == ana_lig), key=lambda f: -f["ts"])[:5 - len(maclar)]:
+                j.update(mesaj=f"{etiket}: geçen sezondan maç detayı")
+                r, _ = fixture(f["id"])
+                if r:
+                    maclar.append((r, False))
+    t = {"mac": 0, "bu_sezon": 0, "dizilis": {}, "oyuncu": {}, "son11": None, "hoca": None, "stil": {}, "stil_n": 0, "rakip_pasy": 0.0, "maclar": []}
+    for r, yeni in maclar:
+        w = 2 if yeni else 1
+        t["mac"] += 1; t["bu_sezon"] += 1 if yeni else 0
+        me = "home" if r["teams"]["home"]["id"] == tid else "away"
+        op = "away" if me == "home" else "home"
+        t["maclar"].append({"ts": r["fixture"]["timestamp"], "rakip": r["teams"][op]["name"], "skor": f'{r["goals"][me]}-{r["goals"][op]}', "bu_sezon": yeni})
+        lu = next((x for x in (r.get("lineups") or []) if x["team"]["id"] == tid), None)
+        if lu and lu.get("startXI"):
+            fm = lu.get("formation") or "?"
+            t["dizilis"][fm] = t["dizilis"].get(fm, 0) + w
+            if not t["hoca"] and lu.get("coach"):
+                t["hoca"] = lu["coach"].get("name")
+            for x in lu["startXI"]:
+                p = x["player"]
+                o = t["oyuncu"].setdefault(str(p["id"]), {"id": p["id"], "ad": p["name"], "no": p["number"], "poz": p["pos"], "n": 0, "grid": {}})
+                o["n"] += w
+                if p.get("grid"):
+                    o["grid"][fm + "|" + p["grid"]] = o["grid"].get(fm + "|" + p["grid"], 0) + w
+            if t["son11"] is None:
+                t["son11"] = {"formation": fm, "xi": [{"id": x["player"]["id"], "grid": x["player"].get("grid"), "pos": x["player"]["pos"]} for x in lu["startXI"]]}
+        st = {s["team"]["id"]: {x["type"]: x["value"] for x in s["statistics"]} for s in (r.get("statistics") or [])}
+        mine = st.get(tid)
+        theirs = next((v for k2, v in st.items() if k2 != tid), None)
+        if mine:
+            t["stil_n"] += 1
+            for k, name in KSTAT.items():
+                t["stil"][k] = t["stil"].get(k, 0.0) + num(mine.get(name))
+            t["rakip_pasy"] += num((theirs or {}).get("Passes %"))
+    if t["stil_n"]:
+        t["stil"] = {k: round(v / t["stil_n"], 2) for k, v in t["stil"].items()}
+        t["stil"]["rakip_pasy"] = round(t["rakip_pasy"] / t["stil_n"], 1)
+    del t["rakip_pasy"]
+    t["maclar"].sort(key=lambda m: -m["ts"])
+    return t
+
+
+SAKAT_TR = {"Missing Fixture": "Oynamayacak", "Questionable": "Şüpheli"}
+
+
+def muhtemel_11(t, squad, out_ids):
+    """En çok kullanılan dizilişte, her mevkiye en sık oynayan uygun oyuncuyu koy."""
+    if not t["dizilis"] or not t["oyuncu"]:
+        return None
+    fm = max(t["dizilis"], key=t["dizilis"].get)
+    oy = t["oyuncu"]
+    uygun = lambda pid: pid not in out_ids and (squad is None or pid in squad)
+    # şablon: bu dizilişin grid yerleri (en sık görülenler)
+    slots = {}
+    for o in oy.values():
+        for g, c in o["grid"].items():
+            f2, grid = g.split("|")
+            if f2 == fm:
+                slots.setdefault(grid, []).append((c, o))
+    rows = sorted(slots, key=lambda g: tuple(int(x) for x in g.split(":")))
+    if len(rows) > 11:
+        rows = sorted(rows, key=lambda g: -sum(c for c, _ in slots[g]))[:11]
+        rows.sort(key=lambda g: tuple(int(x) for x in g.split(":")))
+    kullanilan, xi, degisen = set(), [], []
+    for g in rows:
+        aday = sorted(slots[g], key=lambda co: -co[0])
+        ilk = aday[0][1]
+        sec = next((o for c, o in aday if uygun(o["id"]) and o["id"] not in kullanilan), None)
+        if not sec:  # aynı mevkiden en çok oynayan başka uygun oyuncu
+            pos = ilk["poz"]
+            sec = next((o for o in sorted(oy.values(), key=lambda o: -o["n"]) if o["poz"] == pos and uygun(o["id"]) and o["id"] not in kullanilan), None)
+        if not sec and squad:
+            POSMAP = {"G": "Goalkeeper", "D": "Defender", "M": "Midfielder", "F": "Attacker"}
+            sp = next((p for p in squad.values() if p.get("position") == POSMAP.get(ilk["poz"]) and p["id"] not in out_ids and p["id"] not in kullanilan), None)
+            if sp:
+                sec = {"id": sp["id"], "ad": sp["name"], "no": sp.get("number"), "poz": ilk["poz"], "n": 0}
+        if not sec:
+            continue
+        if sec["id"] != ilk["id"]:
+            degisen.append({"cikan": ilk["ad"], "giren": sec["ad"], "neden": "sakat/cezalı" if ilk["id"] in out_ids else "artık kadroda değil" if squad is not None and ilk["id"] not in squad else "değişiklik"})
+        kullanilan.add(sec["id"])
+        guven = min(99, round(100 * sec["n"] / max(1, max(o["n"] for o in oy.values()))))
+        xi.append({"id": sec["id"], "ad": sec["ad"], "no": (squad or {}).get(sec["id"], {}).get("number") or sec.get("no"), "grid": g, "guven": guven})
+    return {"formation": fm, "xi": xi, "degisen": degisen}
+
+
+def run_kimlik(key_, home, away, fid):
+    j = jobs[key_]
+    try:
+        j.update(mesaj="Sakat ve cezalı oyuncular alınıyor")
+        sakat = []
+        try:
+            for x in api_json(f"injuries?fixture={fid}"):
+                sakat.append({"id": x["player"]["id"], "ad": x["player"]["name"], "foto": x["player"].get("photo"), "takim": x["team"]["id"],
+                              "durum": SAKAT_TR.get(x["player"].get("type"), x["player"].get("type") or ""), "neden": x["player"].get("reason") or ""})
+        except ApiError as e:
+            j["not_sakat"] = str(e)
+        out = {}
+        for side, tm in (("ev", home), ("dep", away)):
+            et = "Ev sahibi" if side == "ev" else "Deplasman"
+            t = takim_kimligi(tm, j, et)
+            j.update(mesaj=f"{et}: güncel kadro")
+            sq = kadro(tm)
+            disari = {s["id"] for s in sakat if s["takim"] == tm and s["durum"] == "Oynamayacak"}
+            t["muhtemel"] = muhtemel_11(t, sq, disari)
+            t["sakat"] = [s for s in sakat if s["takim"] == tm]
+            del t["oyuncu"]
+            out[side] = t
+        veri = {"takimlar": out, "kalan": remaining["v"], "zaman": time.time()}
+        with open(os.path.join(DATA, f"kimlik_{fid}_{dt.date.today()}.json"), "w", encoding="utf-8") as fh:
+            json.dump(veri, fh, ensure_ascii=False)
+        j.update(durum="hazir", veri=veri)
+    except Exception as e:
+        j.update(durum="hata", mesaj=str(e))
+
+
+def kimlik(qs):
+    try:
+        home, away, fid = int(qs["home"][0]), int(qs["away"][0]), int(qs["fixture"][0])
+    except (KeyError, ValueError):
+        return 400, {"hata": "home, away, fixture gerekli"}
+    if fid >= FD_OFF:
+        return 200, {"durum": "hata", "mesaj": "Yedek kaynaktaki maçlar için bu analiz yapılamıyor."}
+    key_ = f"kimlik-{fid}-{dt.date.today()}"
+    fp = os.path.join(DATA, f"kimlik_{fid}_{dt.date.today()}.json")
+    with jlock:
+        j = jobs.get(key_)
+        if (not j or j["durum"] == "hata") and os.path.exists(fp):
+            with open(fp, encoding="utf-8") as fh:
+                j = jobs[key_] = {"durum": "hazir", "veri": json.load(fh)}
+        if not j or j["durum"] == "hata":
+            if not qs.get("basla"):
+                return 200, {"durum": "yok"}
+            j = jobs[key_] = {"durum": "calisiyor", "mesaj": "Başlıyor"}
+            threading.Thread(target=run_kimlik, args=(key_, home, away, fid), daemon=True).start()
+    return 200, j
+
+
+def gunluk_kayit():
+    """Mac: her gün dünün maç listesini diske yazar; böylece bu sezonun geçmişi zamanla birikir (günde 1 istek)."""
+    while True:
+        try:
+            d = dt.date.today() - dt.timedelta(days=1)
+            if not os.path.exists(os.path.join(DATA, f"gun_{d.isoformat()}.json")) and time.time() >= limit["until"]:
+                day_list(d)
+                print("   dünün maç listesi kaydedildi:", d, flush=True)
+        except Exception as e:
+            print("   günlük kayıt olmadı:", e, flush=True)
+        time.sleep(3600)
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, fmt, *a):
         print("  ", self.command, self.path.split("?")[0], fmt % a if "%" in fmt else "")
@@ -461,6 +672,23 @@ class H(BaseHTTPRequestHandler):
         import hmac
         want = env("RELAY_SECRET")
         return bool(want) and hmac.compare_digest(want.encode(), (given or "").encode())
+
+    def yerel(self, u):
+        qs = urllib.parse.parse_qs(u.query)
+        code, obj = (kimlik if u.path.endswith("kimlik") else analiz)(qs)
+        return self.send(code, json.dumps(obj, ensure_ascii=False).encode())
+
+    def yerel_ilet(self, u):
+        r_url = relay["url"] if time.time() - relay["t"] < 600 else ""
+        if not r_url:
+            return self.send(200, json.dumps({"durum": "hata", "mesaj": MAC_MSG}, ensure_ascii=False).encode())
+        req = urllib.request.Request(r_url + "/relay-yerel/" + u.path.rsplit("/", 1)[1] + ("?" + u.query if u.query else ""),
+                                     headers={"X-Relay-Secret": env("RELAY_SECRET"), "User-Agent": "canli-skor/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=25, context=CTX) as r:
+                return self.send(200, r.read())
+        except Exception:
+            return self.send(200, json.dumps({"durum": "hata", "mesaj": MAC_MSG}, ensure_ascii=False).encode())
 
     def relay_out(self, u):
         """Evdeki Mac: Render'ın isteğini kendi internetinden API-Football'a iletir."""
@@ -502,9 +730,14 @@ class H(BaseHTTPRequestHandler):
         if u.path in ("/", "/index.html"):
             with open(os.path.join(HERE, "index.html"), "rb") as f:
                 return self.send(200, f.read(), "text/html; charset=utf-8")
-        if u.path == "/yerel/analiz":
-            code, obj = analiz(urllib.parse.parse_qs(u.query))
-            return self.send(code, json.dumps(obj, ensure_ascii=False).encode())
+        if u.path in ("/yerel/analiz", "/yerel/kimlik"):
+            if env("RELAY_SECRET") and os.environ.get("PORT"):
+                return self.yerel_ilet(u)  # Render: hesaplamayı diski kalıcı olan evdeki Mac yapar
+            return self.yerel(u)
+        if u.path in ("/relay-yerel/analiz", "/relay-yerel/kimlik"):
+            if os.environ.get("PORT") or not self.secret_ok(self.headers.get("X-Relay-Secret")):
+                return self.send(403, b'{"hata":"izin yok"}')
+            return self.yerel(u)
         if u.path.startswith("/relay/"):
             return self.relay_out(u)
         if u.path.startswith("/api/"):
@@ -542,6 +775,8 @@ def kayit_dongusu():
 if __name__ == "__main__":
     if not os.environ.get("PORT") and env("RENDER_URL") and env("TUNNEL_LOG"):
         threading.Thread(target=kayit_dongusu, daemon=True).start()
+    if not os.environ.get("PORT"):
+        threading.Thread(target=gunluk_kayit, daemon=True).start()
     print(f"Canlı skor çalışıyor: http://{HOST}:{PORT}  (durdurmak için Ctrl+C)", flush=True)
     if not key():
         print("UYARI: API_FOOTBALL_KEY tanımlı değil (.env dosyası ya da ortam değişkeni).", flush=True)
