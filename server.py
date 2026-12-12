@@ -492,7 +492,10 @@ def takim_kimligi(tid, j, etiket):
     maclar = []  # (fixture, bu_sezon_mi)
     for f in yakin_maclar(tid, 3):
         j.update(mesaj=f"{etiket}: bu sezonki maçlar okunuyor")
-        r, _ = fixture(f["id"])
+        try:
+            r, _ = fixture(f["id"])
+        except ApiError:
+            j["eksik"] = True; continue
         if r:
             maclar.append((r, True))
     if len(maclar) < 3:
@@ -500,13 +503,16 @@ def takim_kimligi(tid, j, etiket):
         try:
             sl = [f for f in sezon_list(tid) if f["st"] in DONE]
         except ApiError:
-            sl = []
+            sl = []; j["eksik"] = True
         if sl:
             from collections import Counter
             ana_lig = Counter(f["lg"] for f in sl).most_common(1)[0][0]
             for f in sorted((f for f in sl if f["lg"] == ana_lig), key=lambda f: -f["ts"])[:5 - len(maclar)]:
                 j.update(mesaj=f"{etiket}: geçen sezondan maç detayı")
-                r, _ = fixture(f["id"])
+                try:
+                    r, _ = fixture(f["id"])
+                except ApiError:
+                    j["eksik"] = True; continue
                 if r:
                     maclar.append((r, False))
     t = {"mac": 0, "bu_sezon": 0, "dizilis": {}, "oyuncu": {}, "son11": None, "hoca": None, "stil": {}, "stil_n": 0, "rakip_pasy": 0.0, "maclar": []}
@@ -600,7 +606,7 @@ def run_kimlik(key_, home, away, fid):
                 sakat.append({"id": x["player"]["id"], "ad": x["player"]["name"], "foto": x["player"].get("photo"), "takim": x["team"]["id"],
                               "durum": SAKAT_TR.get(x["player"].get("type"), x["player"].get("type") or ""), "neden": x["player"].get("reason") or ""})
         except ApiError as e:
-            j["not_sakat"] = str(e)
+            j["not_sakat"] = str(e); j["eksik"] = True
         out = {}
         for side, tm in (("ev", home), ("dep", away)):
             et = "Ev sahibi" if side == "ev" else "Deplasman"
@@ -613,11 +619,31 @@ def run_kimlik(key_, home, away, fid):
             del t["oyuncu"]
             out[side] = t
         veri = {"takimlar": out, "kalan": remaining["v"], "zaman": time.time()}
-        with open(os.path.join(DATA, f"kimlik_{fid}_{dt.date.today()}.json"), "w", encoding="utf-8") as fh:
-            json.dump(veri, fh, ensure_ascii=False)
+        eski = son_kimlik(fid)
+        if j.get("eksik") and eski:
+            veri = eski  # hak bitti ya da veri gelmedi: son eksiksiz sonucu göster
+        elif sum(t["mac"] for t in out.values()) == 0:
+            raise ApiError(LIMIT_MSG if time.time() < limit["until"] else "Bu maç için geçmiş veri bulunamadı.")
+        else:
+            with open(os.path.join(DATA, f"kimlik_{fid}_{dt.date.today()}.json"), "w", encoding="utf-8") as fh:
+                json.dump(veri, fh, ensure_ascii=False)
         j.update(durum="hazir", veri=veri)
     except Exception as e:
         j.update(durum="hata", mesaj=str(e))
+
+
+def son_kimlik(fid):
+    """Bu maç için diskteki en yeni hesap (gün fark etmez)."""
+    fs = sorted(f for f in os.listdir(DATA) if f.startswith(f"kimlik_{fid}_"))
+    if not fs:
+        return None
+    try:
+        with open(os.path.join(DATA, fs[-1]), encoding="utf-8") as fh:
+            v = json.load(fh)
+        v["tarih"] = fs[-1].rsplit("_", 1)[1][:10]
+        return v
+    except Exception:
+        return None
 
 
 def kimlik(qs):
@@ -631,15 +657,52 @@ def kimlik(qs):
     fp = os.path.join(DATA, f"kimlik_{fid}_{dt.date.today()}.json")
     with jlock:
         j = jobs.get(key_)
-        if (not j or j["durum"] == "hata") and os.path.exists(fp):
-            with open(fp, encoding="utf-8") as fh:
-                j = jobs[key_] = {"durum": "hazir", "veri": json.load(fh)}
+        if not j or j["durum"] == "hata":
+            v = son_kimlik(fid)
+            if v and (os.path.exists(fp) or not qs.get("basla") or time.time() < limit["until"]):
+                j = jobs[key_] = {"durum": "hazir", "veri": v}
         if not j or j["durum"] == "hata":
             if not qs.get("basla"):
-                return 200, {"durum": "yok"}
+                return 200, j or {"durum": "yok"}
             j = jobs[key_] = {"durum": "calisiyor", "mesaj": "Başlıyor"}
             threading.Thread(target=run_kimlik, args=(key_, home, away, fid), daemon=True).start()
     return 200, j
+
+
+ONCELIK = [203, 204, 206, 2, 3, 848, 39, 140, 135, 78, 61, 88, 94]  # Türkiye, Avrupa kupaları, büyük ligler
+
+
+def kalan_hak():
+    try:
+        code, body = call(BASE + "status")  # bu istek günlük haktan düşmez
+        r = json.loads(body).get("response") or {}
+        q = r.get("requests") or {}
+        return int(q.get("limit_day", 0)) - int(q.get("current", 0))
+    except Exception:
+        return 0
+
+
+def gece_hazirla():
+    """Saat 03:00'te hak sıfırlanır; artan haklarla bugünün büyük maçlarını önceden hesapla."""
+    bugun = dt.date.today().isoformat()
+    code, body = fetch("fixtures", f"date={bugun}&timezone=Europe%2FIstanbul")
+    if code != 200:
+        return
+    fx = [f for f in (json.loads(body).get("response") or []) if f["league"]["id"] in ONCELIK and f["fixture"]["status"]["short"] == "NS"]
+    fx.sort(key=lambda f: (ONCELIK.index(f["league"]["id"]), f["fixture"]["timestamp"]))
+    for f in fx:
+        now = time.localtime()
+        if not (now.tm_hour == 1 or (now.tm_hour == 2 and now.tm_min < 55)):
+            break
+        fid = f["fixture"]["id"]
+        if son_kimlik(fid) and os.path.exists(os.path.join(DATA, f"kimlik_{fid}_{bugun}.json")):
+            continue
+        if kalan_hak() < 16:
+            break
+        key_ = f"kimlik-{fid}-{dt.date.today()}"
+        jobs[key_] = {"durum": "calisiyor", "mesaj": "Gece hazırlanıyor"}
+        run_kimlik(key_, f["teams"]["home"]["id"], f["teams"]["away"]["id"], fid)
+        print("   gece hazırlandı:", f["teams"]["home"]["name"], "-", f["teams"]["away"]["name"], jobs[key_]["durum"], flush=True)
 
 
 def gunluk_kayit():
@@ -652,7 +715,13 @@ def gunluk_kayit():
                 print("   dünün maç listesi kaydedildi:", d, flush=True)
         except Exception as e:
             print("   günlük kayıt olmadı:", e, flush=True)
-        time.sleep(3600)
+        try:
+            h = time.localtime()
+            if h.tm_hour == 1 or (h.tm_hour == 2 and h.tm_min < 50):
+                gece_hazirla()
+        except Exception as e:
+            print("   gece hazırlığı olmadı:", e, flush=True)
+        time.sleep(600)
 
 
 class H(BaseHTTPRequestHandler):
@@ -697,7 +766,14 @@ class H(BaseHTTPRequestHandler):
         path = u.path[len("/relay/"):]
         if path not in ALLOWED:
             return self.send(404, b'{"hata":"bilinmeyen uc nokta"}')
-        code, body = call(BASE + path + ("?" + u.query if u.query else ""))
+        url = BASE + path + ("?" + u.query if u.query else "")
+        code, body = call(url)
+        if code == 200 and not body_errors(body):
+            save_stale(url, body)  # Mac diski kalıcı: hak bitince son hali buradan verilir
+        else:
+            old = load_stale(url)
+            if old:
+                code, body = 200, old
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         if remaining["v"] is not None:

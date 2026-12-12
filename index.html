@@ -553,6 +553,7 @@ function kimHtml(f,dots,cols){
   const T=kim.veri.takimlar,ad=[f.teams.home.name,f.teams.away.name].map(esc),guvenli=m=>m&&m.xi.filter(x=>x.guven>0).length>=7;
   let out=h;
   const yeni=T.ev.bu_sezon+T.dep.bu_sezon;
+  if(kim.veri.tarih&&kim.veri.tarih!=new Date().toLocaleDateString('sv-SE'))out+=`<p class="small">🕒 Son hesap ${new Date(kim.veri.tarih).toLocaleDateString('tr-TR')} tarihli (günlük veri hakkı bitince son hali gösterilir).</p>`;
   out+=`<p class="small">${['ev','dep'].map((k,i)=>`${ad[i]}: ${T[k].mac} maç${T[k].bu_sezon?` (${T[k].bu_sezon} bu sezon)`:''}`).join(' · ')}. ${yeni<4?'Bu sezonun maçları henüz az; geçen sezonun maçları da kullanıldı. Site her gün yeni maçları kaydediyor, tahminler zamanla daha isabetli olacak.':''}</p>`;
   const g0=guvenli(T.ev.muhtemel),g1=guvenli(T.dep.muhtemel);
   if(!lu&&(g0||g1)){
