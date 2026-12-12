@@ -14,7 +14,10 @@ PORT = int(os.environ.get("PORT", "8787"))
 HOST = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"  # internette herkese, yerelde sadece bu bilgisayara
 # İzin verilen uç noktalar ve önbellek süreleri (saniye)
 ALLOWED = {"fixtures": 300, "predictions": 12 * 3600, "players/topscorers": 12 * 3600,
-           "players/topassists": 12 * 3600, "status": 300, "standings": 6 * 3600}
+           "players/topassists": 12 * 3600, "status": 300, "standings": 6 * 3600,
+           # takım ve oyuncu sayfaları (geçmiş sezon verisi değişmez, uzun saklanır)
+           "teams": 7 * 86400, "players/profiles": 7 * 86400, "players/squads": 86400,
+           "leagues": 7 * 86400, "teams/statistics": 7 * 86400, "players": 7 * 86400}
 
 CTX = ssl.create_default_context(cafile="/etc/ssl/cert.pem") if os.path.exists("/etc/ssl/cert.pem") else ssl.create_default_context()
 cache, lock = {}, threading.Lock()
@@ -51,13 +54,14 @@ def body_errors(body):
 def env(name):
     if os.environ.get(name):
         return os.environ[name].strip()
-    try:
-        with open(os.path.join(HERE, ".env"), encoding="utf-8") as f:
-            for line in f:
-                if line.strip().startswith(name + "="):
-                    return line.split("=", 1)[1].strip().strip('"').strip("'")
-    except FileNotFoundError:
-        pass
+    for fn in (".env", ".aracı"):  # .aracı: Mac aracısının ayarları (TextEdit ile açılmasın diye ayrı dosya)
+        try:
+            with open(os.path.join(HERE, fn), encoding="utf-8") as f:
+                for line in f:
+                    if line.strip().startswith(name + "="):
+                        return line.split("=", 1)[1].strip().strip('"').strip("'")
+        except FileNotFoundError:
+            pass
     return ""
 
 
