@@ -37,23 +37,30 @@ def body_errors(body):
         return None
     vals = list(e.values()) if isinstance(e, dict) else list(e)
     txt = " · ".join(str(v) for v in vals)
+    if "suspended" in txt.lower():
+        limit["askida"] = time.time() + 600  # 10 dk boyunca ana servisi boşuna sorma
+        return "askida"
     if "request limit" in txt or "requests" in (e if isinstance(e, dict) else {}):
         limit["until"] = next_utc_midnight()
         remaining["v"] = "0"
     return txt
 
 
-def key():
-    if os.environ.get("API_FOOTBALL_KEY"):
-        return os.environ["API_FOOTBALL_KEY"].strip()
+def env(name):
+    if os.environ.get(name):
+        return os.environ[name].strip()
     try:
         with open(os.path.join(HERE, ".env"), encoding="utf-8") as f:
             for line in f:
-                if line.strip().startswith("API_FOOTBALL_KEY="):
+                if line.strip().startswith(name + "="):
                     return line.split("=", 1)[1].strip().strip('"').strip("'")
     except FileNotFoundError:
         pass
     return ""
+
+
+def key():
+    return env("API_FOOTBALL_KEY")
 
 
 def ttl_for(path, qs):
@@ -79,6 +86,8 @@ def call(url):
         return 503, json.dumps({"hata": "API anahtarı yok. Yerelde .env dosyasına, internette (Render) Environment bölümüne API_FOOTBALL_KEY ekle."}).encode()
     if time.time() < limit["until"]:
         return 429, json.dumps({"hata": LIMIT_MSG}, ensure_ascii=False).encode()
+    if time.time() < limit.get("askida", 0):
+        return 503, json.dumps({"hata": ASKIDA_MSG}, ensure_ascii=False).encode()
     with tlock:
         wait = MIN_GAP - (time.time() - last_call["t"])
         if wait > 0:
@@ -99,8 +108,15 @@ def call(url):
         return 502, json.dumps({"hata": f"Veri servisine ulaşılamadı: {e}"}).encode()
 
 
+ASKIDA_MSG = "Ana veri servisi hesabı şu an kapalı (askıya alındı). Destek ekibinden cevap bekleniyor."
+
+
 def fetch(path, query):
     qs = urllib.parse.parse_qs(query)
+    if path == "fixtures" and "id" in qs and qs["id"][0].isdigit() and int(qs["id"][0]) >= FD_OFF:
+        return fd_detail(int(qs["id"][0]) - FD_OFF)
+    if path == "predictions" and "fixture" in qs and qs["fixture"][0].isdigit() and int(qs["fixture"][0]) >= FD_OFF:
+        return 200, json.dumps({"hata": "Yedek kaynakta bu maç için tahmin verisi yok. Ana servis açılınca Oranlar ve Tahmin geri gelecek."}, ensure_ascii=False).encode()
     url = BASE + path + ("?" + query if query else "")
     now = time.time()
     with lock:
@@ -114,13 +130,115 @@ def fetch(path, query):
             cache[url] = (now, body)
         save_stale(url, body)
         return code, body
-    # Hata: varsa son sağlam veriyi göster (hak bitince site boş kalmasın)
+    # Hata: önce yedek kaynak (büyük ligler, canlı skor), yoksa son sağlam veri
+    if path == "fixtures" and "date" in qs and env("FOOTBALL_DATA_KEY"):
+        c2, b2 = fd_day(qs["date"][0])
+        if c2 == 200:
+            return c2, b2
     old = hit[1] if hit else load_stale(url)
     if old:
         return 200, old
+    if err == "askida" or time.time() < limit.get("askida", 0):
+        return 503, json.dumps({"hata": ASKIDA_MSG}, ensure_ascii=False).encode()
     if time.time() < limit["until"]:
         return 429, json.dumps({"hata": LIMIT_MSG}, ensure_ascii=False).encode()
     return code, body
+
+
+# ---------- Yedek kaynak: football-data.org (ücretsiz: 12 büyük turnuva, dakikada 10 istek) ----------
+FD = "https://api.football-data.org/v4/"
+FD_OFF = 900_000_000  # yedek maç/takım numaraları ana servisinkilerle karışmasın
+FD_LIG = {"PL": 39, "PD": 140, "SA": 135, "BL1": 78, "FL1": 61, "CL": 2, "EC": 4, "WC": 1,
+          "DED": 88, "PPL": 94, "ELC": 40, "BSA": 71}
+FD_ST = {"SCHEDULED": "NS", "TIMED": "NS", "IN_PLAY": "LIVE", "PAUSED": "HT", "FINISHED": "FT",
+         "POSTPONED": "PST", "SUSPENDED": "SUSP", "CANCELLED": "CANC", "AWARDED": "AWD"}
+fd_last = {"t": 0.0}
+
+
+def fd_get(path, ttl):
+    url = FD + path
+    now = time.time()
+    with lock:
+        hit = cache.get(url)
+        if hit and now - hit[0] < ttl:
+            return hit[1]
+    with tlock:
+        wait = 6.5 - (time.time() - fd_last["t"])
+        if wait > 0:
+            time.sleep(wait)
+        fd_last["t"] = time.time()
+    req = urllib.request.Request(url, headers={"X-Auth-Token": env("FOOTBALL_DATA_KEY"), "User-Agent": "canli-skor/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=25, context=CTX) as r:
+            d = json.loads(r.read())
+    except Exception as e:
+        if hit:
+            return hit[1]
+        raise ApiError(f"Yedek kaynağa ulaşılamadı: {e}")
+    with lock:
+        cache[url] = (now, d)
+    return d
+
+
+def fd_conv(m):
+    import datetime as _dt
+    c, a = m.get("competition") or {}, m.get("area") or {}
+    t = _dt.datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00"))
+    sc = m.get("score") or {}
+    ft, ht = sc.get("fullTime") or {}, sc.get("halfTime") or {}
+    st = FD_ST.get(m.get("status"), "NS")
+    if st == "FT" and sc.get("duration") == "PENALTY_SHOOTOUT":
+        st = "PEN"
+    elif st == "FT" and sc.get("duration") == "EXTRA_TIME":
+        st = "AET"
+    team = lambda x: {"id": FD_OFF + (x.get("id") or 0), "name": x.get("shortName") or x.get("name") or "?", "logo": x.get("crest") or ""}
+    played = st not in ("NS", "PST", "CANC")
+    rnd = f"Hafta {m['matchday']}" if m.get("matchday") else (m.get("stage") or "").replace("_", " ").title()
+    return {
+        "fixture": {"id": FD_OFF + m["id"], "date": t.isoformat(), "timestamp": int(t.timestamp()),
+                    "status": {"short": st, "long": m.get("status"), "elapsed": m.get("minute")},
+                    "venue": {"name": m.get("venue")}, "referee": ", ".join(r.get("name", "") for r in (m.get("referees") or [])[:1]) or None},
+        "league": {"id": FD_LIG.get(c.get("code"), FD_OFF + (c.get("id") or 0)), "name": c.get("name") or "",
+                   "country": a.get("name") or "", "logo": c.get("emblem") or "", "flag": a.get("flag") or "", "round": rnd},
+        "teams": {"home": team(m.get("homeTeam") or {}), "away": team(m.get("awayTeam") or {})},
+        "goals": {"home": ft.get("home") if played else None, "away": ft.get("away") if played else None},
+        "score": {"halftime": {"home": ht.get("home"), "away": ht.get("away")}},
+        "events": [], "statistics": [], "lineups": [], "players": [], "yedek": True}
+
+
+def fd_day(day):
+    import datetime as _dt
+    try:
+        d = _dt.date.fromisoformat(day)
+    except ValueError:
+        return 400, b'{"hata":"tarih"}'
+    today = _dt.date.today().isoformat()
+    ttl = 12 * 3600 if day < today else 3600 if day > today else 120
+    try:
+        r = fd_get(f"matches?dateFrom={(d - _dt.timedelta(days=1)).isoformat()}&dateTo={(d + _dt.timedelta(days=1)).isoformat()}", ttl)
+    except ApiError as e:
+        return 502, json.dumps({"hata": str(e)}, ensure_ascii=False).encode()
+    if r.get("errorCode") or r.get("message") and not r.get("matches"):
+        return 502, json.dumps({"hata": "Yedek kaynak: " + str(r.get("message"))}, ensure_ascii=False).encode()
+    out = []
+    for m in r.get("matches") or []:
+        f = fd_conv(m)
+        local = _dt.datetime.fromtimestamp(f["fixture"]["timestamp"], _dt.timezone(_dt.timedelta(hours=3))).date().isoformat()
+        if local == day:
+            out.append(f)
+    return 200, json.dumps({"response": out, "errors": [], "yedek": True}, ensure_ascii=False).encode()
+
+
+def fd_detail(mid):
+    if not env("FOOTBALL_DATA_KEY"):
+        return 503, json.dumps({"hata": ASKIDA_MSG}, ensure_ascii=False).encode()
+    try:
+        m = fd_get(f"matches/{mid}", 60)
+    except ApiError as e:
+        return 502, json.dumps({"hata": str(e)}, ensure_ascii=False).encode()
+    if not m.get("id"):
+        return 502, json.dumps({"hata": "Yedek kaynak: " + str(m.get("message") or "maç bulunamadı")}, ensure_ascii=False).encode()
+    return 200, json.dumps({"response": [fd_conv(m)], "errors": [], "yedek": True}, ensure_ascii=False).encode()
 
 
 import hashlib

@@ -162,7 +162,7 @@ async function api(path){
   const j=await r.json().catch(()=>({hata:'Geçersiz yanıt'}));
   if(j.hata)throw new Error(j.hata);
   const e=j.errors&&(Array.isArray(j.errors)?j.errors:Object.values(j.errors));
-  if(e&&e.length){const t=e.join(' · ');throw new Error(/request limit|requests/i.test(t)?"Bugünkü ücretsiz veri hakkı (günde 100 istek) doldu. Saat 03:00'te yenilenir.":'Veri servisi: '+t)}
+  if(e&&e.length){const t=e.join(' · ');if(/suspended/i.test(t))throw new Error('Ana veri servisi hesabı şu an kapalı (askıya alındı). Destek ekibinden cevap bekleniyor.');throw new Error(/request limit|requests/i.test(t)?"Bugünkü ücretsiz veri hakkı (günde 100 istek) doldu. Saat 03:00'te yenilenir.":'Veri servisi: '+t)}
   return j.response||[];
 }
 const errBox=e=>`<div class="err"><b>Veri alınamadı.</b><br>${esc(e.message)}</div>`;
@@ -187,7 +187,8 @@ function renderList(){
   let L=list;if(lig=='top'){const f=L.filter(x=>TOP.includes(x.league.id));if(f.length)L=f}else if(lig=='fav')L=L.filter(isFav);else if(lig!='all')L=L.filter(x=>x.league.id==+lig);
   if(q){const w=norm(q).split(/\s+/).filter(Boolean);const hit=x=>{const h=norm([x.teams.home.name,x.teams.away.name,x.league.name,x.league.country,ULKE(x.league)].join(' '));return w.every(k=>h.includes(k))};L=(lig=='all'||lig=='top'?list:L).filter(hit)}
   const favs=lig=='fav'||q?[]:list.filter(isFav);
-  if(!L.length&&!favs.length){$('list').innerHTML=`<p class="empty">${lig=='fav'?(fav.size?'Favori takımlarının bu gün maçı yok.':'Henüz favori takımın yok. Bir maçı açıp takımın yanındaki yıldıza dokun.'):(q?'Aramana uyan maç yok. Başka gün ya da başka bir kelime dene.':'Bu gün bu ligde maç yok. Başka gün ya da lig seç.')}</p>`;return}
+  const yb=list.some(x=>x.yedek)?`<div class="box" style="margin:8px 0"><b>Yedek veri gösteriliyor.</b> Ana veri servisi şu an kapalı. Sadece büyük ligler (Premier Lig, La Liga, Serie A, Bundesliga, Ligue 1, Şampiyonlar Ligi ve birkaç lig daha) ve skorları görünüyor. Süper Lig, maç istatistikleri, Oranlar ve Tahmin ana servis açılınca geri gelecek.</div>`:'';
+  if(!L.length&&!favs.length){$('list').innerHTML=yb+`<p class="empty">${lig=='fav'?(fav.size?'Favori takımlarının bu gün maçı yok.':'Henüz favori takımın yok. Bir maçı açıp takımın yanındaki yıldıza dokun.'):(q?'Aramana uyan maç yok. Başka gün ya da başka bir kelime dene.':'Bu gün bu ligde maç yok. Başka gün ya da lig seç.')}</p>`;return}
   const g=new Map();L.slice().sort((a,b)=>{const ia=TOP.indexOf(a.league.id),ib=TOP.indexOf(b.league.id);return (ia<0?99:ia)-(ib<0?99:ib)||a.league.name.localeCompare(b.league.name)||a.fixture.timestamp-b.fixture.timestamp}).forEach(f=>{const k=f.league.id;if(!g.has(k))g.set(k,[]);g.get(k).push(f)});
   const row=f=>{const ns=f.goals.home==null;return`<button class="m" data-id="${f.fixture.id}" aria-current="${f.fixture.id==cur}">
     <span class="st ${LIVE.includes(f.fixture.status.short)?'live':''}">${esc(stTxt(f))}</span><img class="lo" src="${esc(f.teams.home.logo)}" alt="" loading="lazy"><span class="tn">${esc(f.teams.home.name)}</span><span class="gs">${ns?'':esc(f.goals.home)}</span>
@@ -198,9 +199,9 @@ function renderList(){
     const pri=k=>k=='Türkiye'?0:k=='Dünya'?1:2;
     const cs=[...C.entries()].sort((a,b)=>pri(a[0])-pri(b[0])||a[0].localeCompare(b[0],'tr'));
     const nM=cs.reduce((t,[,v])=>t+v.ls.reduce((a,fs)=>a+fs.length,0),0),open=q||cs.length<=3;
-    $('list').innerHTML=(favs.length?`<div class="lg favh">★ Favori takımlarım</div>`+favs.map(row).join(''):'')+`<p class="wsum">${cs.length} ülke · ${g.size} lig · ${nM} maç</p>`+cs.map(([k,v])=>{const n=v.ls.reduce((a,fs)=>a+fs.length,0),lv=v.ls.some(fs=>fs.some(f=>LIVE.includes(f.fixture.status.short)));return`<details class="ct" data-ct="${esc(k)}"${open||acik.has(k)||v.ls.some(fs=>fs.some(f=>f.fixture.id==cur))?' open':''}><summary>${v.flag?`<img src="${esc(v.flag)}" alt="" loading="lazy">`:'🌍'}${esc(k)}<span class="cn">${lv?'<span class="st live">CANLI</span> ':''}${n} maç</span></summary>${v.ls.map(lgBlock).join('')}</details>`}).join('');
+    $('list').innerHTML=yb+(favs.length?`<div class="lg favh">★ Favori takımlarım</div>`+favs.map(row).join(''):'')+`<p class="wsum">${cs.length} ülke · ${g.size} lig · ${nM} maç</p>`+cs.map(([k,v])=>{const n=v.ls.reduce((a,fs)=>a+fs.length,0),lv=v.ls.some(fs=>fs.some(f=>LIVE.includes(f.fixture.status.short)));return`<details class="ct" data-ct="${esc(k)}"${open||acik.has(k)||v.ls.some(fs=>fs.some(f=>f.fixture.id==cur))?' open':''}><summary>${v.flag?`<img src="${esc(v.flag)}" alt="" loading="lazy">`:'🌍'}${esc(k)}<span class="cn">${lv?'<span class="st live">CANLI</span> ':''}${n} maç</span></summary>${v.ls.map(lgBlock).join('')}</details>`}).join('');
     return}
-  $('list').innerHTML=(favs.length?`<div class="lg favh">★ Favori takımlarım</div>`+favs.map(row).join(''):'')+[...g.values()].slice(0,lig=='all'?60:20).map(fs=>`<div class="lg"><img src="${esc(fs[0].league.logo)}" alt="" loading="lazy">${esc(fs[0].league.country)} · ${esc(fs[0].league.name)}</div>`+fs.map(row).join('')).join('');
+  $('list').innerHTML=yb+(favs.length?`<div class="lg favh">★ Favori takımlarım</div>`+favs.map(row).join(''):'')+[...g.values()].slice(0,lig=='all'?60:20).map(fs=>`<div class="lg"><img src="${esc(fs[0].league.logo)}" alt="" loading="lazy">${esc(fs[0].league.country)} · ${esc(fs[0].league.name)}</div>`+fs.map(row).join('')).join('');
 }
 async function loadDetail(){
   if(!cur)return;
@@ -218,6 +219,7 @@ function board(f){
 }
 const TR={'Ball Possession':'Topla oynama','Total Shots':'Toplam şut','Shots on Goal':'İsabetli şut','Shots off Goal':'İsabetsiz şut','Blocked Shots':'Engellenen şut','Shots insidebox':'Ceza sahası içi şut','Shots outsidebox':'Ceza sahası dışı şut','expected_goals':'Gol beklentisi (xG)','Corner Kicks':'Korner','Fouls':'Faul','Offsides':'Ofsayt','Yellow Cards':'Sarı kart','Red Cards':'Kırmızı kart','Goalkeeper Saves':'Kurtarış','Total passes':'Pas','Passes accurate':'İsabetli pas','Passes %':'Pas isabeti','goals_prevented':'Önlenen gol'};
 function ozet(f){
+  if(f.yedek)return`<div class="box">Bu maç yedek kaynaktan geliyor: sadece skor ve saat var. Gol dakikaları, istatistikler ve kadrolar ana veri servisi açılınca geri gelecek.</div>`;
   if(f.goals.home==null)return'<p class="empty">Maç henüz başlamadı. Tahmin sekmesinde maç öncesi olasılıklar var.</p>';
   const S=f.statistics||[],H=S[0]?.statistics||[],A=S[1]?.statistics||[];
   const num=v=>v==null?0:parseFloat(String(v).replace('%',''))||0;
