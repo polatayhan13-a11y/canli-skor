@@ -48,7 +48,9 @@
    "muhtemel_dep": null,
    "notlar": [
     "City sakatlık açısından rahat; tek ciddi soru işareti Kovacic.",
-    "Chelsea tarafında Lacroix için kaynaklar çelişkili: bazıları kadroda diyor, bazıları oynamayacak diyor."
+    "Chelsea tarafında Lacroix için kaynaklar çelişkili: bazıları kadroda diyor, bazıları oynamayacak diyor.",
+    "City’de Kovacic oynamazsa yerine Ayyoub Bouaddi bekleniyor; stoperde Dias ya da Khusanov, yanında Gvardiol ya da O’Reilly.",
+    "Chelsea geçen hafta Liverpool’u yendiği 11’i koruyabilir; forvette Welbeck yerine Emegha ya da daha kalabalık orta saha için Henderson seçeneği var."
    ],
    "kaynaklar": [
     {
@@ -58,6 +60,10 @@
     {
      "ad": "Sports Mole",
      "url": "https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-chelsea-prediction-team-news-lineups_610876.html"
+    },
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
    ]
   },
@@ -137,7 +143,9 @@
    "muhtemel_dep": null,
    "notlar": [
     "Liverpool orta sahada iki cezalı ve Gravenberch yüzünden çok eksik.",
-    "Van Dijk için son karar maç günü verilecek."
+    "Van Dijk için son karar maç günü verilecek.",
+    "Van Dijk oynamazsa Joe Gomez stopere geçer.",
+    "Leeds’te Okafor’un yerine Harry Wilson, Stach ya da Nmecha düşünülüyor."
    ],
    "kaynaklar": [
     {
@@ -147,6 +155,10 @@
     {
      "ad": "This Is Anfield",
      "url": "https://www.thisisanfield.com/2026/12/liverpool-team-news-vs-leeds-injuries-suspensions/"
+    },
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
    ]
   },
@@ -225,7 +237,9 @@
    "muhtemel_ev": null,
    "muhtemel_dep": null,
    "notlar": [
-    "Fulham’da Joachim Andersen diz sakatlığından döndü."
+    "Fulham’da Joachim Andersen diz sakatlığından döndü.",
+    "Brentford geçen haftaki 11’le çıkabilir; Yarmoliuk, Jensen, Schade ve Diouf ilk 11’e dönmeye aday.",
+    "Fulham’da stoperde Andersen ya da Cuenca; 10 numarada Palacios ya da Cairney."
    ],
    "kaynaklar": [
     {
@@ -236,7 +250,8 @@
      "ad": "Premier League",
      "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "form_ev": "BBMBB"
   },
   {
    "id": 1557513,
@@ -272,20 +287,27 @@
     {
      "ad": "Yoane Wissa",
      "neden": "Hastalık",
-     "durum": "Şüpheli"
+     "durum": "Muhtemelen oynar"
     }
    ],
    "muhtemel_ev": null,
    "muhtemel_dep": null,
    "notlar": [
-    "Newcastle’da sağ bekte Lewis Miley oynayabilir."
+    "Newcastle’da sağ bekte Lewis Miley oynayabilir.",
+    "Ipswich alışık olduğu 4-2-3-1’e dönebilir.",
+    "Newcastle’da Wissa’nın oynaması bekleniyor; sağ bekte Lewis Miley."
    ],
    "kaynaklar": [
     {
      "ad": "Sports Mole",
      "url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-newcastle-prediction-team-news-lineups_610880.html"
+    },
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "form_ev": "MMBMM"
   },
   {
    "id": null,
@@ -311,14 +333,20 @@
    "muhtemel_ev": null,
    "muhtemel_dep": null,
    "notlar": [
-    "Bournemouth için güncel eksik haberi bulunamadı."
+    "Arteta’nın Tottenham maçındaki 11’i büyük ölçüde koruması bekleniyor; Saliba, Konsa’nın yerine dönebilir.",
+    "Bournemouth tam kadroya kavuştu, geçen haftaki 11’le çıkabilir."
    ],
    "kaynaklar": [
     {
      "ad": "Daily AFC",
      "url": "https://dailyafc.com/injuries/"
+    },
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
-   ]
+   ],
+   "form_ev": "GBBBB"
   },
   {
    "id": null,
@@ -328,13 +356,19 @@
     "manchester united"
    ],
    "lig": "Premier Lig",
-   "eksik_ev": [],
-   "eksik_dep": [
+   "eksik_ev": [
     {
-     "ad": "Lisandro Martínez",
-     "neden": "Belirtilmemiş sorun",
-     "durum": "Büyük ihtimalle yok"
+     "ad": "Ben Chilwell",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
     },
+    {
+     "ad": "Tyrick Mitchell",
+     "neden": "Diz",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
     {
      "ad": "Kobbie Mainoo",
      "neden": "Hastalık",
@@ -349,18 +383,32 @@
      "ad": "Manuel Ugarte",
      "neden": "Diz bağları (uzun süre)",
      "durum": "Yok"
+    },
+    {
+     "ad": "Lisandro Martínez",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Leny Yoro",
+     "neden": "Arka adale",
+     "durum": "Yok"
     }
    ],
    "muhtemel_ev": null,
    "muhtemel_dep": null,
    "notlar": [
     "Ligin son iki takımının maçı: Palace 20., United 19. sırada.",
-    "Crystal Palace için güncel eksik haberi bulunamadı."
+    "United’da stoperde De Ligt ya da Heaven; Mainoo oynamazsa Andrey Santos devam eder."
    ],
    "kaynaklar": [
     {
      "ad": "RotoWire",
      "url": "https://www.rotowire.com/soccer/article/premier-league-injuries-latest-injury-news-updates-suspensions-128516"
+    },
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
     }
    ]
   },
@@ -428,15 +476,42 @@
    ],
    "muhtemel_ev": {
     "dizilis": "3-5-2",
-    "not": "Çoğu tahminde Herrero kalede, Puga–Murillo–Recio üçlü savunmada."
+    "not": "Çoğu tahminde Herrero kalede, Puga–Murillo–Recio üçlü savunmada.",
+    "oyuncular": [
+     "Alfonso Herrero",
+     "Carlos Puga",
+     "Ángel Recio",
+     "Calero",
+     "Einar Galilea",
+     "José Salinas",
+     "David Larrubia",
+     "Cajuste",
+     "Pablo Martínez",
+     "Joaquín Muñoz",
+     "Adrián Niño"
+    ]
    },
    "muhtemel_dep": {
     "dizilis": "",
-    "not": "Kalede Joan García, stoperde Koundé–Cubarsí. Forvette Gabriel Jesus mu Raphinha mı, kaynaklar ayrışıyor."
+    "not": "Kalede Joan García, stoperde Koundé–Cubarsí. Forvette Gabriel Jesus mu Raphinha mı, kaynaklar ayrışıyor.",
+    "oyuncular": [
+     "Joan García",
+     "Koundé",
+     "Cubarsí",
+     "Eric García",
+     "Alejandro Balde",
+     "Dani Olmo",
+     "Fermín López",
+     "Rodri Hernández",
+     "Adeyemi",
+     "Raphinha",
+     "Gordon"
+    ]
    },
    "notlar": [
     "Barcelona çok eksik ama tahminlerin hepsi rahat bir Barcelona galibiyeti bekliyor.",
-    "Málaga 3 gün sonra kupa maçı oynayacak, rotasyon yapabilir."
+    "Málaga 3 gün sonra kupa maçı oynayacak, rotasyon yapabilir.",
+    "Barcelona’da Gordon yerine Gabriel Jesus, Fermín yerine Gavi, Olmo yerine Marc Bernal da oynayabilir."
    ],
    "kaynaklar": [
     {
@@ -446,6 +521,10 @@
     {
      "ad": "SI",
      "url": "https://www.si.com/soccer/barcelona-predicted-lineup-vs-malaga-la-liga-12-12-26"
+    },
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
    ]
   },
@@ -501,8 +580,40 @@
      "durum": "Şüpheli"
     }
    ],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Gulácsi",
+     "Alex Freeman",
+     "Santiago Mouriño",
+     "Logan Costa",
+     "Carlos Romero",
+     "Carlos Macia",
+     "Alberto Moleiro",
+     "Pape Gueye",
+     "Nicolas Pépé",
+     "Mikautadze",
+     "Oluwaseyi"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Emil Audero",
+     "Ratiu",
+     "Lejeune",
+     "Pathé Ciss",
+     "Adrià Pedrosa",
+     "Óscar Valentín",
+     "Isi Palazón",
+     "Bouaré",
+     "Jorge de Frutos",
+     "Sergio Camello",
+     "Álvaro García"
+    ],
+    "not": ""
+   },
    "notlar": [
     "Villarreal üst üste 6. galibiyetini arıyor; Akhomach ve Foyth kadroya döndü."
    ],
@@ -514,6 +625,10 @@
     {
      "ad": "Infobae",
      "url": "https://www.infobae.com/america/agencias/2026/12/11/previa-el-real-betis-quiere-seguir-firme-y-el-villarreal-acercar-europa/"
+    },
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
    ]
   },
@@ -553,8 +668,40 @@
     }
    ],
    "eksik_dep": [],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Álvaro Valles",
+     "Ángel Ortiz",
+     "Marc Bartra",
+     "Valentín Gómez",
+     "Fran García",
+     "Nelson Deossa",
+     "Isco",
+     "Marc Roca",
+     "José Morante",
+     "Cucho Hernández",
+     "Abde Ezzalzouli"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Agirrezabala",
+     "Hugo Pérez Sañudo",
+     "Pedro Felipe",
+     "Belocian",
+     "Jorge Salinas",
+     "Iván Martín",
+     "Canales",
+     "Prati",
+     "Iker Luque",
+     "Zabiri",
+     "Íñigo Vicente"
+    ],
+    "not": ""
+   },
    "notlar": [
     "Racing Santander için güncel eksik haberi bulunamadı."
    ],
@@ -562,6 +709,10 @@
     {
      "ad": "Infobae",
      "url": "https://www.infobae.com/america/agencias/2026/12/11/previa-el-real-betis-quiere-seguir-firme-y-el-villarreal-acercar-europa/"
+    },
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
    ]
   },
@@ -602,8 +753,40 @@
      "durum": "Yok"
     }
    ],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Ryan",
+     "Nacho Pérez",
+     "Aïssa Mandi",
+     "Adrián de la Fuente",
+     "Marc Santos",
+     "Olasagasti",
+     "Hugo Sotelo",
+     "Requena",
+     "Brugui",
+     "Iván Romero",
+     "Thiago Fernández"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Sivera",
+     "Nahuel Tenaglia",
+     "Ville Koski",
+     "Jonny",
+     "Ángel Pérez",
+     "Pablo Ibáñez",
+     "Denis Suárez",
+     "Antonio Blanco",
+     "Abde Rebbach",
+     "Toni Martínez",
+     "Mariano Díaz"
+    ],
+    "not": ""
+   },
    "notlar": [
     "Kaynaklar bu maç için biraz karışık; resmî kadroyu bekle."
    ],
@@ -611,6 +794,10 @@
     {
      "ad": "Comunio",
      "url": "https://magazine.comunio.es/las-noticias-de-ultima-hora-de-la-jornada-16/"
+    },
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
    ]
   },
@@ -624,16 +811,51 @@
    "lig": "La Liga",
    "eksik_ev": [],
    "eksik_dep": [],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Oblak",
+     "Marcos Llorente",
+     "Marc Pubill",
+     "Cristian Romero",
+     "Hancko",
+     "Grimaldo",
+     "Hjulmand",
+     "Pablo Barrios",
+     "Giuliano Simeone",
+     "Jonathan David",
+     "Kang-In Lee"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Dimitrievski",
+     "Arnau Martínez",
+     "César Tárrega",
+     "Copete",
+     "Gayà",
+     "Guido Rodríguez",
+     "Javier Guerra",
+     "Pepelu",
+     "Maffeo",
+     "Umar Sadiq",
+     "Danjuma"
+    ],
+    "not": ""
+   },
    "notlar": [
-    "Atlético 34 puanla 3. sırada.",
-    "İki takım için de güncel sakatlık haberi bulunamadı."
+    "Atlético 34 puanla 3. sırada."
    ],
    "kaynaklar": [
     {
      "ad": "Sport News Africa",
      "url": "https://sportnewsafrica.com/en/news/laliga-fixtures-weekend-schedule-and-kick-off-times-11-14-december-2026/"
+    },
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
    ]
   },
@@ -647,16 +869,52 @@
    "lig": "La Liga",
    "eksik_ev": [],
    "eksik_dep": [],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Courtois",
+     "Fede Valverde",
+     "Konaté",
+     "Huijsen",
+     "Cucurella",
+     "Camavinga",
+     "Bellingham",
+     "Bernardo Silva",
+     "Arda Güler",
+     "Mbappé",
+     "Vinícius Júnior"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Sergio Herrera",
+     "Rosier",
+     "Boyomo",
+     "Herrando",
+     "Catena",
+     "Diego Rico",
+     "Lucas Torró",
+     "Aimar Oroz",
+     "Jon Moncayola",
+     "Budimir",
+     "Raúl Moro"
+    ],
+    "not": ""
+   },
    "notlar": [
     "Real Madrid ligde 2. sırada; bu ay oynayacağı tek iç saha lig maçı.",
-    "İki takım için de güncel sakatlık haberi bulunamadı."
+    "Real Madrid’de Arda Güler ile Diomande, Huijsen ile Militão, Konaté ile Rüdiger arasında karar verilmedi."
    ],
    "kaynaklar": [
     {
      "ad": "Real Madrid",
      "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/los-seis-partidos-de-diciembre-29-11-2026"
+    },
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
     }
    ]
   },
@@ -727,13 +985,51 @@
      "durum": "Yok"
     }
    ],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "4-3-3",
+    "oyuncular": [
+     "Falcone",
+     "Veiga",
+     "Siebert",
+     "Tiago Gabriel",
+     "Gallo",
+     "Coulibaly",
+     "Ngom",
+     "Maleh",
+     "N'Dri",
+     "Geubbels",
+     "Monteiro"
+    ],
+    "not": "",
+    "hoca": "Di Francesco"
+   },
+   "muhtemel_dep": {
+    "dizilis": "4-3-3",
+    "oyuncular": [
+     "Muric",
+     "Walukiewicz",
+     "Caleta-Car",
+     "Idzes",
+     "Doig",
+     "Bakola",
+     "Matic",
+     "Thorstvedt",
+     "Laurienté",
+     "Esposito",
+     "Berardi"
+    ],
+    "not": "",
+    "hoca": "D'Aversa"
+   },
    "notlar": [],
    "kaynaklar": [
     {
      "ad": "Sky Sport",
      "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/probabili-formazioni-serie-a-giornata-15-ultime-news"
+    },
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
    ]
   },
@@ -784,13 +1080,51 @@
      "durum": "Yok"
     }
    ],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "dizilis": "4-3-2-1",
+    "oyuncular": [
+     "Caprile",
+     "Ze Pedro",
+     "Rodriguez",
+     "Obert",
+     "Grandu",
+     "Adopo",
+     "Winks",
+     "Romano",
+     "Maldini",
+     "Fazzini",
+     "Nzola"
+    ],
+    "not": "",
+    "hoca": "Pisacane"
+   },
+   "muhtemel_dep": {
+    "dizilis": "3-5-2",
+    "oyuncular": [
+     "Stankovic",
+     "Halhal",
+     "Juan Jesus",
+     "Moreno",
+     "Hainaut",
+     "Kike Perez",
+     "Busio",
+     "Dagasso",
+     "Haps",
+     "Yeboah",
+     "Adams"
+    ],
+    "not": "",
+    "hoca": "Nicola"
+   },
    "notlar": [],
    "kaynaklar": [
     {
      "ad": "Sky Sport",
      "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/cagliari-venezia-probabili-formazioni-15-giornata"
+    },
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
    ]
   },
@@ -842,15 +1176,50 @@
     }
    ],
    "muhtemel_ev": {
-    "dizilis": "",
-    "not": "Douvikas’ın arkasında Baturina ve Paz bekleniyor; az rotasyon."
+    "dizilis": "4-2-3-1",
+    "oyuncular": [
+     "Butez",
+     "Couto",
+     "Ramon",
+     "Chalobah",
+     "Valle",
+     "Perrone",
+     "Ricci",
+     "Da Cunha",
+     "Paz",
+     "Caqueret",
+     "Douvikas"
+    ],
+    "not": "",
+    "hoca": "Fabregas"
    },
-   "muhtemel_dep": null,
+   "muhtemel_dep": {
+    "dizilis": "3-4-3",
+    "oyuncular": [
+     "Skorupski",
+     "Darmian",
+     "Casale",
+     "Theate",
+     "Zortea",
+     "Pobega",
+     "Ferguson",
+     "Miranda",
+     "Orsolini",
+     "Odgaard",
+     "Cambiaghi"
+    ],
+    "not": "",
+    "hoca": "Palladino"
+   },
    "notlar": [],
    "kaynaklar": [
     {
      "ad": "Sky Sport",
      "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/probabili-formazioni-serie-a-giornata-15-ultime-news"
+    },
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
    ]
   },
@@ -877,19 +1246,52 @@
    ],
    "muhtemel_ev": {
     "dizilis": "4-3-3",
-    "not": "Kalede Mandas, orta sahada Taylor. Solda Tavares–Pedraza arasında karar verilmedi."
+    "oyuncular": [
+     "Mandas",
+     "Floriani Mussolini",
+     "Doekhi",
+     "Provstgaard",
+     "Tavares",
+     "Frattesi",
+     "Belahyane",
+     "Taylor",
+     "Isaksen",
+     "Noslin",
+     "Zaccagni"
+    ],
+    "not": "",
+    "hoca": "Gattuso"
    },
    "muhtemel_dep": {
-    "dizilis": "",
-    "not": "Önde Malen, arkasında Soulé. Dybala ve Mora yedek kulübesinden başlayabilir."
+    "dizilis": "3-4-2-1",
+    "oyuncular": [
+     "Svilar",
+     "Balerdi",
+     "Ndicka",
+     "Hermoso",
+     "Lulli",
+     "Cristante",
+     "Koné",
+     "Molina",
+     "Dybala",
+     "Soulé",
+     "Malen"
+    ],
+    "not": "",
+    "hoca": "Gasperini"
    },
    "notlar": [
-    "Roma derbisi, saat 14:30 (TR)."
+    "Roma derbisi, saat 14:30 (TR).",
+    "Kaynaklar Dybala için ayrışıyor: biri ilk 11’de, Sky yedek kulübesinde gösteriyor."
    ],
    "kaynaklar": [
     {
      "ad": "Sky Sport",
      "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/lazio-roma-probabili-formazioni-15-giornata"
+    },
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
     }
    ]
   },
@@ -905,11 +1307,39 @@
    "eksik_dep": [],
    "muhtemel_ev": {
     "dizilis": "4-3-3",
-    "not": "Orta sahada McTominay, Gilmour ve De Bruyne, forvette Højlund bekleniyor."
+    "oyuncular": [
+     "Milinkovic-Savic",
+     "Di Lorenzo",
+     "Beukema",
+     "Rrahmani",
+     "Olivera",
+     "De Bruyne",
+     "Gilmour",
+     "McTominay",
+     "Favasuli",
+     "Hojlund",
+     "Lang"
+    ],
+    "not": "",
+    "hoca": "Allegri"
    },
    "muhtemel_dep": {
     "dizilis": "3-4-2-1",
-    "not": "Kalede Maignan, forvet arkasında Pulisic bekleniyor."
+    "oyuncular": [
+     "Maignan",
+     "Tomori",
+     "De Winter",
+     "Pavlovic",
+     "Hutchinson",
+     "Musah",
+     "Modric",
+     "Moreira",
+     "Pulisic",
+     "Jashari",
+     "Goncalo Ramos"
+    ],
+    "not": "",
+    "hoca": "Amorim"
    },
    "notlar": [
     "Haftanın en büyük maçlarından; saat 22:45 (TR)."
@@ -933,15 +1363,54 @@
     "torino"
    ],
    "lig": "Serie A",
-   "eksik_ev": [],
+   "eksik_ev": [
+    {
+     "ad": "Marcus Thuram",
+     "neden": "—",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Piotr Zielinski",
+     "neden": "—",
+     "durum": "Yok"
+    }
+   ],
    "eksik_dep": [],
    "muhtemel_ev": {
     "dizilis": "3-5-2",
-    "not": "Forvette Lautaro Martínez ile Esposito bekleniyor."
+    "oyuncular": [
+     "Provedel",
+     "Akanji",
+     "Stones",
+     "Bisseck",
+     "Spence",
+     "Barella",
+     "Sucic",
+     "Mkhitaryan",
+     "Dimarco",
+     "Esposito",
+     "Lautaro Martinez"
+    ],
+    "not": "",
+    "hoca": "Chivu"
    },
    "muhtemel_dep": {
-    "dizilis": "3-5-2",
-    "not": ""
+    "dizilis": "4-3-1-2",
+    "oyuncular": [
+     "Perri",
+     "Patterson",
+     "Comuzzo",
+     "Coco",
+     "Fortini",
+     "Casadei",
+     "Mandragora",
+     "Gineitis",
+     "Vlasic",
+     "Adams",
+     "Simeone"
+    ],
+    "not": "",
+    "hoca": "Abate"
    },
    "notlar": [],
    "kaynaklar": [
@@ -1023,8 +1492,16 @@
      "durum": "Şüpheli"
     }
    ],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-1-4-2"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-4-2-1"
+   },
    "notlar": [
     "Dortmund lider ama Şampiyonlar Ligi’nde Inter maçından sonra az dinlendi.",
     "Augsburg son 5 maçının 4’ünü kazandı."
@@ -1037,6 +1514,10 @@
     {
      "ad": "The Hard Tackle",
      "url": "https://thehardtackle.com/round-up/2026/12/11/borussia-dortmund-vs-augsburg-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    },
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
    ]
   },
@@ -1061,8 +1542,16 @@
     }
    ],
    "eksik_dep": [],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-4-2-1"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-4-2-1"
+   },
    "notlar": [
     "Stuttgart savunmasının iki önemli oyuncusu eksik.",
     "Union Berlin için güncel eksik haberi bulunamadı."
@@ -1071,6 +1560,10 @@
     {
      "ad": "MS Aktuell",
      "url": "https://ms-aktuell.de/welt/hendriks-vfb-ausfall-11-12-2026/"
+    },
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
     }
    ]
   },
@@ -1129,10 +1622,23 @@
      "ad": "Joshua Kimmich",
      "neden": "Kırmızı kart cezası",
      "durum": "Yok"
+    },
+    {
+     "ad": "Michael Olise",
+     "neden": "Ayak ağrısı",
+     "durum": "Şüpheli"
     }
    ],
-   "muhtemel_ev": null,
-   "muhtemel_dep": null,
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-2-2-2"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-2-3-1"
+   },
    "notlar": [
     "Bayern’de büyük sakatlık krizi var; listenin bir kısmı birkaç gün eski, maç öncesi değişebilir."
    ],
@@ -1144,6 +1650,14 @@
     {
      "ad": "RotoWire",
      "url": "https://rotowire.com/soccer/headlines/andrej-kramaric-injury-doubtful-against-bayern-munich-552803"
+    },
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
+    },
+    {
+     "ad": "Bulinews (Olise)",
+     "url": "https://bulinews.com/olise-misses-bayern-training-ahead-hoffenheim-trip"
     }
    ]
   },
@@ -1367,6 +1881,633 @@
      "url": "https://www.mynet.com/fenerbahce-trabzonspor-2026-12-13-maci-oncesi-analiz-529238-myspor"
     }
    ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "parma",
+    "fiorentina"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "3-5-2",
+    "oyuncular": [
+     "Daffara",
+     "Diego Carlos",
+     "Troilo",
+     "Ndiaye",
+     "Delprato",
+     "Keita",
+     "Nicolussi Caviglia",
+     "Ordonez",
+     "Valeri",
+     "Lontani",
+     "Elphege"
+    ],
+    "not": "",
+    "hoca": "Gilardino"
+   },
+   "muhtemel_dep": {
+    "dizilis": "4-3-2-1",
+    "oyuncular": [
+     "De Gea",
+     "Jimenez",
+     "Dragusin",
+     "Ranieri",
+     "Joao Mario",
+     "Ndour",
+     "Oulai",
+     "Brescianini",
+     "Mastantuono",
+     "Pedro Gonçalves",
+     "Pellegrino"
+    ],
+    "not": "",
+    "hoca": "Vanoli"
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "deportivo",
+    "athletic"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Leo Román",
+     "Adriá Altimira",
+     "Loureiro",
+     "José Giménez",
+     "Quagliata",
+     "Mella",
+     "Amatucci",
+     "Marc Casadó",
+     "Mario Soriano",
+     "Nsongo",
+     "Aubameyang"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Unai Simón",
+     "Hugo Rincón",
+     "Aitor Paredes",
+     "Laporte",
+     "Yuri Berchiche",
+     "Peio Canales",
+     "Sancet",
+     "Ruiz de Galarreta",
+     "Álex Berenguer",
+     "Iñaki Williams",
+     "Nico Williams"
+    ],
+    "not": ""
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "real sociedad",
+    "getafe"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Alex Remiro",
+     "Jon Aramburu",
+     "Mamadou Sarr",
+     "Jon Martín",
+     "Sergio Gómez",
+     "Carlos Soler",
+     "Oyarzabal",
+     "Gorrotxategi",
+     "Sucic",
+     "Oskarsson",
+     "Guedes"
+    ],
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "David Soria",
+     "Andrés García",
+     "Gudelj",
+     "Sazonov",
+     "Zaid Romero",
+     "Johan Mojica",
+     "Mario Martín",
+     "Orel Mangala",
+     "Francho Serrano",
+     "Enes Ünal",
+     "Satriano"
+    ],
+    "not": ""
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "brighton",
+    "everton"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Lewis Dunk",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Chema Andrés",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Everton’da Tarkowski 3 maçlık cezasını tamamladı, Keane’in yerine dönmesi bekleniyor.",
+    "Brighton gol bulmakta zorlanıyor; Minteh ya da Kostoulas ilk 11’e girebilir."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "sunderland",
+    "nottingham"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Noah Sadiki",
+     "neden": "Sakatlık",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Igor Jesus",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Forest’ta Liam Delap ceza sonrası dönüyor."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "coventry",
+    "aston villa"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Coventry’de Yirenkyi ve Amenda sakatlıktan döndü.",
+    "Villa, PSG maçındaki iyi oyunun ardından; sağ bekte Harwood-Bellis ya da Cash."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
+    }
+   ]
+  },
+  {
+   "id": 1575254,
+   "tarih": "2026-12-12",
+   "ara": [
+    "koln",
+    "leipzig"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-5-2"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-2-3-1"
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
+    }
+   ]
+  },
+  {
+   "id": 1575256,
+   "tarih": "2026-12-12",
+   "ara": [
+    "paderborn",
+    "elversberg"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-4-2-1"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-2-3-1"
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-14",
+   "ara": [
+    "atalanta",
+    "genoa"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "4-2-3-1",
+    "oyuncular": [
+     "Sportiello",
+     "Bellanova",
+     "Scalvini",
+     "Kristensen",
+     "Zappacosta",
+     "Ederson",
+     "Pasalic",
+     "Elmas",
+     "De Ketelaere",
+     "Zalewski",
+     "Krstovic"
+    ],
+    "hoca": "Sarri",
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "3-5-2",
+    "oyuncular": [
+     "Bijlow",
+     "Ehizibue",
+     "Marcandalli",
+     "Vasquez",
+     "Ellertson",
+     "Traore",
+     "Frendrup",
+     "Sow",
+     "Mitaj",
+     "Messias",
+     "Osmajic"
+    ],
+    "hoca": "De Rossi",
+    "not": ""
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-14",
+   "ara": [
+    "juventus",
+    "monza"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "3-4-2-1",
+    "oyuncular": [
+     "Vicario",
+     "Kalulu",
+     "Bremer",
+     "Lucumi",
+     "Celik",
+     "McKennie",
+     "Koopmeiners",
+     "Cambiaso",
+     "Conceicao",
+     "Alajbegovic",
+     "Woltemade"
+    ],
+    "hoca": "Spalletti",
+    "not": ""
+   },
+   "muhtemel_dep": {
+    "dizilis": "3-4-2-1",
+    "oyuncular": [
+     "Thiam",
+     "Kouadio",
+     "Ziolkowski",
+     "Lucchesi",
+     "Touré",
+     "Colombo",
+     "Pessina",
+     "Mangas",
+     "Mota",
+     "Robinson",
+     "Varela"
+    ],
+    "hoca": "Juric",
+    "not": ""
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-14",
+   "ara": [
+    "espanyol",
+    "celta"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "",
+    "oyuncular": [
+     "Fortuño",
+     "Riedel",
+     "Leandro Cabrera",
+     "Hartman",
+     "Alejandro Santiago",
+     "Pol Lozano",
+     "Javier Hernández",
+     "Edu Expósito",
+     "Tyrhys Dolan",
+     "Javi Puado",
+     "Roberto Fernández"
+    ],
+    "not": "Espanyol’un 3-5-2’ye dönmesi bekleniyor."
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "oyuncular": [
+     "Radu",
+     "Javi Rodríguez",
+     "Yoel Lago",
+     "Marcos Alonso",
+     "Javi Rueda",
+     "Ilaix Moriba",
+     "Aleix Febas",
+     "Sergio Carreira",
+     "Driouech",
+     "Borja Iglesias",
+     "Hugo Álvarez"
+    ],
+    "not": ""
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Comuniate",
+     "url": "https://www.comuniate.com/noticias/39579/alineaciones-probables-de-la-jornada-16-de-laliga"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-14",
+   "ara": [
+    "hull",
+    "tottenham"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Hull’da McBurnie cezası bitince ilk 11’e dönüyor; Belloumi ve Gelhardt da kadroya dönmeye yakın.",
+    "Tottenham, Arsenal’i yendiği 11’i koruyabilir; Mathys Tel yeniden kullanılabilir."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
+    }
+   ]
+  },
+  {
+   "id": 1575249,
+   "tarih": "2026-12-12",
+   "ara": [
+    "gladbach",
+    "frankfurt"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-4-2-1"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-4-2"
+   },
+   "notlar": [
+    "Gladbach son maçında Leverkusen’e 3-1 yenildi; Frankfurt, Bremen’i 2-1 yenerek geliyor."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "mainz",
+    "freiburg"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "3-5-2"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-2-3-1"
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "werder",
+    "leverkusen"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-3-3"
+   },
+   "muhtemel_dep": {
+    "oyuncular": [],
+    "not": "",
+    "dizilis": "4-2-3-1"
+   },
+   "notlar": [
+    "Leverkusen, Avrupa Ligi’nde Beşiktaş’ı 4-0 yenerek geliyor; Bremen son maçında Frankfurt’a 2-1 kaybetti."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Bulinews",
+     "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-13-starting-xis"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "rizespor",
+    "basaksehir"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Bu maç için güncel muhtemel 11 ve sakat listesi henüz yayımlanmadı; maç günü güncellenecek."
+   ],
+   "kaynaklar": []
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "goztepe",
+    "konyaspor"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Bu maç için güncel muhtemel 11 ve sakat listesi henüz yayımlanmadı; maç günü güncellenecek."
+   ],
+   "kaynaklar": []
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-14",
+   "ara": [
+    "gaziantep",
+    "besiktas"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Bu maç için güncel muhtemel 11 ve sakat listesi henüz yayımlanmadı; maç günü güncellenecek."
+   ],
+   "kaynaklar": []
   }
  ]
 }

@@ -300,6 +300,9 @@ h3{font-size:19px;letter-spacing:.4px;text-transform:uppercase;color:#dfe6ee}
 .notb{margin:14px 0;padding:14px;border-radius:16px;border:1px solid rgba(139,123,255,.45);background:linear-gradient(135deg,rgba(61,139,255,.08),rgba(139,92,246,.12))}
 .noth{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.noth b{font-size:17px}
 .notb a{color:#a9c4ff}.nb{font-style:normal;font-size:12px}
+.nxi{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.nxi span{font-size:13px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.nxi span.gk{border-color:rgba(255,213,74,.5)}
+.rolg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.plk{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.plk p{margin:6px 0 0}
+@media(max-width:600px){.rolg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -452,6 +455,16 @@ const FORMS={
   d:'Üç stoper, kanat bekleri (kanat bek) tüm koridoru tek başına oynar. Orta sahada sayıca üstünlük sağlar.',art:['Orta sahada 3+2 ile sayı üstünlüğü','Önde iki forvet sürekli tehdit'],eks:['Kanat bekleri çok yorulur','Kanatlarda 2’ye 1 kalınabilir']},
  '3-4-3':{r:['K','SLS','S','SĞS','SLKB','SLO','SĞO','SĞKB','SLK','F','SĞK'],b:[[5,32],[20,18],[18,32],[20,46],[42,7],[38,25],[38,39],[42,57],[62,12],[68,32],[62,52]],
   d:'Üç stoper, dörtlü orta saha ve üç forvet. Çok hücumcu, rakip yarı sahada çok oyuncu bulundurur.',art:['Hücumda 5-6 oyuncu aynı anda ceza sahasına gelir','Ön alan baskısı çok güçlü'],eks:['Orta sahada sadece iki merkez oyuncusu var','Top kaybında arkada büyük boşluklar oluşur']},
+ '4-1-4-1':{r:['K','SLB','SLS','SĞS','SĞB','DOS','SLA','SLO','SĞO','SĞA','F'],b:[[5,32],[24,9],[20,24],[20,40],[24,55],[34,32],[50,9],[46,24],[46,40],[50,55],[68,32]],
+  d:'Savunmanın önünde tek bir 6 numara, önünde dört kişilik orta saha hattı ve tek forvet. Topsuz oyunda 4-5-1’e dönüp ortayı kilitler, topla oynarken 4-3-3’e çok benzer.',art:['Orta sahada beş kişiyle rakibe alan bırakmaz','Savunmadan hücuma geçerken iki 8 numara sürekli koşu yapar'],eks:['Tek forvet çok yalnız kalabilir','6 numara iyi değilse iki yanı açık kalır']},
+ '4-3-1-2':{r:['K','SLB','SLS','SĞS','SĞB','DOS','SLO','SĞO','OOS','F','F'],b:[[5,32],[24,9],[20,24],[20,40],[24,55],[34,32],[42,20],[42,44],[54,32],[66,25],[66,39]],
+  d:'Orta saha elmas şeklinde: arkada 6, yanlarda iki 8, önde 10 numara. İki forvetin hemen arkasında bir oyun kurucu oynar. Kanatları tamamen beklere bırakır.',art:['Merkezde 4 kişiyle pas üstünlüğü','10 numara iki forvete sürekli top taşır'],eks:['Kanat oyuncusu yok, genişlik sadece beklerden gelir','Rakip kanattan 2’ye 1 yaparsa bekler zorlanır']},
+ '4-2-2-2':{r:['K','SLB','SLS','SĞS','SĞB','DOS','DOS','OOS','OOS','F','F'],b:[[5,32],[24,9],[20,24],[20,40],[24,55],[36,25],[36,39],[54,14],[54,50],[68,25],[68,39]],
+  d:'İki defansif orta saha, önlerinde içe kayan iki 10 numara ve iki forvet. Top kaybında 4 ön oyuncu birlikte baskı yapar; dikine ve hızlı bir oyun dizilişidir.',art:['Topu kaybedince hemen geri kazanmaya çok uygun','Merkezde dört hücumcu ile rakip savunmayı sıkıştırır'],eks:['Kenarlar beklere kalır','Rakip baskıyı kırarsa iki 6 numara çok yorulur']},
+ '4-4-1-1':{r:['K','SLB','SLS','SĞS','SĞB','SLA','SLO','SĞO','SĞA','GF','F'],b:[[5,32],[24,9],[20,24],[20,40],[24,55],[44,9],[40,25],[40,39],[44,55],[56,32],[68,32]],
+  d:'4-4-2’nin bir forveti biraz geriye çekilmiş hâli. Bu gölge forvet hem orta sahaya yardım eder hem de santrforun etrafında koşar.',art:['Savunmada 4-4-2 kadar düzenli','Gölge forvet hatlar arasında yakalanması zor bir oyuncudur'],eks:['Gölge forvet geride kalırsa santrfor yalnız kalır','Orta sahada iki merkez oyuncusu üçlü orta sahaya karşı zorlanabilir']},
+ '3-4-2-1':{r:['K','SLS','S','SĞS','SLKB','SLO','SĞO','SĞKB','OOS','OOS','F'],b:[[5,32],[20,18],[18,32],[20,46],[42,7],[38,25],[38,39],[42,57],[58,21],[58,43],[70,32]],
+  d:'Üç stoper, iki kanat bek, iki merkez orta saha; önde tek forvetin hemen arkasında iki 10 numara. Son yıllarda en çok kullanılan üçlü savunma şekli.',art:['İki 10 numara rakip bek ile stoper arasındaki boşluğu kullanır','Savunmada kolayca 5-4-1’e döner'],eks:['Orta sahada sadece iki kişi var, kalabalık orta sahalara karşı zorlanır','Kanat bekler hem savunup hem hücum ettiği için çok yorulur']},
  '5-3-2':{r:['K','SLKB','SLS','S','SĞS','SĞKB','SLO','MO','SĞO','F','F'],b:[[5,32],[28,6],[20,20],[18,32],[20,44],[28,58],[40,20],[38,32],[40,44],[64,25],[64,39]],
   d:'Beşli savunma ile derin ve sağlam bir blok. Genelde kontra atak oynayan takımların tercihi.',art:['Ceza sahası çevresi çok kalabalık, gol yemek zor','Topu kazanınca iki forvetle hızlı kontra'],eks:['Topa sahip olmak zorlaşır','Rakibi geride tutmak için yeterli adam yok']}
 };
@@ -502,9 +515,76 @@ function taktikHtml(){
    <p class="box fztxt" style="margin-top:10px"><b>${FAZ.find(x=>x[0]==tph)[1]}</b> ${FAZTXT[tph]}</p></div>
   <div class="grid2" style="margin-top:6px"><div class="og"><b>${tf} nedir?</b><p style="margin:4px 0 0">${F.d}</p>${tf!=fav?`<button class="tg" style="margin-top:10px" data-favform="${tf}">★ Favori dizilişim yap</button>`:'<p class="small" style="margin-top:8px">★ Favori dizilişin</p>'}</div>
    <div class="og"><b>Güçlü yanları</b><ul class="facts">${F.art.map(x=>`<li>${x}</li>`).join('')}</ul><b style="margin-top:8px">Zayıf yanları</b><ul class="facts">${F.eks.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-  <div class="og" style="margin-top:12px"><b>Kısaltmalar</b><p class="small" style="margin:4px 0 0">K kaleci · S stoper (SLS sol, SĞS sağ) · SLB/SĞB sol/sağ bek · KB kanat bek · DOS defansif orta saha (6 numara) · SLO/SĞO merkez orta saha (8 numara) · OOS ofansif orta saha (10 numara) · SLA/SĞA sol/sağ açık · SLK/SĞK sol/sağ kanat · F/SF forvet</p></div></div>`;
+  ${rolHtml()}${planHtml()}<div class="og" style="margin-top:12px"><b>Kısaltmalar</b><p class="small" style="margin:4px 0 0">K kaleci · S stoper (SLS sol, SĞS sağ) · SLB/SĞB sol/sağ bek · KB kanat bek · DOS defansif orta saha (6 numara) · SLO/SĞO merkez orta saha (8 numara) · OOS ofansif orta saha (10 numara) · GF gölge forvet · SLA/SĞA sol/sağ açık · SLK/SĞK sol/sağ kanat · F/SF forvet</p></div></div>`;
 }
 
+
+/* ===== Mevkiler ve roller ===== */
+const ROLG=[['kaleci','Kaleci'],['stoper','Stoper'],['bek','Bek'],['dos','Defansif orta saha'],['os','Merkez orta saha'],['on','10 numara'],['kanat','Kanat'],['forvet','Forvet']];
+/* p: oyuncunun normal yeri (hücum sağa), o: tipik hareketleri (oklar) */
+const ROLLER={
+ kaleci:[
+  {ad:'Klasik kaleci',k:'Çizgisinde kalır, kurtarışa odaklanır',p:[6,32],o:[],ne:'Kalesinin önünde durur, şut kurtarmaya ve ceza sahasındaki ortaları toplamaya odaklanır. Pasla oyun kurmaya pek katılmaz, gerekirse topu uzun vurur.',ger:['Refleks','Pozisyon alma','Hava hakimiyeti'],diz:'Derinde savunan takımlar (5-3-2, 4-4-2)',ornek:'Klasik İtalyan kalecileri'},
+  {ad:'Libero kaleci',k:'Savunmanın arkasını süpürür, pasla oyuna katılır',p:[8,32],o:[[8,32,20,32],[8,32,8,16]],ne:'Savunma hattı önde oynadığında arkaya atılan topları ceza sahası dışına çıkıp temizler. Top bizdeyken stoperlerin arasına girip pasla oyun kurar; adeta 11. saha oyuncusudur.',ger:['Ayakla oyun','Cesaret','Oyunu okuma'],diz:'Topa sahip olan, önde savunan takımlar (4-3-3, 3-4-2-1)',ornek:'Manuel Neuer, Ederson'}],
+ stoper:[
+  {ad:'Klasik stoper',k:'Adam markajı, kafa topu, müdahale',p:[19,26],o:[[19,26,26,26]],ne:'Rakip forvetle birebir uğraşır, ceza sahasına gelen ortaları ve uzun topları kafayla uzaklaştırır. Riske girmez, topu kazanınca basit bir pas verir.',ger:['Güç','Hava topu','Zamanlama'],diz:'Her dizilişte; özellikle derin bloklarda',ornek:'Klasik İngiliz stoperler'},
+  {ad:'Oyun kurucu stoper',k:'Geriden dikine pas atar, topu taşır',p:[19,26],o:[[19,26,32,26],[19,26,50,12]],ne:'Top bizdeyken rakip ilk baskıyı geçen dikine paslar ve uzun çapraz toplar atar. Önü boşsa topu orta sahaya kadar sürer. Topa sahip olan takımların ilk oyun kurucusudur.',ger:['Pas kalitesi','Sakinlik','İki ayak'],diz:'4-3-3, 4-2-3-1, 3-4-2-1',ornek:'Virgil van Dijk, John Stones'},
+  {ad:'Kenar stoper (üçlü savunma)',k:'Gerekince bek gibi bindirir',p:[20,18],o:[[20,18,40,14],[20,18,30,6]],ne:'Üçlü savunmanın sağında ya da solunda oynar. Rakip yarı sahada boş alan varsa topla ileri çıkar, kanat beke destek verir, hatta ceza sahasına kadar bindirir.',ger:['Hız','Top sürme','Dayanıklılık'],diz:'3-5-2, 3-4-3, 3-4-2-1',ornek:'Riccardo Calafiori, Alessandro Bastoni'},
+  {ad:'Libero',k:'Savunmanın en arkasında süpürücü',p:[16,32],o:[[16,32,16,22],[16,32,28,32]],ne:'Diğer stoperlerin biraz gerisinde durup kaçan topları ve koşuları temizler. Top kazanınca orta sahaya çıkıp oyun kurabilir. Bugün nadir ama beşli savunmalarda hâlâ görülür.',ger:['Oyunu okuma','Liderlik','Pas'],diz:'5-3-2, 3-5-2',ornek:'Franz Beckenbauer, Franco Baresi'}],
+ bek:[
+  {ad:'Savunan bek',k:'Önce savunur, az bindirir',p:[24,9],o:[[24,9,30,9]],ne:'Kanattaki rakibi durdurmak önceliğidir. Hücuma ancak güvenli olduğunda katılır, çoğu zaman geride kalıp stoperlerle birlikte dörtlü hattı korur.',ger:['Birebir savunma','Disiplin','Pozisyon'],diz:'4-4-2, 4-1-4-1',ornek:'—'},
+  {ad:'Hücum beki',k:'Çizgiye kadar bindirip orta açar',p:[24,9],o:[[24,9,70,6],[70,6,78,20]],ne:'Kanat oyuncusu içeri kat ettiğinde çizgi boyunca koşar, rakip yarı sahada genişlik verir ve ceza sahasına orta açar. Topu kaybedince hızla geri döner.',ger:['Dayanıklılık','Hız','Orta'],diz:'4-3-3, 4-2-3-1, 4-3-1-2',ornek:'Trent Alexander-Arnold, Achraf Hakimi'},
+  {ad:'Ters bek (içe kayan bek)',k:'Top bizdeyken orta sahaya girer',p:[24,9],o:[[24,9,38,24]],ne:'Top bizdeyken kenarda kalmak yerine 6 numaranın yanına, orta sahaya kayar. Böylece orta sahada sayı üstünlüğü kurulur ve top kaybında kontrayı ortada keser.',ger:['Pas','Oyunu okuma','Dar alanda rahatlık'],diz:'4-3-3 (top bizdeyken 3-2-5’e döner)',ornek:'João Cancelo, Philipp Lahm (Guardiola dönemi)'},
+  {ad:'Kanat bek',k:'Tüm koridoru tek başına oynar',p:[40,6],o:[[40,6,72,6],[40,6,22,8]],ne:'Üçlü savunmada hem bek hem kanat oyuncusudur. Hücumda en uçta genişliği verir, savunmada beşli hattın parçası olur. Sahada en çok koşan oyunculardandır.',ger:['Çok yüksek dayanıklılık','Hız','Orta'],diz:'3-5-2, 3-4-3, 3-4-2-1, 5-3-2',ornek:'Theo Hernández (kanat bek olarak), Federico Dimarco'}],
+ dos:[
+  {ad:'Çapa (6 numara)',k:'Savunmanın önünde kalkan',p:[34,32],o:[[34,32,30,24],[34,32,30,40]],ne:'Stoperlerin önünde sabit durur, rakibin 10 numarasına alan bırakmaz, kısa ve güvenli paslarla topu dolaştırır. Pek ileri gitmez; takımın dengesidir.',ger:['Pozisyon alma','Disiplin','Basit pas'],diz:'4-3-3, 4-1-4-1',ornek:'Sergio Busquets, Rodri'},
+  {ad:'Derin oyun kurucu (regista)',k:'Geriden oyunu yönetir, uzun pas atar',p:[32,32],o:[[32,32,60,12],[32,32,64,46]],ne:'Savunmanın önünden oyunu yönetir. Rakip baskısından kaçmak için bazen stoperlerin arasına iner ve oradan uzun, kesici paslar atar. Topsuz oyunda sınırlıdır, bu yüzden yanında çalışkan oyuncular ister.',ger:['Vizyon','Uzun pas','Sakinlik'],diz:'4-3-3, 3-5-2, 4-3-1-2',ornek:'Andrea Pirlo, Xabi Alonso'},
+  {ad:'Top kazanıcı',k:'Rakibe bastırır, topu çalar',p:[36,32],o:[[36,32,46,24],[36,32,46,40]],ne:'Rakip orta saha oyuncularına agresif şekilde baskı yapar, ikinci topları toplar, faul yapmaktan çekinmez. Topu kazanınca yanındaki yaratıcı oyuncuya verir.',ger:['Güç','Agresiflik','Dayanıklılık'],diz:'4-2-3-1, 4-2-2-2',ornek:'N’Golo Kanté, Casemiro'}],
+ os:[
+  {ad:'Box-to-box (iki yönlü 8)',k:'Kendi ceza sahasından rakibinkine koşar',p:[42,22],o:[[42,22,70,26],[42,22,24,26]],ne:'Savunmada topu kazanır, hücumda ceza sahasına geç koşu yapıp gol arar. Maç boyunca iki ceza sahası arasında mekik dokur.',ger:['Dayanıklılık','Şut','Top kazanma'],diz:'4-3-3, 4-4-2, 4-1-4-1',ornek:'Steven Gerrard, Jude Bellingham'},
+  {ad:'Mezzala',k:'Yarım kanatta oynayan atak 8 numara',p:[42,22],o:[[42,22,62,14],[62,14,74,22]],ne:'Merkez orta saha olarak başlar ama hücumda bek ile stoper arasındaki koridora, yani yarım kanada kayar. Oradan pas, şut ya da ceza sahasına koşuyla tehlike yaratır.',ger:['Top sürme','Pas','Koşu zamanlaması'],diz:'4-3-3, 3-5-2',ornek:'Nicolò Barella, Kevin De Bruyne (Manchester City’de 8 numara)'},
+  {ad:'Merkezde oyun kurucu',k:'Pas ritmini belirler',p:[42,30],o:[[42,30,56,20],[42,30,56,44]],ne:'Orta sahanın merkezinde sürekli topu ister, kısa paslarla oyunun hızını ayarlar, rakip baskısını dönerek kırar. Takımın topla rahatlamasını sağlar.',ger:['Top kontrolü','Pas','Dar alanda dönme'],diz:'4-3-3, 4-2-3-1',ornek:'Luka Modrić, Pedri'}],
+ on:[
+  {ad:'Klasik 10 numara',k:'Son pası veren oyun kurucu',p:[56,32],o:[[56,32,72,24],[56,32,72,40]],ne:'Rakip orta saha ile savunma arasındaki boşlukta, yani hatlar arasında topu alır. Forvetlere ara pas verir, uzaktan şut çeker. Savunmaya az katılır, enerjisini hücuma saklar.',ger:['Vizyon','Yaratıcılık','Son pas'],diz:'4-2-3-1, 4-3-1-2',ornek:'Zinedine Zidane, Mesut Özil'},
+  {ad:'Gölge forvet',k:'Santrforun arkasından gole koşar',p:[56,32],o:[[56,32,78,28]],ne:'10 numara bölgesinde başlar ama asıl işi santrforun yanından ya da arkasından ceza sahasına koşup gol atmaktır. Santrfor stoperleri çektiğinde boşalan alanı kullanır.',ger:['Koşu zamanlaması','Bitiricilik','Hız'],diz:'4-4-1-1, 4-2-3-1',ornek:'Thomas Müller, Frank Lampard'},
+  {ad:'İç 10 (yarım kanat 10)',k:'İkili 10’un biri, yarım kanatta',p:[58,21],o:[[58,21,72,14],[58,21,72,26]],ne:'İki 10 numaralı sistemlerde kanada değil, kanat ile merkez arasındaki koridora yerleşir. Kanat bekin açtığı genişliği kullanır ve ceza sahasına içeriden girer.',ger:['Dar alanda top','Şut','Pas'],diz:'3-4-2-1, 4-2-2-2',ornek:'Phil Foden, Florian Wirtz'}],
+ kanat:[
+  {ad:'Klasik kanat',k:'Çizgiye iner, orta açar',p:[64,10],o:[[64,10,82,6],[82,6,84,24]],ne:'Kendi tarafındaki çizgide kalır, bekini birebir geçip ayağının içiyle ceza sahasına orta açar. Sahayı genişletir, rakip savunmayı yayar.',ger:['Hız','Birebir','Orta'],diz:'4-4-2, 4-3-3',ornek:'David Beckham (sağ açık), Kingsley Coman'},
+  {ad:'Ters kanat',k:'Ters ayağıyla içe kat eder, şut atar',p:[64,54],o:[[64,54,76,42]],ne:'Solak oyuncu sağda, sağ ayaklı oyuncu solda oynar. Topla içeri kat ederek ceza sahası çevresinden güçlü ayağıyla şut atar ya da pas verir. Arkasından bek bindirerek genişlik verir.',ger:['Top sürme','Şut','Hızlı ilk adım'],diz:'4-3-3, 4-2-3-1',ornek:'Arjen Robben, Mohamed Salah'},
+  {ad:'İç forvet',k:'Kanattan başlar, santrfor gibi bitirir',p:[64,10],o:[[64,10,82,24]],ne:'Kanatta başlar ama topsuz koşularla sürekli ceza sahasına, kale ile bek arasındaki boşluğa girer. Orta açmaktan çok gol atmayı düşünür.',ger:['Bitiricilik','Topsuz koşu','Hız'],diz:'4-3-3',ornek:'Sadio Mané, Raphinha'}],
+ forvet:[
+  {ad:'Hedef santrfor',k:'Fizik, kafa topu, sırtı dönük oyun',p:[70,32],o:[[70,32,82,32],[70,32,64,32]],ne:'Uzun topları göğüsle ya da kafayla indirip arkadan gelen oyunculara verir, ortaları kafayla gole çevirir. Stoperlerle fiziksel mücadele eder, takımın topu ileride tutmasını sağlar.',ger:['Boy ve güç','Kafa topu','Top saklama'],diz:'4-4-2, 4-2-3-1, 5-3-2',ornek:'Olivier Giroud, Edin Džeko'},
+  {ad:'Fırsatçı golcü',k:'Ceza sahasında doğru yerde',p:[74,32],o:[[74,32,86,30]],ne:'Oyuna çok katılmaz; ceza sahasında doğru anda doğru yerde olmaya odaklanır. Ofsayt çizgisinde bekler, dönen topları ve kısa mesafe fırsatlarını gole çevirir.',ger:['Bitiricilik','Pozisyon sezgisi','İlk adım'],diz:'4-4-2, 4-3-1-2',ornek:'Filippo Inzaghi, Erling Haaland'},
+  {ad:'Sahte 9',k:'Forvet gibi başlar, orta sahaya iner',p:[70,32],o:[[70,32,54,32],[64,10,82,22],[64,54,82,42]],ne:'Santrfor yerinde başlar ama sık sık orta sahaya geri gelip topu ister. Onu takip eden stoper yerinden çıkar, boşalan alana kanatlar ve orta saha oyuncuları koşar. Rakip stoperler kimi tutacağını şaşırır.',ger:['Pas ve vizyon','Dar alanda top','Oyunu okuma'],diz:'4-3-3 (özellikle topa sahip olan takımlar)',ornek:'Lionel Messi (Barcelona 2009-12), Roberto Firmino'},
+  {ad:'Pres forveti',k:'Savunmanın ilk halkası',p:[70,32],o:[[70,32,88,26],[70,32,86,40]],ne:'Rakip stoper ve kaleciye ilk baskıyı o yapar, pas yönünü bir kenara zorlar. Gol atmasının yanında takımın presini başlatması da en önemli görevidir.',ger:['Dayanıklılık','Agresiflik','Hız'],diz:'4-3-3, 4-2-2-2, 3-4-3',ornek:'Roberto Firmino, Julián Álvarez'},
+  {ad:'Komple forvet',k:'Her işi yapan santrfor',p:[70,32],o:[[70,32,58,28],[70,32,84,36]],ne:'Kafa topu, bitiricilik, pas, top saklama ve derine inip oyun kurma; hepsini yapabilir. Takım hangi oyun planını seçerse seçsin uyum sağlar.',ger:['Teknik','Güç','Zeka'],diz:'Her diziliş',ornek:'Karim Benzema, Harry Kane'}]
+};
+let rolG='forvet',rolI=2;
+function rolSvg(r){
+  const ok=r.o.map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#ffd54a" stroke-width=".7" stroke-dasharray="1.6 1" marker-end="url(#ok)"/>`).join('');
+  const ek=r.o.filter(([a,b])=>a!=r.p[0]||b!=r.p[1]).map(([a,b])=>`<g transform="translate(${a} ${b})"><g class="ur"><circle r="2.2" fill="rgba(255,255,255,.25)"/></g></g>`).join('');
+  return svgPitch(`${ok}${ek}<g transform="translate(${r.p[0]} ${r.p[1]})"><g class="ur"><circle r="3" fill="url(#gk0)" stroke="#fff" stroke-width=".4"/></g></g>`).replace('<defs>','<defs><linearGradient id="gk0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>');
+}
+function rolHtml(){
+  const L=ROLLER[rolG],r=L[rolI]||L[0];
+  return`<div class="og rolbox" style="margin-top:12px"><b style="font-size:17px">Mevkiler ve roller</b><p class="small" style="margin:2px 0 8px">Aynı mevkide farklı oyuncu tipleri vardır. Bir mevki, sonra bir rol seç: mavi nokta oyuncunun yeri, sarı oklar sahadaki hareketi.</p>
+  <div class="tgs">${ROLG.map(([k,l])=>`<button class="tg" data-rolg="${k}" aria-pressed="${k==rolG}">${l}</button>`).join('')}</div>
+  <div class="tgs" style="margin-top:8px">${L.map((x,i)=>`<button class="tg rolt" data-rol="${i}" aria-pressed="${x==r}">${x.ad}</button>`).join('')}</div>
+  <div class="rolg"><div class="pwrap">${rolSvg(r)}<div class="yon">${DIKEY()?'Hücum yönü ↑':'Hücum yönü →'}</div></div>
+  <div><h3 style="margin:4px 0 2px">${r.ad}</h3><p class="small" style="margin:0 0 8px">${r.k}</p><p style="margin:0 0 10px">${r.ne}</p>
+  <div class="tags">${r.ger.map(x=>`<span>${x}</span>`).join('')}</div>
+  <p class="small" style="margin:10px 0 0"><b>Hangi dizilişte:</b> ${r.diz}</p>${r.ornek&&r.ornek!='—'?`<p class="small" style="margin:4px 0 0"><b>Bilinen örnekler:</b> ${r.ornek}</p>`:''}</div></div></div>`;
+}
+const PLANLAR=[
+ {ad:'Topa sahip olma',ik:'⚽',ne:'Topu kısa paslarla ayakta tutar, rakibi koşturup yorar, boşluk açılınca hızlanır.',ne2:'Teknik orta saha, oyun kurucu stoper, libero kaleci, sahte 9 ya da komple forvet.',diz:'4-3-3, 3-4-2-1',risk:'Top kaybında arkada geniş alan kalır; hemen karşı baskı şarttır.'},
+ {ad:'Gegenpress (karşı baskı)',ik:'⚡',ne:'Top kaybedildiği an 5-6 saniye içinde topu geri kazanmaya saldırır. Rakibe düşünme fırsatı vermez.',ne2:'Pres forveti, box-to-box orta saha, hızlı ve dayanıklı kanatlar.',diz:'4-3-3, 4-2-2-2, 3-4-3',risk:'Çok yorucu; baskı kırılırsa savunma hattı açıkta kalır.'},
+ {ad:'Kontra atak',ik:'🏹',ne:'Rakibi kendi yarı sahasına çeker, topu kazanınca 3-4 pasla hızlıca kaleye gider.',ne2:'Hızlı kanatlar, iç forvet, uzun pas atabilen regista, top kazanıcı.',diz:'4-4-2, 5-3-2, 4-2-3-1',risk:'Topa az sahip olunur; erken gol yenirse plan bozulur.'},
+ {ad:'Alçak blok',ik:'🧱',ne:'Ceza sahası önünde kısa ve dar iki hat kurar, rakibe kanatları bırakır, ortaları kafayla uzaklaştırır.',ne2:'Klasik stoperler, savunan bekler, çalışkan çapa, hedef santrfor.',diz:'5-4-1, 5-3-2, 4-4-1-1',risk:'Uzun süre savunmak hata riskini artırır; gol atmak zorlaşır.'},
+ {ad:'Direkt oyun',ik:'🎯',ne:'Orta sahayı hızlıca geçer, uzun topu hedef santrfora atar, ikinci topları kazanmaya oynar.',ne2:'Hedef santrfor, gölge forvet, güçlü orta saha, uzun top atabilen stoper ve kaleci.',diz:'4-4-2, 4-4-1-1',risk:'Top çabuk kaybedilir; ikinci toplar kazanılmazsa rakip oyunu domine eder.'}];
+function planHtml(){
+  return`<div class="og" style="margin-top:12px"><b style="font-size:17px">Hangi oyun, hangi oyuncularla?</b><p class="small" style="margin:2px 0 8px">Bir takım önce oyun planını seçer, sonra o plana uyan oyuncu rollerini ve dizilişi.</p>
+  <div class="plg">${PLANLAR.map(p=>`<div class="plk"><b>${p.ik} ${p.ad}</b><p>${p.ne}</p><p class="small"><b>Gereken roller:</b> ${p.ne2}</p><p class="small"><b>Uygun diziliş:</b> ${p.diz}</p><p class="small" style="color:#ffb4a8"><b>Risk:</b> ${p.risk}</p></div>`).join('')}</div></div>`;
+}
 /* ===== Maç içi taktik sekmesi ===== */
 /* ===== Maç öncesi: muhtemel 11, sakatlar, takım kimliği ===== */
 let kim=null,kimTimer=null;
@@ -608,7 +688,7 @@ function taktik(f){
     <div class="grid2">${[0,1].map(i=>`<div class="og"><b>${nm(i)}</b><div class="tags">${tags(M[i]).map(([e,t])=>`<span>${e} ${t}</span>`).join('')}</div>${M[i].v.map(([e,l,v])=>`<div class="pr"><span>${e} ${l}</span><div class="tr"><i style="width:${v||0}%;background:${i?c1:c0}"></i></div><span>${v==null?'—':v}</span></div>`).join('')}</div>`).join('')}</div>
     <p class="small">Puanlar 0–100 arası. Pres ve baskı: rakibin pas isabetini ne kadar düşürdüğü. Dikine oyun: pas başına şut. Sertlik: faul ve kartlar. — işareti: bu lig için o veri yok.</p>`;
   }else prof='<p class="small" style="margin-top:14px">Oyun tarzı grafikleri maç başlayınca, ilk istatistikler gelince görünür.</p>';
-  const lu=L.length==2&&L[0].startXI&&L[0].startXI.length,K=(lu?'':notHtml(notFor(f),f))+kimHtml(f,dots,[c0,c1]);
+  const lu=L.length==2&&L[0].startXI&&L[0].startXI.length,K=(lu?'':notHtml(notFor(f),f,dots,[c0,c1]))+kimHtml(f,dots,[c0,c1]);
   return lu?`<h3>Dizilişler</h3>`+pitch+prof+K:`<h3>Dizilişler</h3>`+pitch+K+prof;
 }
 
@@ -678,14 +758,27 @@ function notFor(f){
   const id=f.fixture.id,d=String(f.fixture.date||'').slice(0,10),h=araKey(f.teams.home.name),a=araKey(f.teams.away.name);
   return NOTLAR.maclar.find(n=>n.id==id)||NOTLAR.maclar.find(n=>!n.id&&n.tarih==d&&h.includes(n.ara[0])&&a.includes(n.ara[1]))||null;
 }
-function notHtml(n,f){
+function notXi(m){
+  /* haber kaynağının sırası: kaleci, savunma (sağdan sola), orta saha, forvet */
+  if(!m||!m.oyuncular||m.oyuncular.length!=11)return null;
+  const rows=[1].concat(String(m.dizilis||'').split('-').map(Number).filter(Boolean));
+  if(rows.reduce((a,b)=>a+b,0)!=11)return null;
+  let k=0;const xi=[];
+  rows.forEach((n,r)=>{for(let i=0;i<n;i++){xi.push({player:{grid:`${r+1}:${n-i}`,name:m.oyuncular[k],number:(m.oyuncular[k]||'').split(' ').pop().slice(0,3)}});k++}});
+  return{startXI:xi};
+}
+function notHtml(n,f,dots,cols){
   if(!n)return'';
   const ad=[f.teams.home.name,f.teams.away.name].map(esc);
   const ek=l=>l&&l.length?`<div class="sk2">${l.map(x=>{const yok=x.durum=='Yok';return`<span class="${yok?'yok':'sup'}">${yok?'⛔':'❓'} <b>${esc(x.ad)}</b>${x.neden&&x.neden!='—'?' · '+esc(x.neden):''} <small>${esc(yok?'Oynamayacak':x.durum)}</small></span>`}).join('')}</div>`:'<p class="small" style="margin:4px 0 0">Haberlerde eksik bulunamadı.</p>';
-  const mh=m=>m&&(m.dizilis||m.not)?`<p style="margin:10px 0 0"><b>Muhtemel 11${m.dizilis?' ('+esc(m.dizilis)+')':''}:</b> ${esc(m.not||'')}</p>`:'';
+  const mh=m=>{if(!m||!(m.dizilis||m.not||(m.oyuncular&&m.oyuncular.length)))return'';
+    return`<p style="margin:10px 0 0"><b>Muhtemel 11${m.dizilis?' ('+esc(m.dizilis)+')':''}</b>${m.hoca?` <span class="small">· Teknik direktör ${esc(m.hoca)}</span>`:''}</p>${m.oyuncular&&m.oyuncular.length?`<div class="nxi">${m.oyuncular.map((x,i)=>`<span${i==0?' class="gk"':''}>${esc(x)}</span>`).join('')}</div>`:''}${m.not?`<p class="small" style="margin:4px 0 0">${esc(m.not)}</p>`:''}`};
+  const fm=s=>s?`<div class="fms" style="margin:6px 0 2px">${s.split('').map(c=>`<i class="fm ${c=='G'?'W':c=='B'?'D':'L'}">${c}</i>`).join('')}<span class="small" style="margin-left:6px">son 5 maç</span></div>`:'';
+  const X=[notXi(n.muhtemel_ev),notXi(n.muhtemel_dep)];
+  const saha=dots&&(X[0]||X[1])?`<div class="pwrap" style="margin-bottom:10px">${svgPitch((X[0]?dots(X[0],0,cols[0]):'')+(X[1]?dots(X[1],1,cols[1]):''))}</div><p class="small" style="text-align:center;margin:-4px 0 10px">Haberlere göre muhtemel 11 · ${X[0]?ad[0]+' '+esc(n.muhtemel_ev.dizilis):ad[0]+' (diziliş yok)'} — ${X[1]?esc(n.muhtemel_dep.dizilis)+' '+ad[1]:'(diziliş yok) '+ad[1]}</p>`:'';
   const tr=d=>new Date(d).toLocaleDateString('tr-TR');
   return`<div class="notb"><div class="noth"><b>📝 Maç öncesi notlar</b><span class="small">${tr(NOTLAR.guncelleme||n.tarih)} tarihli haber araştırması</span></div>
-   <div class="grid2">${[0,1].map(i=>`<div class="og"><b>${ad[i]}</b>${ek(i?n.eksik_dep:n.eksik_ev)}${mh(i?n.muhtemel_dep:n.muhtemel_ev)}</div>`).join('')}</div>
+   ${saha}<div class="grid2">${[0,1].map(i=>`<div class="og"><b>${ad[i]}</b>${fm(i?n.form_dep:n.form_ev)}${ek(i?n.eksik_dep:n.eksik_ev)}${mh(i?n.muhtemel_dep:n.muhtemel_ev)}</div>`).join('')}</div>
    ${n.notlar&&n.notlar.length?`<ul class="facts" style="margin-top:10px">${n.notlar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <p class="small" style="margin:8px 0 0">Kaynak: ${n.kaynaklar.map(k=>`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`).join(' · ')}. Haberlerden derlendi; resmî kadro maçtan önce açıklanır.</p></div>`;
 }
@@ -863,6 +956,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.dataset.player){openPlayer(+b.dataset.player)}
   else if(b.dataset.taktik){openTaktik(b.dataset.taktik=='1'?null:b.dataset.taktik)}
   else if(b.dataset.form){stopOyna();tf=b.dataset.form;$('detail').innerHTML=taktikHtml()}
+  else if(b.dataset.rolg){rolG=b.dataset.rolg;rolI=0;const y=scrollY;$('detail').innerHTML=taktikHtml();scrollTo(0,y)}
+  else if(b.dataset.rol){rolI=+b.dataset.rol;const y=scrollY;$('detail').innerHTML=taktikHtml();scrollTo(0,y)}
   else if(b.dataset.favform){try{localStorage.setItem('cs-taktik',b.dataset.favform)}catch(_){}$('detail').innerHTML=taktikHtml()}
   else if(b.dataset.faz){stopOyna();setFaz(b.dataset.faz);const o=document.querySelector('[data-oynat]');if(o)o.textContent='▶ Oynat'}
   else if(b.dataset.oynat){if(oyna){stopOyna();b.textContent='▶ Oynat'}else{b.textContent='⏸ Durdur';const nx=()=>{const i=FAZ.findIndex(x=>x[0]==tph);setFaz(FAZ[(i+1)%FAZ.length][0])};nx();oyna=setInterval(()=>{if(!document.querySelector('.tk')){stopOyna();return}nx()},2600)}}
