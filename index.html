@@ -297,6 +297,9 @@ h3{font-size:19px;letter-spacing:.4px;text-transform:uppercase;color:#dfe6ee}
 .sk2 span.sup{background:rgba(245,197,66,.08);border-color:rgba(245,197,66,.25)}
 .sk2 small{color:var(--mut);margin-left:4px}
 .senaryo{margin-top:14px;border-color:rgba(139,123,255,.4)!important;background:rgba(124,92,255,.08)!important}
+.notb{margin:14px 0;padding:14px;border-radius:16px;border:1px solid rgba(139,123,255,.45);background:linear-gradient(135deg,rgba(61,139,255,.08),rgba(139,92,246,.12))}
+.noth{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.noth b{font-size:17px}
+.notb a{color:#a9c4ff}.nb{font-style:normal;font-size:12px}
 </style>
 </head>
 <body>
@@ -605,7 +608,7 @@ function taktik(f){
     <div class="grid2">${[0,1].map(i=>`<div class="og"><b>${nm(i)}</b><div class="tags">${tags(M[i]).map(([e,t])=>`<span>${e} ${t}</span>`).join('')}</div>${M[i].v.map(([e,l,v])=>`<div class="pr"><span>${e} ${l}</span><div class="tr"><i style="width:${v||0}%;background:${i?c1:c0}"></i></div><span>${v==null?'—':v}</span></div>`).join('')}</div>`).join('')}</div>
     <p class="small">Puanlar 0–100 arası. Pres ve baskı: rakibin pas isabetini ne kadar düşürdüğü. Dikine oyun: pas başına şut. Sertlik: faul ve kartlar. — işareti: bu lig için o veri yok.</p>`;
   }else prof='<p class="small" style="margin-top:14px">Oyun tarzı grafikleri maç başlayınca, ilk istatistikler gelince görünür.</p>';
-  const lu=L.length==2&&L[0].startXI&&L[0].startXI.length,K=kimHtml(f,dots,[c0,c1]);
+  const lu=L.length==2&&L[0].startXI&&L[0].startXI.length,K=(lu?'':notHtml(notFor(f),f))+kimHtml(f,dots,[c0,c1]);
   return lu?`<h3>Dizilişler</h3>`+pitch+prof+K:`<h3>Dizilişler</h3>`+pitch+K+prof;
 }
 
@@ -642,7 +645,7 @@ function renderList(){
   const g=new Map();L.slice().sort((a,b)=>{const ia=TOP.indexOf(a.league.id),ib=TOP.indexOf(b.league.id);return (ia<0?99:ia)-(ib<0?99:ib)||a.league.name.localeCompare(b.league.name)||a.fixture.timestamp-b.fixture.timestamp}).forEach(f=>{const k=f.league.id;if(!g.has(k))g.set(k,[]);g.get(k).push(f)});
   const row=f=>{const ns=f.goals.home==null;return`<button class="m" data-id="${f.fixture.id}" aria-current="${f.fixture.id==cur}">
     <span class="st ${LIVE.includes(f.fixture.status.short)?'live':''}">${esc(stTxt(f))}</span><img class="lo" src="${esc(f.teams.home.logo)}" alt="" loading="lazy"><span class="tn">${esc(f.teams.home.name)}</span><span class="gs">${ns?'':esc(f.goals.home)}</span>
-    <img class="lo" src="${esc(f.teams.away.logo)}" alt="" loading="lazy"><span class="tn">${esc(f.teams.away.name)}</span><span class="gs">${ns?'':esc(f.goals.away)}</span></button>`};
+    <img class="lo" src="${esc(f.teams.away.logo)}" alt="" loading="lazy"><span class="tn">${esc(f.teams.away.name)}${ns&&notFor(f)?' <i class="nb" title="Maç öncesi not var">📝</i>':''}</span><span class="gs">${ns?'':esc(f.goals.away)}</span></button>`};
   if(lig=='all'||q){
     const lgBlock=fs=>`<div class="lg"><img src="${esc(fs[0].league.logo)}" alt="" loading="lazy">${esc(fs[0].league.name)}</div>`+fs.map(row).join('');
     const C=new Map();[...g.values()].forEach(fs=>{const k=ULKE(fs[0].league);if(!C.has(k))C.set(k,{flag:fs[0].league.flag,ls:[]});C.get(k).ls.push(fs)});
@@ -668,9 +671,28 @@ function board(f){
   ${ns?'':`<div class="goals"><div>${gl(f.teams.home.id)||'—'}</div><div>${gl(f.teams.away.id)||'—'}</div></div>`}</div>`;
 }
 const TR={'Ball Possession':'Topla oynama','Total Shots':'Toplam şut','Shots on Goal':'İsabetli şut','Shots off Goal':'İsabetsiz şut','Blocked Shots':'Engellenen şut','Shots insidebox':'Ceza sahası içi şut','Shots outsidebox':'Ceza sahası dışı şut','expected_goals':'Gol beklentisi (xG)','Corner Kicks':'Korner','Fouls':'Faul','Offsides':'Ofsayt','Yellow Cards':'Sarı kart','Red Cards':'Kırmızı kart','Goalkeeper Saves':'Kurtarış','Total passes':'Pas','Passes accurate':'İsabetli pas','Passes %':'Pas isabeti','goals_prevented':'Önlenen gol'};
+/* ===== Araştırılmış maç öncesi notlar (veri hakkı harcamaz) ===== */
+let NOTLAR={maclar:[]};
+fetch('/yerel/notlar').then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.maclar)){NOTLAR=j;renderList();if(det&&(tab=='ozet'||tab=='taktik'))renderDetail()}}).catch(()=>{});
+function notFor(f){
+  const id=f.fixture.id,d=String(f.fixture.date||'').slice(0,10),h=araKey(f.teams.home.name),a=araKey(f.teams.away.name);
+  return NOTLAR.maclar.find(n=>n.id==id)||NOTLAR.maclar.find(n=>!n.id&&n.tarih==d&&h.includes(n.ara[0])&&a.includes(n.ara[1]))||null;
+}
+function notHtml(n,f){
+  if(!n)return'';
+  const ad=[f.teams.home.name,f.teams.away.name].map(esc);
+  const ek=l=>l&&l.length?`<div class="sk2">${l.map(x=>{const yok=x.durum=='Yok';return`<span class="${yok?'yok':'sup'}">${yok?'⛔':'❓'} <b>${esc(x.ad)}</b>${x.neden&&x.neden!='—'?' · '+esc(x.neden):''} <small>${esc(yok?'Oynamayacak':x.durum)}</small></span>`}).join('')}</div>`:'<p class="small" style="margin:4px 0 0">Haberlerde eksik bulunamadı.</p>';
+  const mh=m=>m&&(m.dizilis||m.not)?`<p style="margin:10px 0 0"><b>Muhtemel 11${m.dizilis?' ('+esc(m.dizilis)+')':''}:</b> ${esc(m.not||'')}</p>`:'';
+  const tr=d=>new Date(d).toLocaleDateString('tr-TR');
+  return`<div class="notb"><div class="noth"><b>📝 Maç öncesi notlar</b><span class="small">${tr(NOTLAR.guncelleme||n.tarih)} tarihli haber araştırması</span></div>
+   <div class="grid2">${[0,1].map(i=>`<div class="og"><b>${ad[i]}</b>${ek(i?n.eksik_dep:n.eksik_ev)}${mh(i?n.muhtemel_dep:n.muhtemel_ev)}</div>`).join('')}</div>
+   ${n.notlar&&n.notlar.length?`<ul class="facts" style="margin-top:10px">${n.notlar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   <p class="small" style="margin:8px 0 0">Kaynak: ${n.kaynaklar.map(k=>`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`).join(' · ')}. Haberlerden derlendi; resmî kadro maçtan önce açıklanır.</p></div>`;
+}
+
 function ozet(f){
   if(f.yedek)return`<div class="box">Bu maç yedek kaynaktan geliyor: sadece skor ve saat var. Gol dakikaları, istatistikler ve kadrolar ana veri servisi açılınca geri gelecek.</div>`;
-  if(f.goals.home==null)return'<p class="empty">Maç henüz başlamadı. Tahmin sekmesinde maç öncesi olasılıklar var.</p>';
+  if(f.goals.home==null)return notHtml(notFor(f),f)+'<p class="empty">Maç henüz başlamadı. Taktik sekmesinde muhtemel 11, Tahmin ve Oranlar sekmelerinde olasılıklar var.</p>';
   const S=f.statistics||[],H=S[0]?.statistics||[],A=S[1]?.statistics||[];
   const num=v=>v==null?0:parseFloat(String(v).replace('%',''))||0;
   const rows=H.map((h,i)=>[h.type,h.value,A[i]?.value]).filter(r=>TR[r[0]]&&!(['expected_goals','goals_prevented'].includes(r[0])&&!num(r[1])&&!num(r[2])));

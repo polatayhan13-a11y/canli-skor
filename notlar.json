@@ -1,0 +1,1372 @@
+{
+ "guncelleme": "2026-12-12",
+ "not": "Bilgiler haber sitelerinden derlenip özetlendi; resmî kadrolar maçtan önce açıklanır.",
+ "maclar": [
+  {
+   "id": 1557515,
+   "tarih": "2026-12-12",
+   "ara": [
+    "manchester city",
+    "chelsea"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Mateo Kovacic",
+     "neden": "Kas / topuk sorunu",
+     "durum": "Büyük ihtimalle yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Reece James",
+     "neden": "Diz sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jorrel Hato",
+     "neden": "Sırt sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Aaron Anselmino",
+     "neden": "Uyluk sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Joao Pedro",
+     "neden": "Uyluk sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Maxence Lacroix",
+     "neden": "Arka adale (dönüyor)",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "City sakatlık açısından rahat; tek ciddi soru işareti Kovacic.",
+    "Chelsea tarafında Lacroix için kaynaklar çelişkili: bazıları kadroda diyor, bazıları oynamayacak diyor."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "ESPN",
+     "url": "https://www.espn.com/soccer/story/_/id/50740391/manchester-city-vs-chelsea-team-news-injury-updates"
+    },
+    {
+     "ad": "Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-chelsea-prediction-team-news-lineups_610876.html"
+    }
+   ]
+  },
+  {
+   "id": 1557514,
+   "tarih": "2026-12-12",
+   "ara": [
+    "liverpool",
+    "leeds"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Virgil van Dijk",
+     "neden": "Diz ağrısı",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Ryan Gravenberch",
+     "neden": "Topuk sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Alexis Mac Allister",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Bradley Barcola",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Conor Bradley",
+     "neden": "Diz sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Giovanni Leoni",
+     "neden": "Diz sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Hugo Ekitike",
+     "neden": "Aşil tendonu",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Brenden Aaronson",
+     "neden": "Ayak kırığı (ameliyat, ~3 ay)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Noah Okafor",
+     "neden": "Kasık zorlanması (~3 hafta)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Mateo Joseph",
+     "neden": "Diz sakatlığı (uzun süre)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Lukas Nmecha",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Anton Stach",
+     "neden": "Kalça sorunu",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Liverpool orta sahada iki cezalı ve Gravenberch yüzünden çok eksik.",
+    "Van Dijk için son karar maç günü verilecek."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Liverpool FC",
+     "url": "https://www.liverpoolfc.com/news/liverpool-v-leeds-united-team-news-premier-league-122026"
+    },
+    {
+     "ad": "This Is Anfield",
+     "url": "https://www.thisisanfield.com/2026/12/liverpool-team-news-vs-leeds-injuries-suspensions/"
+    }
+   ]
+  },
+  {
+   "id": 1557511,
+   "tarih": "2026-12-12",
+   "ara": [
+    "fulham",
+    "brentford"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Josh King",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Ryan Sessegnon",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Hugo Larsson",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Emile Smith Rowe",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Calvin Bassey",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Aaron Hickey",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Nathan Collins",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Rico Henry",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Callum Wilson",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jannik Schuster",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Kaye Furo",
+     "neden": "—",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Antoni Milambo",
+     "neden": "—",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Fulham’da Joachim Andersen diz sakatlığından döndü."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Squawka",
+     "url": "https://www.squawka.com/us/epl-premier-league/premier-league-injuries-and-suspensions/"
+    },
+    {
+     "ad": "Premier League",
+     "url": "https://www.premierleague.com/en/news/4790314/predicted-line-ups-for-premier-league-teams-in-matchweek-15"
+    }
+   ]
+  },
+  {
+   "id": 1557513,
+   "tarih": "2026-12-12",
+   "ara": [
+    "ipswich",
+    "newcastle"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Exequiel Palacios",
+     "neden": "Uyluk sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Darnell Furlong",
+     "neden": "Diz sakatlığı",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Tino Livramento",
+     "neden": "Arka adale",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Amar Dedic",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Yoane Wissa",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Newcastle’da sağ bekte Lewis Miley oynayabilir."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-newcastle-prediction-team-news-lineups_610880.html"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "arsenal",
+    "bournemouth"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [
+    {
+     "ad": "Bukayo Saka",
+     "neden": "Ön adale (dönüş ~19 Aralık)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Martín Zubimendi",
+     "neden": "Arka adale",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Bournemouth için güncel eksik haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Daily AFC",
+     "url": "https://dailyafc.com/injuries/"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "crystal palace",
+    "manchester united"
+   ],
+   "lig": "Premier Lig",
+   "eksik_ev": [],
+   "eksik_dep": [
+    {
+     "ad": "Lisandro Martínez",
+     "neden": "Belirtilmemiş sorun",
+     "durum": "Büyük ihtimalle yok"
+    },
+    {
+     "ad": "Kobbie Mainoo",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Marcus Rashford",
+     "neden": "Kalça sakatlığı",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Manuel Ugarte",
+     "neden": "Diz bağları (uzun süre)",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Ligin son iki takımının maçı: Palace 20., United 19. sırada.",
+    "Crystal Palace için güncel eksik haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "RotoWire",
+     "url": "https://www.rotowire.com/soccer/article/premier-league-injuries-latest-injury-news-updates-suspensions-128516"
+    }
+   ]
+  },
+  {
+   "id": 1570489,
+   "tarih": "2026-12-12",
+   "ara": [
+    "malaga",
+    "barcelona"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [
+    {
+     "ad": "Carlos Dotor",
+     "neden": "Kas sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Julen Lobete",
+     "neden": "Diz sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Aarón Ochoa",
+     "neden": "—",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Adam Aznou",
+     "neden": "—",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Álex Pastor",
+     "neden": "—",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Lamine Yamal",
+     "neden": "Arka adale",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Pedri",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Frenkie de Jong",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Andreas Christensen",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Roony Bardghji",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": {
+    "dizilis": "3-5-2",
+    "not": "Çoğu tahminde Herrero kalede, Puga–Murillo–Recio üçlü savunmada."
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "not": "Kalede Joan García, stoperde Koundé–Cubarsí. Forvette Gabriel Jesus mu Raphinha mı, kaynaklar ayrışıyor."
+   },
+   "notlar": [
+    "Barcelona çok eksik ama tahminlerin hepsi rahat bir Barcelona galibiyeti bekliyor.",
+    "Málaga 3 gün sonra kupa maçı oynayacak, rotasyon yapabilir."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Sports Mole",
+     "url": "https://www.sportsmole.co.uk/football/barcelona/injury-news/team-news/malaga-vs-barcelona-injury-suspension-list-predicted-xis_610948.html"
+    },
+    {
+     "ad": "SI",
+     "url": "https://www.si.com/soccer/barcelona-predicted-lineup-vs-malaga-la-liga-12-12-26"
+    }
+   ]
+  },
+  {
+   "id": 1570492,
+   "tarih": "2026-12-12",
+   "ara": [
+    "villarreal",
+    "rayo"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [
+    {
+     "ad": "Tajon Buchanan",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Nathan Saliba",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Alassane Diatta",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Renato Veiga",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Unai López",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Luiz Felipe",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Augusto Batalla",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Sergio Camello",
+     "neden": "Sakatlık",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Villarreal üst üste 6. galibiyetini arıyor; Akhomach ve Foyth kadroya döndü."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Actualidad Valencia",
+     "url": "https://actualidadvalencia.com/villarreal-rayo-laliga-ceramica/"
+    },
+    {
+     "ad": "Infobae",
+     "url": "https://www.infobae.com/america/agencias/2026/12/11/previa-el-real-betis-quiere-seguir-firme-y-el-villarreal-acercar-europa/"
+    }
+   ]
+  },
+  {
+   "id": 1570484,
+   "tarih": "2026-12-12",
+   "ara": [
+    "betis",
+    "racing"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [
+    {
+     "ad": "Dani Ceballos",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Giovani Lo Celso",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Pablo Fornals",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Natan",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Antony",
+     "neden": "Kas sakatlığı (2027’ye kadar)",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Racing Santander için güncel eksik haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Infobae",
+     "url": "https://www.infobae.com/america/agencias/2026/12/11/previa-el-real-betis-quiere-seguir-firme-y-el-villarreal-acercar-europa/"
+    }
+   ]
+  },
+  {
+   "id": 1570488,
+   "tarih": "2026-12-12",
+   "ara": [
+    "levante",
+    "alaves"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [
+    {
+     "ad": "Oriol Rey",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jeremy Toljan",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Manu Sánchez",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Mikel Rodríguez",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Facundo Garcés",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Kaynaklar bu maç için biraz karışık; resmî kadroyu bekle."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Comunio",
+     "url": "https://magazine.comunio.es/las-noticias-de-ultima-hora-de-la-jornada-16/"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "atletico",
+    "valencia"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Atlético 34 puanla 3. sırada.",
+    "İki takım için de güncel sakatlık haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Sport News Africa",
+     "url": "https://sportnewsafrica.com/en/news/laliga-fixtures-weekend-schedule-and-kick-off-times-11-14-december-2026/"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "real madrid",
+    "osasuna"
+   ],
+   "lig": "La Liga",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Real Madrid ligde 2. sırada; bu ay oynayacağı tek iç saha lig maçı.",
+    "İki takım için de güncel sakatlık haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Real Madrid",
+     "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/los-seis-partidos-de-diciembre-29-11-2026"
+    }
+   ]
+  },
+  {
+   "id": 1550233,
+   "tarih": "2026-12-12",
+   "ara": [
+    "lecce",
+    "sassuolo"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [
+    {
+     "ad": "Ilic",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Pierotti",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Kaba",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Berisha",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Gaspar",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Gandelman",
+     "neden": "—",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Boloca",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Ismaël Koné",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Adzic",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Leysen",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Bowie",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Sky Sport",
+     "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/probabili-formazioni-serie-a-giornata-15-ultime-news"
+    }
+   ]
+  },
+  {
+   "id": 1550228,
+   "tarih": "2026-12-12",
+   "ara": [
+    "cagliari",
+    "venezia"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [
+    {
+     "ad": "Yerry Mina",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Liteta",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Felici",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Mendy",
+     "neden": "Cezalı (2 maç)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Deiola",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Sverko",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Franjic",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Sky Sport",
+     "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/cagliari-venezia-probabili-formazioni-15-giornata"
+    }
+   ]
+  },
+  {
+   "id": 1550229,
+   "tarih": "2026-12-12",
+   "ara": [
+    "como",
+    "bologna"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [
+    {
+     "ad": "Jesús Rodríguez",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Moise Kean",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Milla",
+     "neden": "—",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Holm",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Enem",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Happonen",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Vitik",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": {
+    "dizilis": "",
+    "not": "Douvikas’ın arkasında Baturina ve Paz bekleniyor; az rotasyon."
+   },
+   "muhtemel_dep": null,
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Sky Sport",
+     "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/probabili-formazioni-serie-a-giornata-15-ultime-news"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "lazio",
+    "roma"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [],
+   "eksik_dep": [
+    {
+     "ad": "Gianluca Mancini",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Wesley",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": {
+    "dizilis": "4-3-3",
+    "not": "Kalede Mandas, orta sahada Taylor. Solda Tavares–Pedraza arasında karar verilmedi."
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "not": "Önde Malen, arkasında Soulé. Dybala ve Mora yedek kulübesinden başlayabilir."
+   },
+   "notlar": [
+    "Roma derbisi, saat 14:30 (TR)."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Sky Sport",
+     "url": "https://sport.sky.it/calcio/serie-a/2026/12/11/lazio-roma-probabili-formazioni-15-giornata"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "napoli",
+    "milan"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "4-3-3",
+    "not": "Orta sahada McTominay, Gilmour ve De Bruyne, forvette Højlund bekleniyor."
+   },
+   "muhtemel_dep": {
+    "dizilis": "3-4-2-1",
+    "not": "Kalede Maignan, forvet arkasında Pulisic bekleniyor."
+   },
+   "notlar": [
+    "Haftanın en büyük maçlarından; saat 22:45 (TR)."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Pronostici Sportivi",
+     "url": "https://www.pronosticisportivi.it/pronostici/calcio/serie-a/pronostico-napoli-milan-13-12-2026-ore-20-45/"
+    },
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "inter",
+    "torino"
+   ],
+   "lig": "Serie A",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": {
+    "dizilis": "3-5-2",
+    "not": "Forvette Lautaro Martínez ile Esposito bekleniyor."
+   },
+   "muhtemel_dep": {
+    "dizilis": "3-5-2",
+    "not": ""
+   },
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Calciomercato",
+     "url": "https://www.calciomercato.com/notizie/serie-a-tutte-le-probabili-formazioni-della-15a-giornata-di-campionato/blt8fd5b4f6748f151d"
+    }
+   ]
+  },
+  {
+   "id": 1575250,
+   "tarih": "2026-12-12",
+   "ara": [
+    "dortmund",
+    "augsburg"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [
+    {
+     "ad": "Gregor Kobel",
+     "neden": "Diz ameliyatı (yıl sonuna kadar)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Emre Can",
+     "neden": "Çapraz bağ",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Giannis Konstantelias",
+     "neden": "Çapraz bağ",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Kostas Karetsas",
+     "neden": "Ayak bileği",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Samuele Inácio",
+     "neden": "Menisküs",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Luca Reggiani",
+     "neden": "Kırık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Waldemar Anton",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Marcel Sabitzer",
+     "neden": "Hastalık",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Daniel Svensson",
+     "neden": "Kalça",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Steve Mounié",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Noahkai Banks",
+     "neden": "Form eksikliği",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Chrislain Matsima",
+     "neden": "Kasık / kas",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Dortmund lider ama Şampiyonlar Ligi’nde Inter maçından sonra az dinlendi.",
+    "Augsburg son 5 maçının 4’ünü kazandı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/soccer/articles/borussia-dortmund-vs-fc-augsburg-160000792.html"
+    },
+    {
+     "ad": "The Hard Tackle",
+     "url": "https://thehardtackle.com/round-up/2026/12/11/borussia-dortmund-vs-augsburg-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    }
+   ]
+  },
+  {
+   "id": 1575251,
+   "tarih": "2026-12-12",
+   "ara": [
+    "stuttgart",
+    "union"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [
+    {
+     "ad": "Ramon Hendriks",
+     "neden": "Ayak sakatlığı (birkaç hafta)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jeff Chabot",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Stuttgart savunmasının iki önemli oyuncusu eksik.",
+    "Union Berlin için güncel eksik haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "MS Aktuell",
+     "url": "https://ms-aktuell.de/welt/hendriks-vfb-ausfall-11-12-2026/"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "hoffenheim",
+    "bayern"
+   ],
+   "lig": "Bundesliga",
+   "eksik_ev": [
+    {
+     "ad": "Andrej Kramarić",
+     "neden": "Fiziksel sorun",
+     "durum": "Şüpheli"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Harry Kane",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Manuel Neuer",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jamal Musiala",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Alphonso Davies",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Serge Gnabry",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Konrad Laimer",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jonas Urbig",
+     "neden": "Kafa sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Joshua Kimmich",
+     "neden": "Kırmızı kart cezası",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Bayern’de büyük sakatlık krizi var; listenin bir kısmı birkaç gün eski, maç öncesi değişebilir."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "fcbinside",
+     "url": "https://fcbinside.de/2026/12/10/bayern-verletztenliste-kane-musiala-und-co-wer-fehlt-wer-kommt-zurueck-und-wann/"
+    },
+    {
+     "ad": "RotoWire",
+     "url": "https://rotowire.com/soccer/headlines/andrej-kramaric-injury-doubtful-against-bayern-munich-552803"
+    }
+   ]
+  },
+  {
+   "id": 1584496,
+   "tarih": "2026-12-12",
+   "ara": [
+    "eyupspor",
+    "galatasaray"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [
+    {
+     "ad": "Ahmed Abdullahi",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Konrad Michalak",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Yiğit Demir",
+     "neden": "Sakatlık",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Pintor",
+     "neden": "Kırmızı kart cezası",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Victor Osimhen",
+     "neden": "Diz sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Rafael Leão",
+     "neden": "Kas sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Davinson Sánchez",
+     "neden": "4. sarı kart cezası",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": null,
+   "muhtemel_dep": {
+    "dizilis": "",
+    "not": "Uğurcan, Eren, Abdülkerim, Singo, Sallai, Sara, Lemina, Barış Alper, Batrakov, Sané, Deniz. Bazı kaynaklarda Jakobs veya Torreira orta sahada, Sané yerine Yunus Akgün var."
+   },
+   "notlar": [
+    "Galatasaray lider ve 11 maçtır yenilmiyor; Eyüpspor son sırada.",
+    "Sallai ve Barış Alper sarı kart sınırında: kart görürlerse sonraki maçta yoklar.",
+    "Eyüpspor’un eksikleri için kaynaklar çelişkili."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Ajansspor",
+     "url": "https://ajansspor.com/haber/eyupspor-galatasaray-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740523"
+    },
+    {
+     "ad": "A Spor",
+     "url": "https://www.aspor.com.tr/galatasaray/2026/12/12/galatasaray-deplasmanda-eyupspor-karsisinda-iste-okan-burukun-muhtemel-11i"
+    }
+   ]
+  },
+  {
+   "id": 1584493,
+   "tarih": "2026-12-12",
+   "ara": [
+    "alanyaspor",
+    "samsunspor"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [
+    {
+     "ad": "Yusuf",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Lima",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Meschack",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Celil",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Mendes",
+     "neden": "Cezalı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Kerem Fidan",
+     "neden": "Eksik",
+     "durum": "Yok"
+    }
+   ],
+   "muhtemel_ev": {
+    "dizilis": "",
+    "not": "Victor, Bedirhan, Aliti, Fatih, Hadergjonaj, Maestro, Baran Ali, Ruan, Hagi, Ui-jo, Ben Ali."
+   },
+   "muhtemel_dep": null,
+   "notlar": [],
+   "kaynaklar": [
+    {
+     "ad": "Ajansspor",
+     "url": "https://ajansspor.com/haber/alanyaspor-samsunspor-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740522"
+    }
+   ]
+  },
+  {
+   "id": 1584495,
+   "tarih": "2026-12-12",
+   "ara": [
+    "erzurum",
+    "kasimpasa"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [],
+   "eksik_dep": [],
+   "muhtemel_ev": null,
+   "muhtemel_dep": null,
+   "notlar": [
+    "Erzurumspor’da bildirilmiş eksik yok.",
+    "Kasımpaşa için güncel eksik haberi bulunamadı."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "Ajansspor",
+     "url": "https://ajansspor.com/haber/erzurumspor-fk-kasimpasa-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-740521"
+    }
+   ]
+  },
+  {
+   "id": null,
+   "tarih": "2026-12-13",
+   "ara": [
+    "fenerbahce",
+    "trabzonspor"
+   ],
+   "lig": "Süper Lig",
+   "eksik_ev": [
+    {
+     "ad": "Marco Asensio",
+     "neden": "Kıkırdak sakatlığı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Jayden Oosterwolde",
+     "neden": "Baldır yırtığı / listede yok",
+     "durum": "Yok"
+    }
+   ],
+   "eksik_dep": [
+    {
+     "ad": "Okay Yokuşlu",
+     "neden": "Sakatlık",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Aral Şimşir",
+     "neden": "—",
+     "durum": "Şüpheli"
+    },
+    {
+     "ad": "Batista Mendy",
+     "neden": "Statü (yabancı sınırı)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Benjamin Bouchouari",
+     "neden": "Statü (yabancı sınırı)",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Franculino",
+     "neden": "Kadro dışı",
+     "durum": "Yok"
+    },
+    {
+     "ad": "Muhammed Salah",
+     "neden": "Sağlık durumu",
+     "durum": "Şüpheli"
+    }
+   ],
+   "muhtemel_ev": {
+    "dizilis": "",
+    "not": "Ederson, Semedo, Skriniar, Aké, Brown, Kanté, İsmail Yüksek, İrfan Can, Greenwood, Oğuz Aydın, Muriqi."
+   },
+   "muhtemel_dep": {
+    "dizilis": "",
+    "not": "Onana, Wagner Pina, Nwaiwu, Savic, Sidny Lopes, Fabinho, Ozan Tufan, Muçi, Salah, Saviolo, Onuachu."
+   },
+   "notlar": [
+    "Haftanın derbisi, Pazar 19:00.",
+    "Muhtemel 11’ler tek bir haber sitesinin tahmini; resmî kadro maçtan önce açıklanacak."
+   ],
+   "kaynaklar": [
+    {
+     "ad": "TGRT Haber",
+     "url": "https://www.tgrthaber.com/spor/fenerbahce-trabzonspor-mac-kadrosu-ve-muhtemel-11-sekillenmeye-basladi-3376653"
+    },
+    {
+     "ad": "Mynet",
+     "url": "https://www.mynet.com/fenerbahce-trabzonspor-2026-12-13-maci-oncesi-analiz-529238-myspor"
+    }
+   ]
+  }
+ ]
+}

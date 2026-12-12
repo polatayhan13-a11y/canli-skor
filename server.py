@@ -742,6 +742,25 @@ class H(BaseHTTPRequestHandler):
         want = env("RELAY_SECRET")
         return bool(want) and hmac.compare_digest(want.encode(), (given or "").encode())
 
+    def notlar(self, yerel_dosya=False):
+        """Araştırılıp yazılan maç öncesi notlar (veri hakkı harcamaz). Render önce Mac'teki güncel dosyayı ister."""
+        if not yerel_dosya and env("RELAY_SECRET") and os.environ.get("PORT"):
+            r_url = relay["url"] if time.time() - relay["t"] < 600 else ""
+            if r_url:
+                try:
+                    req = urllib.request.Request(r_url + "/relay-yerel/notlar", headers={"X-Relay-Secret": env("RELAY_SECRET"), "User-Agent": "canli-skor/1.0"})
+                    with urllib.request.urlopen(req, timeout=15, context=CTX) as r:
+                        body = r.read()
+                    if b'"maclar"' in body:
+                        return self.send(200, body)
+                except Exception:
+                    pass
+        try:
+            with open(os.path.join(HERE, "notlar.json"), "rb") as f:
+                return self.send(200, f.read())
+        except OSError:
+            return self.send(200, b'{"maclar":[]}')
+
     def yerel(self, u):
         qs = urllib.parse.parse_qs(u.query)
         code, obj = (kimlik if u.path.endswith("kimlik") else analiz)(qs)
@@ -806,10 +825,16 @@ class H(BaseHTTPRequestHandler):
         if u.path in ("/", "/index.html"):
             with open(os.path.join(HERE, "index.html"), "rb") as f:
                 return self.send(200, f.read(), "text/html; charset=utf-8")
+        if u.path == "/yerel/notlar":
+            return self.notlar()
         if u.path in ("/yerel/analiz", "/yerel/kimlik"):
             if env("RELAY_SECRET") and os.environ.get("PORT"):
                 return self.yerel_ilet(u)  # Render: hesaplamayı diski kalıcı olan evdeki Mac yapar
             return self.yerel(u)
+        if u.path == "/relay-yerel/notlar":
+            if os.environ.get("PORT") or not self.secret_ok(self.headers.get("X-Relay-Secret")):
+                return self.send(403, b'{"hata":"izin yok"}')
+            return self.notlar(yerel_dosya=True)
         if u.path in ("/relay-yerel/analiz", "/relay-yerel/kimlik"):
             if os.environ.get("PORT") or not self.secret_ok(self.headers.get("X-Relay-Secret")):
                 return self.send(403, b'{"hata":"izin yok"}')
